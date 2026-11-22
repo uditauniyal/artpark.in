@@ -139,10 +139,12 @@ const SOCIAL = [
 
 // Manager (2026-11-19 design): a compact footer, brand and three link columns on one row; About lists the About menu;
 // Explore holds Programs and the rest in two columns; the bottom bar carries the "Supported by" logos. Same on Home.
+// User (2026-11-22): bigger and more visible (were 40/40/44). The PNGs are 160 px tall, so they stay crisp on 2x
+// screens; phones scale them down in public/css/site.css (.footer-sponsors).
 const SPONSORS = [
-  ['/assets/brand/sponsor-dst.png', 'Department of Science and Technology, Government of India', 40],
-  ['/assets/brand/sponsor-mhi.png', 'Ministry of Heavy Industries, Government of India', 40],
-  ['/assets/brand/sponsor-karnataka.png', 'Government of Karnataka', 44],
+  ['/assets/brand/sponsor-dst.png', 'Department of Science and Technology, Government of India', 60],
+  ['/assets/brand/sponsor-mhi.png', 'Ministry of Heavy Industries, Government of India', 60],
+  ['/assets/brand/sponsor-karnataka.png', 'Government of Karnataka', 66],
 ];
 function footer() {
   const a = ([l, href]) => `<a href="${href}" style="color:#fff;text-decoration:none;font-size:13.5px;line-height:1.4">${esc(l)}</a>`;
@@ -163,8 +165,8 @@ ${col('ABOUT', ABOUT_ITEMS.map(([, l, , h]) => a([l, h])).join(''))}
 ${col('EXPLORE', `<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 20px">${[['Programs', R.programs], ['Portfolio', R.portfolio], ['Partnerships', R.partnerships], ['Events', R.events], ['News', R.news], ['Tenders', R.tenders], ['Careers', R.careers], ['Contact', R.contact]].map(a).join('')}</div>`)}
     </div>
     <div style="margin-top:28px;border-top:1px solid rgba(255,255,255,0.15);padding-top:18px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px">
-      <div class="footer-sponsors" style="display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px">
-        <span style="font-family:var(--font-display);font-weight:700;font-size:11.5px;letter-spacing:0.14em;color:rgba(255,255,255,0.6)">SUPPORTED BY</span>
+      <div class="footer-sponsors" style="display:flex;flex-wrap:wrap;align-items:center;gap:14px 40px">
+        <span style="font-family:var(--font-display);font-weight:700;font-size:13px;letter-spacing:0.14em;color:rgba(255,255,255,0.82)">SUPPORTED BY</span>
 ${SPONSORS.map(([src, alt, h]) => `        <img src="${src}" alt="${esc(alt)}" style="height:${h}px;width:auto;display:block">`).join('\n')}
       </div>
       <span style="font-size:12px;color:rgba(255,255,255,0.5)">© 2026 ARTPARK, IISc Bengaluru · <a href="/privacy-policy" class="footer-legal">Privacy policy</a><a href="/terms-of-use" class="footer-legal">Terms of use</a></span>
