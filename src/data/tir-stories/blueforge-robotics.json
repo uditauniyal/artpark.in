@@ -1,0 +1,99 @@
+{
+  "slug": "blueforge-robotics",
+  "company": "BlueForge Robotics",
+  "draft": true,
+  "deckPages": [
+    13
+  ],
+  "tag": "FOUNDER STORY",
+  "kicker": "Ship-hull robotics",
+  "title": "Robots for the hull of a ship.",
+  "standfirst": "BlueForge Robotics builds autonomous rovers that hold on to a ship’s steel hull with magnets and do the work of preparing its surface, painting it and inspecting it. Each service adds to a digital record of the hull that stays with the vessel for life. It is part of ARTPARK’s Technology Innovator in Residence (TIR) cohort of 2026.",
+  "meta": [
+    "ARTPARK Stories",
+    "About 2 min read",
+    "BlueForge Robotics, ARTPARK, Bengaluru"
+  ],
+  "website": "https://blueforgerobotics.com/",
+  "hero": null,
+  "lead": [
+    "Blasting, painting and inspecting a ship’s hull is done largely by hand today. BlueForge wants rovers to do it, for safer people, a cleaner environment and smarter operations.",
+    "Its four-person leadership team brings together product, operations, robotics and aerospace research."
+  ],
+  "sections": [
+    {
+      "h2": "Three rovers, one hull.",
+      "toc": "What they build",
+      "blocks": [
+        "The rovers are built on a magnetic-crawler platform that works on vertical and inverted hull surfaces. BlueForge has designed three specialised rovers, one for each job.",
+        {
+          "panel": {
+            "title": "The BlueForge fleet",
+            "items": [
+              [
+                "Blasting rover",
+                "Autonomous abrasive or hydro-blasting, to prepare the surface."
+              ],
+              [
+                "Painting rover",
+                "Automated, autonomous coating application."
+              ],
+              [
+                "Inspection rover",
+                "Autonomous checks of hull condition and thickness, with AI-enabled defect detection and thickness mapping."
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "h2": "A passport for the hull.",
+      "toc": "The record",
+      "blocks": [
+        "Every service the rovers carry out goes into what BlueForge calls the Digital Hull Passport: a full maintenance record across the vessel’s lifecycle, so the hull’s history can be tracked from one service to the next."
+      ]
+    },
+    {
+      "h2": "The team.",
+      "toc": "Team",
+      "blocks": [
+        "Shivam Panwar, the CEO, leads product, vision and AI and ML, studied at IIT Gandhinagar (PGDIT) and worked at Tata Boeing. Avinash Mishra, the COO, leads operations and execution, also studied at IIT Gandhinagar (PGDIT) and worked at RDSO. Sangam Sahu, the CTO, has more than seven years in robotics and rover development and a B.Tech in aerospace engineering from RTU Kota. Rahul Giri, the CIO, gives innovation and technical advice and holds an M.Tech in aerospace engineering from IIT Bombay and a PhD from IISc Bangalore.",
+        {
+          "people": [
+            {
+              "name": "Shivam Panwar",
+              "role": "CEO"
+            },
+            {
+              "name": "Avinash Mishra",
+              "role": "COO"
+            },
+            {
+              "name": "Sangam Sahu",
+              "role": "CTO"
+            },
+            {
+              "name": "Rahul Giri",
+              "role": "CIO"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    [
+      "Final presentation V3, Technology Innovators in Residence, cohort 2026 (ARTPARK, internal), page 13",
+      ""
+    ],
+    [
+      "BlueForge Robotics",
+      "https://blueforgerobotics.com/"
+    ],
+    [
+      "ARTPARK, Technology Innovator in Residence programme",
+      "/about/programs/tir"
+    ]
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "slug": "dunlevon",
+  "company": "Dunlevon",
+  "draft": true,
+  "deckPages": [
+    12
+  ],
+  "tag": "FOUNDER STORY",
+  "kicker": "Driver assistance software",
+  "title": "Driver assistance on a single camera.",
+  "standfirst": "Dunlevon is building a full-stack platform for driver assistance (ADAS) and autonomous driving, owned end to end. Its first product brings seven Level 2 driver-assistance features to a car with one camera and no radar or LiDAR. It is part of ARTPARK’s Technology Innovator in Residence (TIR) cohort of 2026.",
+  "meta": [
+    "ARTPARK Stories",
+    "About 2 min read",
+    "Dunlevon, ARTPARK, Bengaluru"
+  ],
+  "website": "https://dunlevon.com/",
+  "hero": null,
+  "lead": [
+    "Driver-assistance systems usually combine several sensors and powerful computers. Dunlevon’s L2 ADAS product runs on a single camera and an automotive-grade chip of under 10 TOPS.",
+    "Its two co-founders come from Mercedes-Benz, KPIT and MulticoreWare."
+  ],
+  "sections": [
+    {
+      "h2": "One camera, seven features.",
+      "toc": "The product",
+      "blocks": [
+        "The L2 ADAS product uses a hybrid end-to-end model that goes from perception to control. It runs on automotive-grade middleware and on systems-on-chip of under 10 TOPS.",
+        {
+          "panel": {
+            "title": "Seven L2 features on one stack",
+            "items": [
+              [
+                "ACC",
+                "Adaptive cruise control."
+              ],
+              [
+                "AEB",
+                "Automatic emergency braking."
+              ],
+              [
+                "FCW",
+                "Forward collision warning."
+              ],
+              [
+                "LKAS",
+                "Lane keeping assist."
+              ],
+              [
+                "LDW",
+                "Lane departure warning."
+              ],
+              [
+                "ISA",
+                "Intelligent speed assistance."
+              ],
+              [
+                "Highway Assist",
+                "Assistance for highway driving."
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "h2": "The whole stack, owned.",
+      "toc": "The platform",
+      "blocks": [
+        "The product sits on Dunlevon ASWP, its Automotive Software Platform. ASWP covers the layers beneath the driving application: middleware for communication, time synchronisation, diagnostics, security and AI inference; the operating system, on QNX or Linux; and hardware support such as secure boot. The middleware is portable across automotive chips."
+      ]
+    },
+    {
+      "h2": "The team.",
+      "toc": "Team",
+      "blocks": [
+        "RamPrakash Sekhar, co-founder and CEO, previously worked at Mercedes-Benz and KPIT, on AUTOSAR, vehicle networks, software-defined vehicle architectures and the ASPICE process. RanjithKumar Saravanan, co-founder and CTO, comes from MulticoreWare, working on edge-AI inference and kernel optimisation across automotive chips, and brings foundation-model and ML framework expertise.",
+        "Srinivasan, formerly at Bosch, leads middleware and SerDes work, including camera deserialiser drivers and camera diagnostics. Mathan Kumar, formerly at Renesas, ports and deploys AI models on automotive edge chips.",
+        {
+          "people": [
+            {
+              "name": "RamPrakash Sekhar",
+              "role": "Co-founder & CEO"
+            },
+            {
+              "name": "RanjithKumar Saravanan",
+              "role": "Co-founder & CTO"
+            },
+            {
+              "name": "Srinivasan",
+              "role": "Middleware / SerDes Expert"
+            },
+            {
+              "name": "Mathan Kumar",
+              "role": "Edge AI Deployment"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    [
+      "Final presentation V3, Technology Innovators in Residence, cohort 2026 (ARTPARK, internal), page 12",
+      ""
+    ],
+    [
+      "Dunlevon",
+      "https://dunlevon.com/"
+    ],
+    [
+      "ARTPARK, Technology Innovator in Residence programme",
+      "/about/programs/tir"
+    ]
+  ]
+}

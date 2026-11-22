@@ -1,0 +1,96 @@
+{
+  "slug": "natheon",
+  "company": "Natheon",
+  "draft": true,
+  "deckPages": [
+    9
+  ],
+  "tag": "FOUNDER STORY",
+  "kicker": "Point-of-care diagnostics",
+  "title": "A CSF leak test in under 30 minutes.",
+  "standfirst": "Natheon is developing Shiras, a nanosensor assisted by machine learning that detects cerebrospinal fluid (CSF) in clinical samples. The aim is to move the diagnosis of CSF leaks out of the central laboratory and to the bedside, in emergency and operating-room settings. It is part of ARTPARK’s Technology Innovator in Residence (TIR) cohort of 2026.",
+  "meta": [
+    "ARTPARK Stories",
+    "About 2 min read",
+    "Natheon, ARTPARK, Bengaluru"
+  ],
+  "website": "",
+  "hero": null,
+  "lead": [
+    "Today, confirming a CSF leak depends on centralised lab testing. Natheon wants to give clinicians an answer where the patient is, while decisions are being made.",
+    "Its innovation lead, Dr. Katyayanee Sharma, is a dental surgeon and a PhD candidate in Medical Technologies at IIT Jodhpur and AIIMS Jodhpur."
+  ],
+  "sections": [
+    {
+      "h2": "From the central lab to the bedside.",
+      "toc": "The idea",
+      "blocks": [
+        "Shiras is a nanosensing platform, assisted by machine learning, for the rapid detection of cerebrospinal fluid in clinical samples. The team says it can detect trace amounts of CSF and bring the turnaround time down to under 30 minutes.",
+        "That would let CSF leak diagnosis support clinical decisions immediately, in emergency and intraoperative settings, instead of waiting on a central laboratory.",
+        {
+          "panel": {
+            "title": "The proposed workflow",
+            "items": [
+              [
+                "1. Clinical sample",
+                "A sample is taken from the patient."
+              ],
+              [
+                "2. Sensor card",
+                "It is placed on a card with the sensor embedded in it."
+              ],
+              [
+                "3. Reader",
+                "A customised reader takes the measurement."
+              ],
+              [
+                "4. Software",
+                "Analysis software gives the result."
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "h2": "Made and tested in the lab.",
+      "toc": "Where it stands",
+      "blocks": [
+        "The team has fabricated the sensors, each small enough to sit beside a coin, and is validating them in the lab on a laser-based set-up with an interfaced computer."
+      ]
+    },
+    {
+      "h2": "The team.",
+      "toc": "Team",
+      "blocks": [
+        "Dr. Katyayanee Sharma leads the work. Two faculty members advise it: Dr. Amit Goyal, Professor and Head of Otorhinolaryngology at AIIMS Jodhpur and a skull-base surgeon, and Dr. Ajay Agarwal, Professor of Electronics Engineering at IIT Jodhpur, whose work in MEMS, nanotechnology and biosensors spans more than three decades.",
+        {
+          "people": [
+            {
+              "name": "Dr. Katyayanee Sharma",
+              "role": "Innovation Lead"
+            },
+            {
+              "name": "Dr. Amit Goyal",
+              "role": "Faculty Advisor, AIIMS Jodhpur"
+            },
+            {
+              "name": "Dr. Ajay Agarwal",
+              "role": "Faculty Advisor, IIT Jodhpur"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    [
+      "Final presentation V3, Technology Innovators in Residence, cohort 2026 (ARTPARK, internal), page 9",
+      ""
+    ],
+    [
+      "ARTPARK, Technology Innovator in Residence programme",
+      "/about/programs/tir"
+    ]
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "slug": "kodeus",
+  "company": "Kodeus",
+  "draft": true,
+  "deckPages": [
+    8
+  ],
+  "tag": "FOUNDER STORY",
+  "kicker": "AI agents in production",
+  "title": "From demo to production, inside your own cloud.",
+  "standfirst": "Kodeus is building what it calls the operating layer for AI-native applications. A team describes an AI agent in plain language; Kodeus builds it from any model and tool, and runs it inside the customer’s own cloud with the controls an enterprise needs. It is part of ARTPARK’s Technology Innovator in Residence (TIR) cohort of 2026.",
+  "meta": [
+    "ARTPARK Stories",
+    "About 2 min read",
+    "Kodeus, ARTPARK, Bengaluru"
+  ],
+  "website": "https://kodeus.ai/",
+  "hero": null,
+  "lead": [
+    "Many teams can now build an AI agent that works in a demo. Kodeus works on the step after that: running the agent for real, inside a company’s own systems, with each run checked and recorded.",
+    "The venture presented its work to ARTPARK as part of the 2026 TIR cohort."
+  ],
+  "sections": [
+    {
+      "h2": "Describe the agent, and Kodeus builds it.",
+      "toc": "What it does",
+      "blocks": [
+        "A team describes the agent it needs in plain language. Kodeus builds it from any model and any tool, including tools connected through MCP, and runs it inside the customer’s own virtual private cloud (VPC).",
+        "The company’s runtime is the part that stays in charge while the agent works. Agents run inside the customer’s VPC with per-user credentials, policy checks before they act and human approval where it is needed. Every run is traced.",
+        {
+          "panel": {
+            "title": "How Kodeus runs an agent",
+            "items": [
+              [
+                "Runs in your VPC",
+                "The agent runs inside the customer’s own cloud, not on Kodeus’s."
+              ],
+              [
+                "Per-user credentials",
+                "An agent acts with the access of the person it works for."
+              ],
+              [
+                "Policy before action",
+                "Checks run before an agent acts, with human approval where needed."
+              ],
+              [
+                "Every run traced",
+                "Each run is recorded, so it can be reviewed later."
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "h2": "Agents already running.",
+      "toc": "On Kodeus",
+      "blocks": [
+        "The deck lists three agents on Kodeus. Warren, an AI fund manager, and Nash, for finance operations, are live. Alpha, for agent testing, is in development."
+      ]
+    },
+    {
+      "h2": "The team.",
+      "toc": "Team",
+      "blocks": [
+        "Murali Reddy, the CEO, is a two-time founder with more than 22 years in software, and previously founded Bullieverse. Sooryah Pokkali, the CBO, is a three-time founder with more than 24 years of experience, and founded Bitsilla, which Paytm acquired. Vamsi Reddy, who heads engineering, has more than 20 years in distributed systems. The engineering team has seven members.",
+        {
+          "people": [
+            {
+              "name": "Murali Reddy",
+              "role": "CEO"
+            },
+            {
+              "name": "Sooryah Pokkali",
+              "role": "CBO"
+            },
+            {
+              "name": "Vamsi Reddy",
+              "role": "Engineering Head"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    [
+      "Final presentation V3, Technology Innovators in Residence, cohort 2026 (ARTPARK, internal), page 8",
+      ""
+    ],
+    [
+      "Kodeus",
+      "https://kodeus.ai/"
+    ],
+    [
+      "ARTPARK, Technology Innovator in Residence programme",
+      "/about/programs/tir"
+    ]
+  ]
+}

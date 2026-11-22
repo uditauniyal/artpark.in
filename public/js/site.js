@@ -432,7 +432,7 @@
         var el = b.querySelector('.pf-domain-n'); if (el) el.textContent = k;
       });
       pf.querySelector('[data-pcount]').textContent = n + ' ' + NOUN[prog][n === 1 ? 0 : 1];
-      pf.querySelector('[data-programme-note]').hidden = prog !== 'Social';
+      var note = pf.querySelector('[data-programme-note]'); if (note) note.hidden = prog !== 'Social'; // Social removed 2026-11-22
     };
     dbtns.forEach(function (b) { b.addEventListener('click', function () { press(dbtns, b); dom = b.getAttribute('data-domain'); apply(); }); });
     gbtns.forEach(function (b) { b.addEventListener('click', function () { press(gbtns, b); prog = b.getAttribute('data-programme'); apply(); }); });

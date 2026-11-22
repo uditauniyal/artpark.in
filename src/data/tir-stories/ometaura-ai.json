@@ -1,0 +1,46 @@
+{
+  "slug": "ometaura-ai",
+  "company": "Ometaura AI",
+  "draft": true,
+  "deckPages": [6],
+  "tag": "FOUNDER STORY",
+  "kicker": "Warehouse robotics",
+  "title": "A picking robot with three straight axes.",
+  "standfirst": "Abhishek Gupta founded Ometaura AI to build Omi-1, a warehouse picking robot for logistics in India and abroad. Instead of a jointed arm, it moves along three straight axes.",
+  "meta": ["ARTPARK Stories", "About 2 min read", "Ometaura AI, ARTPARK, Bengaluru"],
+  "website": "https://ometaura.ai/",
+  "hero": null,
+  "lead": [
+    "Most robot arms bend at several joints, like a human arm. Omi-1 is built differently: a Cartesian robot that moves up and down, and reaches in and out, along straight axes mounted on a mobile base.",
+    "Ometaura AI is in ARTPARK’s Technology Innovator in Residence (TIR) programme, 2026 cohort."
+  ],
+  "sections": [
+    {
+      "h2": "Why straight lines.",
+      "toc": "The robot",
+      "blocks": [
+        { "panel": { "title": "Omi-1, as presented", "items": [
+          ["Vertical reach", "2,200 mm."],
+          ["Extension", "A telescoping arm that reaches from 200 to 800 mm."],
+          ["Sensing", "A 360° lidar and an RGB-D depth camera, on a mobile robot base."]
+        ] } },
+        "The company argues that the Cartesian design pays off in four ways. The control maths is simple and has no singularities, the awkward positions where a jointed arm loses control. A warehouse technician can repair it in hours rather than days. With three axes instead of eight joints, there are far fewer manufacturing tolerances to stack up, which the team says makes assembly about ten times simpler. And fewer parts should mean the robot is available for work more of the time."
+      ]
+    },
+    {
+      "h2": "Three robots before this one.",
+      "toc": "The founder",
+      "blocks": [
+        "Abhishek Gupta was co-founder and CEO of Open Droids, which built three robots under Abhishek: R1D3, a single-arm mobile manipulator; R2D3, a dual-arm mobile manipulator; and Droid 1, a healthcare robot.",
+        "Abhishek exhibited at CES 2025 in Las Vegas and at IFA Berlin, and spoke at the AI for Good summit of the UN’s International Telecommunication Union in Geneva.",
+        { "people": [
+          { "name": "Abhishek Gupta", "role": "Founder and CEO" }
+        ] }
+      ]
+    }
+  ],
+  "sources": [
+    ["ARTPARK, Technology Innovator in Residence 2026 final presentations (V3), page 6", ""],
+    ["Ometaura AI", "https://ometaura.ai/"]
+  ]
+}

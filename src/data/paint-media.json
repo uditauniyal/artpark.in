@@ -1,143 +1,251 @@
 {
- "_note": "Painterly treatment of real photographs (tools/paint.cjs: repeated Kuwahara, gentle banding, warm/violet split tone, soft ink line, paper grain). Originals and sources are in the other *media.json files.",
- "images": [
-  {
-   "out": "paint/tile-algofet.webp",
-   "src": "research/img/algofet-AlgoPAD_with+Drone.jpg",
-   "maxW": 1300,
-   "passes": [
-    4,
-    3
-   ],
-   "ink": 0.4,
-   "levels": 9
-  },
-  {
-   "out": "paint/tile-strider.webp",
-   "src": "research/img/founders/strider-robotics-team.webp",
-   "maxW": 1300,
-   "passes": [
-    4,
-    3
-   ],
-   "ink": 0.4,
-   "levels": 9
-  },
-  {
-   "out": "paint/tile-astrome.webp",
-   "src": "research/img/founders/astrome-team.webp",
-   "maxW": 1300,
-   "passes": [
-    4,
-    3
-   ],
-   "ink": 0.4,
-   "levels": 9
-  },
-  {
-   "out": "paint/tile-yaanendriya.webp",
-   "src": "research/img/founders/yaanendriya-founders.jpg",
-   "maxW": 1300,
-   "passes": [
-    4,
-    3
-   ],
-   "ink": 0.4,
-   "levels": 9
-  },
-  {
-   "out": "paint/tile-flo.webp",
-   "src": "research/img/founders/flo-mobility-two-men-haulers.jpg",
-   "maxW": 1300,
-   "passes": [
-    4,
-    3
-   ],
-   "ink": 0.4,
-   "levels": 9
-  },
-  {
-   "out": "paint/tile-qosmic.webp",
-   "src": "../versions/v7/public/assets/v6/qosmic-mirror-hardware.jpg",
-   "maxW": 1300,
-   "passes": [
-    4,
-    3
-   ],
-   "ink": 0.4,
-   "levels": 9,
-   "crop": [
-    0,
-    0,
-    1080,
-    640
-   ]
-  },
-  {
-   "out": "paint/tile-algobotix.webp",
-   "src": "research/img/founders/algobotix-team1.jpg",
-   "maxW": 1300,
-   "passes": [
-    4,
-    3
-   ],
-   "ink": 0.4,
-   "levels": 9
-  },
-  {
-   "out": "paint/tile-sakar.webp",
-   "src": "research/img/founders/sakar-robotics-lisa.jpg",
-   "maxW": 1300,
-   "passes": [
-    4,
-    3
-   ],
-   "ink": 0.4,
-   "levels": 9
-  },
-  {
-   "out": "paint/tile-udot.webp",
-   "src": "research/img/founders/udot-students-cover.jpg",
-   "maxW": 1300,
-   "passes": [
-    4,
-    3
-   ],
-   "ink": 0.4,
-   "levels": 9
-  },
-  {
-   "out": "paint/slide-algofet.webp",
-   "src": "research/img/algofet-AlgoPAD_with+Drone.jpg",
-   "maxW": 1400,
-   "passes": [
-    4,
-    3
-   ],
-   "ink": 0.4,
-   "levels": 9
-  },
-  {
-   "out": "paint/slide-qosmic.webp",
-   "src": "research/img/qosmic-aloke-kumar.jpg",
-   "maxW": 1400,
-   "passes": [
-    4,
-    3
-   ],
-   "ink": 0.4,
-   "levels": 9
-  },
-  {
-   "out": "paint/slide-vaani.webp",
-   "src": "research/img/site/VJM-8.jpg",
-   "maxW": 1400,
-   "passes": [
-    4,
-    3
-   ],
-   "ink": 0.4,
-   "levels": 9
-  }
- ]
+  "_note": "Painterly treatment of real photographs (tools/paint.cjs: repeated Kuwahara, gentle banding, warm/violet split tone, soft ink line, paper grain). Originals and sources are in the other *media.json files.",
+  "images": [
+    {
+      "out": "paint/tile-algofet.webp",
+      "src": "research/img/algofet-AlgoPAD_with+Drone.jpg",
+      "maxW": 1300,
+      "passes": [
+        4,
+        3
+      ],
+      "ink": 0.4,
+      "levels": 9
+    },
+    {
+      "out": "paint/tile-strider.webp",
+      "src": "research/img/founders/strider-robotics-team.webp",
+      "maxW": 1300,
+      "passes": [
+        4,
+        3
+      ],
+      "ink": 0.4,
+      "levels": 9
+    },
+    {
+      "out": "paint/tile-astrome.webp",
+      "src": "research/img/founders/astrome-team.webp",
+      "maxW": 1300,
+      "passes": [
+        4,
+        3
+      ],
+      "ink": 0.4,
+      "levels": 9
+    },
+    {
+      "out": "paint/tile-yaanendriya.webp",
+      "src": "research/img/founders/yaanendriya-founders.jpg",
+      "maxW": 1300,
+      "passes": [
+        4,
+        3
+      ],
+      "ink": 0.4,
+      "levels": 9
+    },
+    {
+      "out": "paint/tile-flo.webp",
+      "src": "research/img/founders/flo-mobility-two-men-haulers.jpg",
+      "maxW": 1300,
+      "passes": [
+        4,
+        3
+      ],
+      "ink": 0.4,
+      "levels": 9
+    },
+    {
+      "out": "paint/tile-qosmic.webp",
+      "src": "../versions/v7/public/assets/v6/qosmic-mirror-hardware.jpg",
+      "maxW": 1300,
+      "passes": [
+        4,
+        3
+      ],
+      "ink": 0.4,
+      "levels": 9,
+      "crop": [
+        0,
+        0,
+        1080,
+        640
+      ]
+    },
+    {
+      "out": "paint/tile-algobotix.webp",
+      "src": "research/img/founders/algobotix-team1.jpg",
+      "maxW": 1300,
+      "passes": [
+        4,
+        3
+      ],
+      "ink": 0.4,
+      "levels": 9
+    },
+    {
+      "out": "paint/tile-sakar.webp",
+      "src": "research/img/founders/sakar-robotics-lisa.jpg",
+      "maxW": 1300,
+      "passes": [
+        4,
+        3
+      ],
+      "ink": 0.4,
+      "levels": 9
+    },
+    {
+      "out": "paint/tile-udot.webp",
+      "src": "research/img/founders/udot-students-cover.jpg",
+      "maxW": 1300,
+      "passes": [
+        4,
+        3
+      ],
+      "ink": 0.4,
+      "levels": 9
+    },
+    {
+      "out": "paint/slide-algofet.webp",
+      "src": "research/img/algofet-AlgoPAD_with+Drone.jpg",
+      "maxW": 1400,
+      "passes": [
+        4,
+        3
+      ],
+      "ink": 0.4,
+      "levels": 9
+    },
+    {
+      "out": "paint/slide-qosmic.webp",
+      "src": "research/img/qosmic-aloke-kumar.jpg",
+      "maxW": 1400,
+      "passes": [
+        4,
+        3
+      ],
+      "ink": 0.4,
+      "levels": 9
+    },
+    {
+      "out": "paint/slide-vaani.webp",
+      "src": "research/img/site/VJM-8.jpg",
+      "maxW": 1400,
+      "passes": [
+        4,
+        3
+      ],
+      "ink": 0.4,
+      "levels": 9
+    },
+    {
+      "out": "tir/hardstone-electric-hero.webp",
+      "src": "research/img/tir/src-hardstone-electric.png",
+      "maxW": 1400,
+      "passes": [
+        4,
+        3
+      ],
+      "ink": 0.4,
+      "levels": 9,
+      "note": "TIR 2026 placeholder hero (Nirav, 2026-11-22: good dummy in the site watercolour look until Akshay sends photos): the venture's own image from the final presentation V3, cropped and upscaled to 1400x788."
+    },
+    {
+      "out": "tir/xspecies-ai-hero.webp",
+      "src": "research/img/tir/src-xspecies-ai.png",
+      "maxW": 1400,
+      "passes": [
+        4,
+        3
+      ],
+      "ink": 0.4,
+      "levels": 9,
+      "note": "TIR 2026 placeholder hero (Nirav, 2026-11-22: good dummy in the site watercolour look until Akshay sends photos): the venture's own image from the final presentation V3, cropped and upscaled to 1400x788."
+    },
+    {
+      "out": "tir/natheon-hero.webp",
+      "src": "research/img/tir/src-natheon.png",
+      "maxW": 1400,
+      "passes": [
+        4,
+        3
+      ],
+      "ink": 0.4,
+      "levels": 9,
+      "note": "TIR 2026 placeholder hero (Nirav, 2026-11-22: good dummy in the site watercolour look until Akshay sends photos): the venture's own image from the final presentation V3, cropped and upscaled to 1400x788."
+    },
+    {
+      "out": "tir/gahan-ai-hero.webp",
+      "src": "research/img/tir/src-gahan-ai.png",
+      "maxW": 1400,
+      "passes": [
+        4,
+        3
+      ],
+      "ink": 0.4,
+      "levels": 9,
+      "note": "TIR 2026 placeholder hero (Nirav, 2026-11-22: good dummy in the site watercolour look until Akshay sends photos): the venture's own image from the final presentation V3, cropped and upscaled to 1400x788."
+    },
+    {
+      "out": "tir/blueforge-robotics-hero.webp",
+      "src": "research/img/tir/src-blueforge-robotics.png",
+      "maxW": 1400,
+      "passes": [
+        4,
+        3
+      ],
+      "ink": 0.4,
+      "levels": 9,
+      "note": "TIR 2026 placeholder hero (Nirav, 2026-11-22: good dummy in the site watercolour look until Akshay sends photos): the venture's own image from the final presentation V3, cropped and upscaled to 1400x788."
+    },
+    {
+      "out": "tir/bloomrehab-hero.webp",
+      "src": "research/img/tir/src-bloomrehab.png",
+      "maxW": 1400,
+      "passes": [
+        4,
+        3
+      ],
+      "ink": 0.4,
+      "levels": 9,
+      "note": "TIR 2026 placeholder hero (Nirav, 2026-11-22: good dummy in the site watercolour look until Akshay sends photos): the venture's own image from the final presentation V3, cropped and upscaled to 1400x788."
+    },
+    {
+      "out": "tir/viscotrack-hero.webp",
+      "src": "research/img/tir/src-viscotrack.png",
+      "maxW": 1400,
+      "passes": [
+        4,
+        3
+      ],
+      "ink": 0.4,
+      "levels": 9,
+      "note": "TIR 2026 placeholder hero (Nirav, 2026-11-22: good dummy in the site watercolour look until Akshay sends photos): the venture's own image from the final presentation V3, cropped and upscaled to 1400x788."
+    },
+    {
+      "out": "tir/rosa-tech-hero.webp",
+      "src": "research/img/tir/web/rosa-tech-1.jpg",
+      "maxW": 1400,
+      "passes": [
+        4,
+        3
+      ],
+      "ink": 0.4,
+      "levels": 9,
+      "note": "TIR 2026 placeholder hero: real photo from rosatech.in (their tracked robot on rough ground), painted in the site style until Akshay sends photos."
+    },
+    {
+      "out": "tir/versor-robotics-hero.webp",
+      "src": "research/img/tir/src-versor-robotics.png",
+      "maxW": 1400,
+      "passes": [
+        4,
+        3
+      ],
+      "ink": 0.4,
+      "levels": 9,
+      "note": "TIR 2026 placeholder hero (Nirav, 2026-11-22: good dummy in the site watercolour look until Akshay sends photos): the venture's own image from the final presentation V3, cropped and upscaled to 1400x788."
+    }
+  ]
 }

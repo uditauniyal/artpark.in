@@ -1,0 +1,43 @@
+{
+  "slug": "heed",
+  "company": "HEED",
+  "tag": "FOUNDER STORY",
+  "kicker": "Marine propulsion",
+  "title": "An electric jet for the water.",
+  "standfirst": "Ratheesh M. Yogananda founded HEED to build electric hydrojet propulsion for craft from recreational boards to commercial, autonomous and defence vessels. It is part of ARTPARK’s Technology Innovator in Residence cohort of 2026.",
+  "meta": ["ARTPARK Stories", "About 1 min read", "HEED, ARTPARK, Bengaluru"],
+  "website": "https://heedjets.com/",
+  "hero": null,
+  "lead": [
+    "HEED is building high-performance electric hydrojet technology for the next generation of marine mobility, from recreational watercraft to commercial, autonomous and defence applications."
+  ],
+  "sections": [
+    {
+      "h2": "The platform.",
+      "toc": "The platform",
+      "blocks": [
+        "The company describes its propulsion platform as proprietary and scalable. It is designed to give high thrust, efficiency and the ability to run in shallow water, in a compact package, and to reduce dependence on conventional marine propulsion.",
+        "HEED names four uses for it: recreation, naval defence, logistics and unmanned craft.",
+        "The craft shown in its TIR 2026 presentation is the ESF09, an electric jetboard."
+      ]
+    },
+    {
+      "h2": "The team.",
+      "toc": "The team",
+      "blocks": [
+        "Ratheesh M. Yogananda, founder and CEO, is a mechanical engineer with more than ten years in industry. The engineering team has Guru Prasad, CDO, with six years of design experience and a Master of Design from IIT Guwahati; Dhananjay S, electronics and communication system engineer, with five years of design experience; and Ullas M V, mechanical system engineer, with three.",
+        { "people": [
+          { "name": "Ratheesh M. Yogananda", "role": "Founder and CEO" },
+          { "name": "Guru Prasad", "role": "CDO" },
+          { "name": "Dhananjay S", "role": "E&C System Engineer" },
+          { "name": "Ullas M V", "role": "Mechanical System Engineer" }
+        ] },
+        "HEED is part of ARTPARK’s Technology Innovator in Residence (TIR) programme, 2026 cohort, which gives innovators six months, funding and IISc infrastructure to take lab-proven technology towards a product and a company."
+      ]
+    }
+  ],
+  "sources": [
+    ["ARTPARK, Technology Innovator in Residence 2026, final presentations (V3), page 19", ""],
+    ["HEED", "https://heedjets.com/"]
+  ]
+}

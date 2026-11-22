@@ -1,15 +1,17 @@
 // Portfolio: ported from .reference/claude-design/Portfolio.dc.html.
-// Batch 2 (2026-10-29): the 2026 portfolio. A programme switch (All / Innovations / Startups / Social since the
+// Batch 2 (2026-10-29): the 2026 portfolio. A programme switch (All / Innovations / Startups; Social removed 2026-11-22; since the
 // manager's 2026-11-19 design) and a domain sidebar filter the grid together (public/js/site.js).
 // Each card opens the founder story, or the company's site when there is no story yet.
 const fs = require('fs');
 const path = require('path');
 const { esc, page, R, floatStage } = require('../lib.cjs');
 const C = require('../data/content.cjs');
-const { all: stories, AWAITING_APPROVAL } = require('./stories.cjs');
+const { all: stories, tir: tirStories, AWAITING_APPROVAL } = require('./stories.cjs');
 
 // A story awaiting the founder's approval is hidden on the public sites, so its card opens the company's website.
 const hasStory = new Set(stories.map((s) => s.slug).filter((slug) => !AWAITING_APPROVAL.has(slug)));
+// TIR 2026 innovators whose story page is built (src/pages/stories.cjs leaves out held or picture-less drafts).
+const hasTirStory = new Set((tirStories || []).map((s) => s.slug));
 // Manager (2026-11-19 design): A-Thon is no longer listed (35 companies). Nirav (2026-11-20): A-Thon is no longer with
 // ARTPARK, so its story is not published either (src/pages/stories.cjs).
 const LISTED = C.portfolio.filter((c) => c.slug !== 'a-thon');
@@ -54,13 +56,13 @@ ${[['', 'All domains', domainCount('')], ...C.DOMAIN_LIST.map((d) => [d, d, doma
       <div class="pf-bar">
         <span data-pcount class="pf-count">${CARDS.length} in the portfolio</span>
         <div class="pf-programme" role="group" aria-label="Programme">
-${['All', 'Innovations', 'Startups', 'Social'].map((g, i) => `          <button type="button" data-programme="${g}" aria-pressed="${i === 0}">${g}</button>`).join('\n')}
+${['All', 'Innovations', 'Startups'].map((g, i) => `          <button type="button" data-programme="${g}" aria-pressed="${i === 0}">${g}</button>`).join('\n')}
         </div>
       </div>
-      <p data-programme-note hidden class="pf-note">Social impact listings are coming soon. Showing the whole portfolio meanwhile.</p>
+      <!-- Nirav (2026-11-22): no Social filter for now; the page describes a deep-tech portfolio. -->
       <div class="pf-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;margin-top:20px">
 ${CARDS.map((c) => {
-  const story = c.prog === 'Startups' && hasStory.has(c.slug);
+  const story = (c.prog === 'Startups' && hasStory.has(c.slug)) || (c.prog === 'Innovations' && hasTirStory.has(c.slug));
   const href = story ? `${R.stories}/${c.slug}` : c.website;
   // No story and no website (some TIR ventures): a plain card, not a link.
   const tag = href ? 'a' : 'div';

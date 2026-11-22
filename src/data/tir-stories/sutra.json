@@ -1,0 +1,57 @@
+{
+  "slug": "sutra",
+  "company": "SUTRA",
+  "draft": true,
+  "deckPages": [5],
+  "tag": "FOUNDER STORY",
+  "kicker": "Manufacturing execution for small factories",
+  "title": "Fixing the line while it is still running.",
+  "standfirst": "Harshit Kadam and Dr. Sachin Karadgi are building SUTRA, short for Semantic Unified Traceability & Real-time Analytics: a manufacturing execution system (MES) that runs on the shop floor of small and medium manufacturers, with no dependence on the cloud.",
+  "meta": ["ARTPARK Stories", "About 3 min read", "SUTRA, ARTPARK, Bengaluru"],
+  "website": "",
+  "hero": null,
+  "lead": [
+    "In many factories, data from the machines sits in separate silos and is looked at only after a shift ends. By then, a process that drifted has already produced scrap.",
+    "SUTRA is built to act during the shift instead. It is in ARTPARK’s Technology Innovator in Residence (TIR) programme, 2026 cohort."
+  ],
+  "sections": [
+    {
+      "h2": "Why existing systems miss.",
+      "toc": "The problem",
+      "blocks": [
+        "The team sees two kinds of MES that do not suit small and medium manufacturers. The large enterprise system needs heavy investment and months to deploy, and reports after the shift, too late to stop a deviation on the line. The cloud MES makes its decisions off site, so it depends on the internet link, adds delay, and sends sensitive process and recipe data out of the factory.",
+        "SUTRA runs at the line instead, with the data staying on site."
+      ]
+    },
+    {
+      "h2": "Five layers on the line.",
+      "toc": "How it works",
+      "blocks": [
+        "SUTRA is built in five layers, each of which can be deployed on its own. A factory can start by collecting machine data and switch on closed-loop control when it is ready.",
+        { "panel": { "title": "The five layers", "items": [
+          ["L0 · Shop floor", "Production lines, machine tools, sensors, PLCs and test stations."],
+          ["L1 · Protocol abstraction", "Vendor-agnostic drivers for OPC UA, MQTT 5, Modbus and fieldbuses."],
+          ["L2 · Semantic normalisation", "One common event model and ontology, with genealogy and recipe mapping, so different machines speak the same language."],
+          ["L3 · Edge inference", "In-line anomaly detection, statistical gating and a small language model (SLM) planner, running locally."],
+          ["L4 · Closed-loop action", "Automatic setpoint adjustments, recipe tuning and guidance for operators."]
+        ] } },
+        "Results from final inspection and testing are fed back to tune the process steps further up the line."
+      ]
+    },
+    {
+      "h2": "MES experience, and ARTPARK roots.",
+      "toc": "The team",
+      "blocks": [
+        "Harshit Kadam leads the work. Harshit studied electronics and communication at KLE Tech, was an AI/ML intern at ARTPARK @ IISc, and has IEEE and Springer publications.",
+        "Dr. Sachin Karadgi is co-lead. Sachin studied mechanical engineering, took an MS in Automation and Robotics at the Technical University of Dortmund and a PhD at the University of Siegen. Sachin has 12 years of MES experience, including at Tieto Germany, and nine years of teaching at KLE Technological University. Sachin has worked with aerospace, automotive and process industries and contributed to ISO and VDMA standards.",
+        { "people": [
+          { "name": "Harshit Kadam", "role": "Lead" },
+          { "name": "Dr. Sachin Karadgi", "role": "Co-lead" }
+        ] }
+      ]
+    }
+  ],
+  "sources": [
+    ["ARTPARK, Technology Innovator in Residence 2026 final presentations (V3), page 5", ""]
+  ]
+}

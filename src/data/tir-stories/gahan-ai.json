@@ -1,0 +1,102 @@
+{
+  "slug": "gahan-ai",
+  "company": "Gahan AI",
+  "draft": true,
+  "deckPages": [
+    10
+  ],
+  "tag": "FOUNDER STORY",
+  "kicker": "Imaging radar on a chip",
+  "title": "Radar that sees like LiDAR, on one chip.",
+  "standfirst": "Gahan AI is building an imaging radar system-on-chip: a single, low-power chip meant to give a vehicle a dense, LiDAR-like picture of the road with radar’s robustness in all weather, at radar cost. Its current radar already runs on vehicles. It is part of ARTPARK’s Technology Innovator in Residence (TIR) cohort of 2026.",
+  "meta": [
+    "ARTPARK Stories",
+    "About 2 min read",
+    "Gahan AI, ARTPARK, Bengaluru"
+  ],
+  "website": "https://gahanai.com/",
+  "hero": null,
+  "lead": [
+    "Cars and trucks use radar because it keeps working in rain, fog and dark, but radar’s picture is coarse. Gahan AI wants radar to see in far more detail, without the cost of LiDAR.",
+    "The company says it is building the world’s first single-chip, low-power commercial PC-FMCW radar SoC."
+  ],
+  "sections": [
+    {
+      "h2": "A code dimension for radar.",
+      "toc": "The technology",
+      "blocks": [
+        "Gahan AI’s radar uses phase-coded chirps, for which it has filed a patent. The coding adds a dimension that allows coded MIMO, many transmitters and receivers working at once, and makes the radar more resilient to interference from other radars. Fractional FFT (FRFT) processing sharpens range and resolution.",
+        "Its DRWIG 4D design puts all of this on a single die: 576 virtual channels, from 24 transmitters and 24 receivers, for a dense, LiDAR-like point cloud. The chip is planned on GlobalFoundries’ 45 nm RF-SOI process, and the company is fabless."
+      ]
+    },
+    {
+      "h2": "Already on trucks.",
+      "toc": "On the road",
+      "blocks": [
+        "Its current product, DRWIG 3D, already ships, using a pseudo PC-FMCW approach on a TI chipset. The new chip is designed to drop in beneath the same antenna and firmware.",
+        "The long-range version, DRWIG 3D LRR Pro, has been mounted on a truck and on a passenger vehicle. The company reports paid programmes with automotive manufacturers and suppliers.",
+        {
+          "panel": {
+            "title": "DRWIG 3D LRR Pro, as presented",
+            "items": [
+              [
+                "260 m",
+                "Detection range; a pedestrian at 160 m and a two-wheeler at 180 m."
+              ],
+              [
+                "80 objects",
+                "Tracked per frame, at 20 Hz."
+              ],
+              [
+                "65° field of view",
+                "A 105 m wide detection range at 150 m, which removes the need for a separate short-range radar."
+              ],
+              [
+                "2.5 W, 65 cm³",
+                "Power and size of the unit."
+              ],
+              [
+                "Groundwork",
+                "Four patents filed, 10 TB of annotated data and 30,000 km of road validation."
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "h2": "The team.",
+      "toc": "Team",
+      "blocks": [
+        "Dr. Pallab Maji, co-founder and CEO, has a PhD in machine learning and signal processing and more than 12 years at Mercedes-Benz R&D, NVIDIA and OLA Electric, including leading Daimler’s Robocar demo in San Jose. Sohini Hazra, co-founder and COO, holds an MS in computer science and data analytics and an executive MBA from IIM Bangalore, and scaled the Mercedes-Benz R&D India data pipeline from 2 GB to 18 TB a day.",
+        "The wider team includes Dr. Dipanjan Bhadra, a principal engineer at Marvell Technology, Dr. Sudeendra Kumar K, an associate professor at PES University, and three full-time research engineers, Pavan Patil, Aswin Kumar and Amogh Purohit.",
+        {
+          "people": [
+            {
+              "name": "Dr. Pallab Maji",
+              "role": "Co-founder & CEO"
+            },
+            {
+              "name": "Sohini Hazra",
+              "role": "Co-founder & COO"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    [
+      "Final presentation V3, Technology Innovators in Residence, cohort 2026 (ARTPARK, internal), page 10",
+      ""
+    ],
+    [
+      "Gahan AI",
+      "https://gahanai.com/"
+    ],
+    [
+      "ARTPARK, Technology Innovator in Residence programme",
+      "/about/programs/tir"
+    ]
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "slug": "adwiser",
+  "company": "Adwiser",
+  "tag": "FOUNDER STORY",
+  "kicker": "Wireless networks",
+  "title": "Wi-Fi that keeps its timing.",
+  "standfirst": "ADWISER was developed at IISc by Shivam Vinayak Vatsa, with Prof. Anurag Kumar and Prof. Joy Kuri. As a venture, it is turning ordinary Wi-Fi into a network that can guarantee delay and speed to robots, cameras and sensors. It is part of ARTPARK’s Technology Innovator in Residence cohort of 2026.",
+  "meta": ["ARTPARK Stories", "About 3 min read", "Adwiser, ARTPARK, Bengaluru"],
+  "website": "https://cni.iisc.ac.in/projects/adwiser/",
+  "hero": null,
+  "lead": [
+    "On a busy Wi-Fi network, delay and throughput rise and fall with the traffic. For robots, cameras and sensors that need their data on time, that uncertainty is the problem.",
+    "Adwiser’s software makes Wi-Fi deterministic. A central controller orchestrates airtime across the network, so that latency stays within bounds and throughput meets agreed levels, over standard 802.11 Wi-Fi."
+  ],
+  "sections": [
+    {
+      "h2": "How it works.",
+      "toc": "The system",
+      "blocks": [
+        "Adwiser runs on existing infrastructure: standard access points (802.11ac, ax and be), with no new radios and no silicon changes. A central controller, offered as a service for observation, management and augmentation, sets one coordinated schedule. The managed access points cut airtime into scheduled slices, and endpoints such as mobile robots, cameras and sensors connect through a small HAT or dongle.",
+        { "panel": { "title": "What the system does", "items": [
+          ["Real-time and bulk traffic together", "Gated queues for each traffic class and dynamic scheduling maps keep latency-critical flows apart from bulk transfers, uplink and downlink."],
+          ["Sub-millisecond synchronisation", "Scheduled probing holds mean clock precision at about 75 µs under peak load."],
+          ["Learning-assisted scheduling", "Neural network inference adapts link scheduling as radio and network conditions change."],
+          ["Guaranteed throughput", "A guaranteed minimum bitrate for a target device, for example 75 Mbps."]
+        ] } }
+      ]
+    },
+    {
+      "h2": "Against ordinary Wi-Fi.",
+      "toc": "Results",
+      "blocks": [
+        { "panel": { "title": "Results reported by the team", "items": [
+          ["Robots on two co-channel access points", "16, against a maximum of 6 on default Wi-Fi before latency breaks the quality-of-service target."],
+          ["Sensing and control delay", "19.26 ms round trip at the 99.9th percentile, against 185.1 ms on legacy Wi-Fi."],
+          ["Six concurrent HD video streams", "Mean opinion score 3.91, against 1.23, unplayable, on legacy Wi-Fi."],
+          ["Throughput", "About 2 times higher downlink (17.46 to 33.99 Mbps) and 8 times higher uplink (2.99 to 24.47 Mbps), geometric means."]
+        ] } },
+        "These are the team’s own measurements, as given in its TIR 2026 final presentation."
+      ]
+    },
+    {
+      "h2": "The team.",
+      "toc": "The team",
+      "blocks": [
+        "Shivam Vinayak Vatsa, co-founder and technology lead, led the development of ADWISER at IISc. Shivam has more than nine years in systems and networks, two patents and six publications, and previously worked at ABB and at an openRAN startup.",
+        "Prof. Anurag Kumar, Honorary Professor in Electrical Communication Engineering at IISc, has more than 40 years in communication networks and cyber-physical systems. Prof. Joy Kuri, Professor in Electronic Systems Engineering at IISc, has more than 30 years in network modelling and control. Both are co-founders and advisors.",
+        { "people": [
+          { "name": "Shivam Vinayak Vatsa", "role": "Co-founder and Technology Lead" },
+          { "name": "Prof. Anurag Kumar", "role": "Co-founder and Advisor" },
+          { "name": "Prof. Joy Kuri", "role": "Co-founder and Advisor" }
+        ] },
+        "Adwiser is part of ARTPARK’s Technology Innovator in Residence (TIR) programme, 2026 cohort, which gives innovators six months, funding and IISc infrastructure to take lab-proven technology towards a product and a company."
+      ]
+    }
+  ],
+  "sources": [
+    ["ARTPARK, Technology Innovator in Residence 2026, final presentations (V3), page 18", ""],
+    ["IISc, ADWISER project page", "https://cni.iisc.ac.in/projects/adwiser/"]
+  ]
+}

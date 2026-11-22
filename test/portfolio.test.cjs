@@ -59,15 +59,17 @@ test('no link or file for a removed startup anywhere in the built site', () => {
   const hits = [];
   for (const f of fs.readdirSync(dist, { recursive: true })) {
     // Versor Robotics left the startup list on 2026-10-29 but is a Technology Innovator in Residence of the 2026 cohort
-    // (cohort presentation V3), so its TIR card and logo are allowed; its old startup story stays gone.
-    if (/niral-networks|velastra/.test(f) || (/versor-robotics/.test(f) && !/logos[\\/]tir[\\/]versor-robotics\.webp$/.test(f))) hits.push(f);
-    if (f.endsWith('.html') && /niral-networks|stories\/velastra|stories\/versor-robotics/.test(fs.readFileSync(path.join(dist, f), 'utf8'))) hits.push(f + ' (content)');
+    // (cohort presentation V3): its TIR card, logo, TIR story page and painted hero are allowed (2026-11-23).
+    if (/niral-networks|velastra/.test(f)) hits.push(f);
+    if (f.endsWith('.html') && /niral-networks|stories\/velastra/.test(fs.readFileSync(path.join(dist, f), 'utf8'))) hits.push(f + ' (content)');
   }
   assert.deepEqual(hits, []);
   const cards = fs.readFileSync(path.join(dist, 'portfolio', 'index.html'), 'utf8').split(' data-company ').slice(1);
   assert.ok(!cards.some((c) => /^data-programme-of="Startups"/.test(c) && /Versor/.test(c.slice(0, 2500))), 'Versor is not a startup card');
   const v = JSON.parse(fs.readFileSync(path.join(ROOT, 'vercel.json'), 'utf8'));
-  for (const s of ['niral-networks', 'velastra', 'versor-robotics']) assert.ok(v.redirects.some((r) => r.source === `/stories/${s}` && r.destination === '/portfolio'), s);
+  for (const s of ['niral-networks', 'velastra']) assert.ok(v.redirects.some((r) => r.source === `/stories/${s}` && r.destination === '/portfolio'), s);
+  // Its TIR story replaces the old redirect.
+  assert.ok(!v.redirects.some((r) => r.source === '/stories/versor-robotics'), 'no redirect hides the Versor TIR story');
 });
 
 test('portfolio floating logos are the six chosen startups', () => {
@@ -82,7 +84,7 @@ test('portfolio page: programme switch, domain sidebar with counts, 35 cards, no
   execFileSync(process.execPath, ['tools/build.cjs'], { cwd: ROOT, stdio: 'pipe' });
   const html = fs.readFileSync(path.join(ROOT, 'dist', 'portfolio', 'index.html'), 'utf8');
   assert.equal((html.match(/data-domain="/g) || []).length, 6);
-  assert.deepEqual([...html.matchAll(/data-programme="([^"]+)"/g)].map((m) => m[1]), ['All', 'Innovations', 'Startups', 'Social']);
+  assert.deepEqual([...html.matchAll(/data-programme="([^"]+)"/g)].map((m) => m[1]), ['All', 'Innovations', 'Startups']); // Nirav (2026-11-22): Social removed for now
   assert.ok(!html.includes('data-sector-filter'));
   // 35 startups plus the 18 Technology Innovators in Residence of the 2026 cohort (user, 2026-11-20).
   assert.equal((html.match(/data-company /g) || []).length, 53);
@@ -98,6 +100,6 @@ test('portfolio page: programme switch, domain sidebar with counts, 35 cards, no
   const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => e.isDirectory() ? walk(path.join(d, e.name)) : e.name.endsWith('.html') ? [path.join(d, e.name)] : []);
   for (const f of walk(path.join(ROOT, 'dist'))) assert.ok(!fs.readFileSync(f, 'utf8').includes('href="/stories/a-thon"'), f);
   assert.match(html, /data-domain="Space Tech"[^>]*>[\s\S]*?Space Tech[\s\S]*?>3</); // two startups and Foucault
-  assert.match(html, /data-programme-note[^>]*hidden[^>]*>Social impact listings are coming soon\. Showing the whole portfolio meanwhile\./);
+  assert.ok(!html.includes('data-programme="Social"') && !html.includes('Social impact listings'), 'no Social filter (Nirav, 2026-11-22)');
   assert.match(html, /Company list from the ARTPARK Start Up portfolio 2026; Technology Innovators in Residence from the 2026 cohort\./);
 });

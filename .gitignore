@@ -9,3 +9,4 @@ research/*
 !research/careers-api.json
 .env.local
 .superpowers/
+.playwright-mcp/

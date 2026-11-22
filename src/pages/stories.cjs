@@ -13,6 +13,31 @@ const RETIRED = new Set(['a-thon']);
 const LISTING_ONLY = new Set(['kinesthetiq']);
 const all = (fs.existsSync(DIR) ? fs.readdirSync(DIR).filter((f) => f.endsWith('.json')).map((f) => JSON.parse(fs.readFileSync(path.join(DIR, f), 'utf8'))) : []).filter((s) => !RETIRED.has(s.slug) && !LISTING_ONLY.has(s.slug));
 
+// Technology Innovators in Residence, 2026 cohort (Nirav, 2026-11-22: they go live without waiting for approval).
+// One story per venture in src/data/tir-stories/<slug>.json, in the same layout as the founder stories. The hero picture
+// comes from the story itself or from src/data/tir-stories/heroes.json (slug -> hero), a painted placeholder until the
+// innovators' own photos arrive. A story with no hero picture yet is not built (a note says which), so the build never
+// breaks on one. Order follows the Innovations cards (src/data/tir-2026.json).
+const TIR_DIR = process.env.ARTPARK_TIR_DIR || path.join(__dirname, '..', 'data', 'tir-stories'); // tests point this at fixtures
+const PUBLIC = path.join(__dirname, '..', '..', 'public');
+const readJson = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
+const TIR_HEROES = fs.existsSync(path.join(TIR_DIR, 'heroes.json')) ? readJson(path.join(TIR_DIR, 'heroes.json')) : {};
+const TIR_ORDER = (() => { const f = path.join(__dirname, '..', 'data', 'tir-2026.json'); return fs.existsSync(f) ? readJson(f).map((t) => t.slug) : []; })();
+// A draft marked "hold": true (with "holdReason") is not built either, and its Innovations card stays unlinked.
+const tirMissing = [], tirHeld = [];
+const tir = (fs.existsSync(TIR_DIR) ? fs.readdirSync(TIR_DIR).filter((f) => f.endsWith('.json') && f !== 'heroes.json') : [])
+  .map((f) => readJson(path.join(TIR_DIR, f)))
+  .map((s) => ({ ...s, tir: true, hero: s.hero || TIR_HEROES[s.slug] || null }))
+  .filter((s) => {
+    if (s.hold) { tirHeld.push(s.slug + (s.holdReason ? ` (${s.holdReason})` : '')); return false; }
+    const ok = s.hero && s.hero.image && fs.existsSync(path.join(PUBLIC, s.hero.image.replace(/^\//, '')));
+    if (!ok) tirMissing.push(s.slug);
+    return ok;
+  })
+  .sort((a, b) => (TIR_ORDER.indexOf(a.slug) + 1 || 999) - (TIR_ORDER.indexOf(b.slug) + 1 || 999));
+if (tirMissing.length) console.warn(`Note: ${tirMissing.length} TIR stories not built yet, no hero picture: ${tirMissing.join(', ')}.`);
+if (tirHeld.length) console.warn(`Note: ${tirHeld.length} TIR stories on hold, not built: ${tirHeld.join('; ')}.`);
+
 // Inline markup allowed in story text: **bold**, _italic_. Everything else is escaped.
 const md = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/(^|\W)_(.+?)_(?=\W|$)/g, '$1<i>$2</i>');
 
@@ -72,6 +97,12 @@ const nextCard = (s) => {
   if (s.slug === 'algofet') return { eyebrow: 'Next in the series', href: R.stories + '/qosmic', bg: 'var(--artblue)', kicker: '02 · BUILD THE ENTERPRISE', title: by('qosmic').title, cta: 'Read Story 02' };
   if (s.slug === 'qosmic') return { eyebrow: 'Next in the series', href: R.stories + '/vaani', bg: 'var(--accent-violet)', kicker: '03 · ENABLE THE ECOSYSTEM', title: by('vaani').title, cta: 'Read Story 03' };
   if (s.slug === 'vaani') return { eyebrow: 'After the series', href: R.home + '#believe', bg: 'var(--artblack)', kicker: 'SYSTEM · ENTERPRISE · ECOSYSTEM', title: 'What the three stories add up to.', cta: 'Read what we believe' };
+  // TIR stories lead to the next TIR story (in Innovations order), never into the founder chain, and vice versa.
+  if (s.tir) {
+    const n = tir[(tir.indexOf(s) + 1) % tir.length];
+    if (n === s) return { eyebrow: 'More innovators', href: R.portfolio, bg: 'var(--artblue)', kicker: 'TECHNOLOGY INNOVATORS IN RESIDENCE · 2026', title: 'See every TIR 2026 innovator in the portfolio.', cta: 'Open the portfolio' };
+    return { eyebrow: 'Next TIR story', href: R.stories + '/' + n.slug, bg: 'var(--artblue)', kicker: (n.company || n.slug).toUpperCase() + ' · ' + String(n.kicker || '').toUpperCase(), title: n.title, cta: 'Read the story' };
+  }
   // Stories awaiting the founder's approval are hidden on the public sites (vercel.json), so no card leads to them.
   const founders = all.filter((x) => !SERIES.has(x.slug) && (x === s || !AWAITING_APPROVAL.has(x.slug)));
   const n = founders[(founders.indexOf(s) + 1) % founders.length];
@@ -86,7 +117,7 @@ const storyPage = (s, T = THEME[s.kicker] || DEF) => ({
   <section data-screen-label="Story hero" style="background:${T.bg};color:#fff">
     <div style="max-width:1180px;margin:0 auto;padding:clamp(56px,8vw,104px) 24px clamp(48px,6vw,72px)">
       <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;font-size:12px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:${T.kick}">
-        <span style="background:var(--artlight);color:var(--artblue);padding:3px 8px;font-family:var(--font-display);font-weight:700;letter-spacing:0.06em">${esc(s.tag)}</span>
+        <span style="background:var(--artlight);color:var(--artblue);padding:3px 8px;font-family:var(--font-display);font-weight:700;letter-spacing:0.06em">${esc(s.tir ? 'TIR 2026 · Innovator' : s.tag)}</span>
         <span>${esc(s.kicker)}</span>
       </div>
       <h1 style="color:#fff;font-size:${T.h1};letter-spacing:-0.015em;margin-top:24px;max-width:${T.w}px">${esc(s.title)}</h1>
@@ -99,7 +130,7 @@ const storyPage = (s, T = THEME[s.kicker] || DEF) => ({
 
   <figure style="max-width:1180px;margin:0 auto;padding:0 24px">
     <div style="position:relative;width:100%;aspect-ratio:${s.hero.ratio || '21/9'};background:var(--paper-soft);margin-top:-1px;overflow:hidden"><img src="${s.hero.image}" alt="${esc(s.hero.alt)}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:${s.hero.fit || 'cover'};object-position:${s.hero.pos || '50% 50%'};display:block"></div>
-    <figcaption style="margin-top:10px;font-size:13px;line-height:1.5;color:var(--ink-dim)">${md(s.hero.caption)}</figcaption>
+    <figcaption style="margin-top:10px;font-size:13px;line-height:1.5;color:var(--ink-dim)">${md(s.hero.caption || '')}</figcaption>
   </figure>
 
   <div class="story-layout" style="max-width:1180px;margin:0 auto;padding:clamp(48px,7vw,88px) 24px;display:flex;flex-wrap:wrap;gap:48px 72px;align-items:flex-start">
@@ -141,6 +172,8 @@ ${s.sources.map(([label, url]) => `          <li>${esc(label)}${url ? `. <a href
 
 const drafts = all.reduce((n, st) => n + JSON.stringify(st).split('"draft":true').length - 1, 0);
 if (drafts && !process.env.ARTPARK_FINAL) console.warn(`Note: ${drafts} draft founder quotes are shown (see notes/draft-quotes.md). Build with ARTPARK_FINAL=1 to drop them.`);
-module.exports = all.map((s) => storyPage(s));
+module.exports = [...all, ...tir].map((s) => storyPage(s));
 module.exports.all = all;
+// Built TIR stories only (held or picture-less drafts are left out), for the Innovations cards on the portfolio.
+module.exports.tir = tir;
 module.exports.AWAITING_APPROVAL = AWAITING_APPROVAL;

@@ -1,0 +1,94 @@
+{
+  "slug": "foucault",
+  "company": "Foucault",
+  "draft": true,
+  "deckPages": [
+    11
+  ],
+  "tag": "FOUNDER STORY",
+  "kicker": "Sovereign navigation from space",
+  "title": "Navigation that survives the jammer.",
+  "standfirst": "Every satellite navigation system in use today, including India’s NavIC, broadcasts in the same L-band, so one cheap jammer can block them all at once. Foucault is designing a dedicated C-band navigation constellation in low Earth orbit, designed, owned and operated in India. It is part of ARTPARK’s Technology Innovator in Residence (TIR) cohort of 2026.",
+  "meta": [
+    "ARTPARK Stories",
+    "About 2 min read",
+    "Foucault, ARTPARK, Bengaluru"
+  ],
+  "website": "https://foucault.in/",
+  "hero": null,
+  "lead": [
+    "GPS, GLONASS, Galileo, BeiDou, QZSS and NavIC all share the L-band. A ₹5,000 jammer blankets all six at once, the company points out, so adding more constellations adds no resilience. It cites 1,951 GNSS interference events logged in Indian civil aviation over 24 months.",
+    "Foucault’s founder, Dr. Anurag Raghuvanshi, has spent 15 years in GNSS and resilient navigation."
+  ],
+  "sections": [
+    {
+      "h2": "Out of the L-band.",
+      "toc": "The approach",
+      "blocks": [
+        "Foucault plans to broadcast navigation signals from low Earth orbit (LEO) in the 5010–5030 MHz C-band, which is allocated to radio navigation satellite services. C-band sits outside the entire L-band jammer ecosystem.",
+        "At these frequencies the delay that the ionosphere adds to a signal falls roughly tenfold. That matters most over India, which lies under the equatorial ionisation anomaly."
+      ]
+    },
+    {
+      "h2": "Own what is different, buy the rest.",
+      "toc": "What it builds",
+      "blocks": [
+        "Foucault owns the signal design and its interface control document (ICD), the clock discipline that keeps the signal coherent, and the orbit determination behind its ephemeris. Platform hardware, the satellite bus and launch are bought, so capital goes only where the company is different.",
+        {
+          "panel": {
+            "title": "The Foucault navigation payload",
+            "items": [
+              [
+                "Signal core",
+                "Its own ICD, spreading codes and message structure, generated in software-defined radio and reconfigurable in orbit."
+              ],
+              [
+                "Timing",
+                "A chip-scale atomic reference, disciplined through to the transmitted code epoch."
+              ],
+              [
+                "Ephemeris",
+                "GNSS-based and kinematic precise orbit determination, feeding the navigation message."
+              ],
+              [
+                "Ground",
+                "A software-defined receiver reference design and RF interference detection, delivered as SaaS."
+              ]
+            ]
+          }
+        },
+        "The applications it has in mind include military and maritime navigation, indoor navigation, drones, rail traffic management, emergency services and secure IoT terminals."
+      ]
+    },
+    {
+      "h2": "Where it stands.",
+      "toc": "Stage",
+      "blocks": [
+        "The signal core and a constellation simulator are in development. Next, Foucault aims to take the payload to its critical design review (CDR) and make its ITU filing. Its first own demonstration satellites are planned for 2028–29.",
+        "Dr. Anurag Raghuvanshi, founder and chief executive, did a PhD and post-doctoral research in GNSS and was a systems engineer at Honeywell Aerospace, and leads the signal design, clock architecture and precise orbit determination. Senior advisors come from DRDO, ADA, HAL and PRL Ahmedabad.",
+        {
+          "people": [
+            {
+              "name": "Dr. Anurag Raghuvanshi",
+              "role": "Founder & Chief Executive"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    [
+      "Final presentation V3, Technology Innovators in Residence, cohort 2026 (ARTPARK, internal), page 11",
+      ""
+    ],
+    [
+      "Foucault",
+      "https://foucault.in/"
+    ],
+    [
+      "ARTPARK, Technology Innovator in Residence programme",
+      "/about/programs/tir"
+    ]
+  ]
+}

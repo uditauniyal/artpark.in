@@ -20,7 +20,7 @@ Last updated: 2026-11-22 (found during the move to the new laptop; checked again
 | 8 | Draft founder quotes are live | P1 | S | Founders' approval |
 | 9 | Careers is a 24 Oct snapshot, not live | P2 | M | Decision before 5 Dec |
 | 10 | Forms open the visitor's email app (no real submission) | P2 | M | Brevo setup |
-| 11 | Leaving Squarespace: the domain must move first | P2 | M | ARTPARK's Squarespace account |
+| 11 | Leaving Squarespace: website plan renews 7 Dec; the domain must move before it is cancelled | P1 | M | Udita/Nirav decision before 7 Dec |
 | 12 | Working notes from the old laptop are lost | P3 | S | Old laptop back from repair |
 | 13 | Small Windows annoyances in the dev tools | P3 | S | Nothing |
 | 14 | Nirav's exports are a stale copy of the whole site | P1 (process) | S | Nothing |
@@ -313,38 +313,77 @@ computers), nothing happens, and we never know someone tried.
 
 ## 11. Leaving Squarespace: the domain must move first
 
-**Plain.** The website no longer runs on Squarespace; it runs on Vercel. But Squarespace still holds the **domain name**
-artpark.in, the address book (DNS) that tells the internet where the website and the @artpark.in email live. Nirav
-wants Squarespace cancelled.
-- Cancelling the old **website plan** is safe.
-- If the **domain** lapses or is cancelled with it, the website **and all @artpark.in email** stop working.
+**Plain.** The website no longer runs on Squarespace; it runs on Vercel. But Squarespace still holds two things:
+- **the old website plan**, which is no longer used, and **renews on 7 Dec 2026**;
+- **the domain name** artpark.in and its address book (DNS), which tells the internet where the website, the
+  @artpark.in email and several other ARTPARK teams' services live.
 
-So the domain has to be moved to another provider (or kept paid) before anything is cancelled.
+Nirav wants Squarespace cancelled. Cancelling the **website plan** before 7 Dec saves its renewal and is fine, because the
+live site is on Vercel. The **domain** must stay paid (it is, until 2030) and later be moved with every record copied
+across; if it lapsed, the website, all @artpark.in email and the other teams' subdomains would stop working.
+Nothing is cancelled or changed without Udita and Nirav.
 
-**Technical (verified 2026-11-22).**
-- Nameservers: `ns-cloud-c1..c4.googledomains.com`. This was Google Domains, now run by Squarespace Domains.
-- Website: artpark.in and www point to Vercel (apex `216.198.79.1`, www via Vercel). In the Vercel project the domains
-  are attached but not managed there (`vercel domains ls` shows 0).
-- Email: Google Workspace. MX records are `aspmx.l.google.com` and `alt1–alt3.aspmx.l.google.com`.
-- SPF includes Google and Brevo. DKIM and DMARC records not yet checked.
+**What the Squarespace account shows (read-only check, 2026-11-23).**
+- The Squarespace login open in Udita's Chrome is **Udayan Pawar's** account, which has access to the ARTPARK site.
+  **Two-factor login is not set up** on it (Squarespace suggests it).
+- **Old website:** "ARTPARK @IISc - Leading AI & Robotics startup incubation" (`moose-hexahedron-afa3.squarespace.com`),
+  still listing www.artpark.in. **Website plan renews 7 Dec 2026.**
+- **Domain artpark.in:** Squarespace Domains, Active. **Renews 26 Feb 2030 for $20, auto-renew on, Domain Lock on.**
+  Registrant contact: marketing@artpark.in (Bangalore 560012). The page has "Request transfer code" and "Move Domain"
+  for the later move.
+- Not yet verified: that cancelling the website plan leaves the domain (a separate Squarespace Domains product)
+  untouched. Check Squarespace help or billing before cancelling.
 
-**Steps (later, with ARTPARK's official Squarespace account).**
-1. In Squarespace, check what is actually billed: the website plan, the domain registration, and their renewal dates.
-   Don't let the domain expire.
-2. Export or screenshot **every** DNS record:
-   - A, AAAA and CNAME for Vercel;
-   - MX;
-   - TXT records: SPF, DKIM (`google._domainkey`, Brevo's), DMARC, Google site verification, Brevo verification;
-   - any other subdomains.
-3. Cancel only the Squarespace website plan, once Nirav confirms nothing else uses it.
-4. Domain transfer (when ready): unlock the domain, get the transfer (EPP/auth) code, and start the transfer at the new
-   registrar (Vercel Domains or Cloudflare Registrar are the usual choices). `.in` transfers usually take 5–7 days.
-5. Recreate every record at the new DNS host **before** switching nameservers. Then check the website, email delivery
-   (send/receive, SPF/DKIM pass) and Brevo.
-6. Afterwards: Google Search Console verification (#2) moves along with the TXT records.
+**Technical.**
+- Nameservers: `ns-cloud-c1..c4.googledomains.com` (Google Domains, now Squarespace Domains).
+- The Vercel project has the domains attached, but their DNS is not managed there (`vercel domains ls` shows 0).
 
-**Effort.** M (careful, not hard). **Needs.** ARTPARK's Squarespace login, a decision on the new registrar, and
-whoever manages Google Workspace. **Status.** Open; later.
+**DNS records on Squarespace (2026-11-23). Every one must be recreated exactly at the new DNS host before nameservers
+are switched.**
+
+| Type | Name | Priority | Data | What it is |
+|---|---|---|---|---|
+| CNAME | `_domainconnect` | | `_domainconnect.domains.squarespace.com` | Squarespace preset; not needed after the move |
+| MX | `@` | 1 | `aspmx.l.google.com` | Google Workspace email (critical) |
+| MX | `@` | 5 | `alt1.aspmx.l.google.com` | Google Workspace email |
+| MX | `@` | 5 | `alt2.aspmx.l.google.com` | Google Workspace email |
+| MX | `@` | 10 | `alt3.aspmx.l.google.com` | Google Workspace email |
+| MX | `@` | 10 | `alt4.aspmx.l.google.com` | Google Workspace email |
+| CNAME | `ka.prismh` | | `ext-sq.squarespace.com` | Squarespace domain forwarding (PRISM-H Karnataka). Find where it forwards to and recreate as a redirect elsewhere |
+| CNAME | `wiki.dsih` | | `ext-sq.squarespace.com` | Squarespace domain forwarding (DSIH wiki). Same as above |
+| A | `@` | | `216.198.79.1` | Vercel: the main website |
+| A | `dashboard.onehealth` | | `65.2.120.144` | Another team's app (AWS Mumbai IP) |
+| A | `ka.1h-staging` | | `65.2.120.144` | Another team's app (AWS Mumbai IP) |
+| CNAME | `brevo1._domainkey` | | `b1.artpark-in.dkim.brevo.com` | Brevo email signing (DKIM) |
+| CNAME | `brevo2._domainkey` | | `b2.artpark-in.dkim.brevo.com` | Brevo email signing (DKIM) |
+| CNAME | `dharini` | | `dharinipage.netlify.app` | Dharini (Netlify) |
+| CNAME | `qc` | | `cname.vercel-dns.com` | Vercel |
+| CNAME | `ventures` | | `2e59d73e70efee77.vercel-dns-017.com` | Vercel |
+| CNAME | `www` | | `a91eeaaf6722c8e2.vercel-dns-017.com` | Vercel: www.artpark.in |
+| TXT | `@` | | `brevo-code:7b691bbbd487b1108baeb3f1a2721088` | Brevo verification |
+| TXT | `@` | | `v=spf1 include:_spf.google.com include:spf.brevo.com mx ~all` | SPF (Google + Brevo) |
+| TXT | `_dmarc` | | `v=DMARC1; p=none; rua=mailto:rua@dmarc.brevo.com` | DMARC |
+| TXT | `_github-challenge-dsih-artpark-org` | | `a5123adf88` | GitHub org verification (DSIH) |
+| TXT | `_vercel` | | `vc-domain-verify=qc.artpark.in,…` | Vercel verification for qc. Copy the full value at migration time |
+| TXT | `google._domainkey` | | `v=DKIM1; k=rsa; p=<long key>` | Google Workspace DKIM. Copy the full key from Squarespace at migration time |
+
+**Why it's bigger than the website.** Other ARTPARK teams' services live on artpark.in subdomains: the One Health
+dashboard and staging, PRISM-H Karnataka, the DSIH wiki, Dharini, `qc` and `ventures`. The domain move affects all
+of them, so their owners need to know before it happens.
+
+**Steps.**
+1. **Before 7 Dec:** Udita and Nirav decide whether to cancel the Squarespace website plan. First confirm in Squarespace
+   billing or help that the domain stays. Cancel nothing else.
+2. **Later:** find where the two Squarespace forwards (`ka.prismh`, `wiki.dsih`) point, and plan replacements.
+3. Move DNS to a new host (Vercel DNS or Cloudflare): recreate **every** record above, copying the full long values
+   from Squarespace. Tell the subdomain owners, then switch nameservers.
+4. Check the website, email (send/receive, SPF/DKIM/DMARC pass), Brevo, and every subdomain.
+5. Optionally transfer the registration itself ("Request transfer code" / "Move Domain"; `.in` transfers usually take
+   5–7 days). Afterwards, Google Search Console verification (#2) moves along with the TXT records.
+
+**Effort.** M (careful, not hard). **Needs.** Udita and Nirav's decision on the website plan before 7 Dec; later, the
+Squarespace login, a choice of DNS host, whoever manages Google Workspace, and the subdomain owners.
+**Status.** Open. Website-plan decision due before 7 Dec 2026.
 
 ## 12. Working notes from the old laptop are lost
 

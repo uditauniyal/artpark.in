@@ -276,11 +276,6 @@
       "permanent": true
     },
     {
-      "source": "/stories/versor-robotics",
-      "destination": "/portfolio",
-      "permanent": true
-    },
-    {
       "source": "/about/team/v1",
       "destination": "/about/team",
       "permanent": false
