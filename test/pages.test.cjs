@@ -138,7 +138,7 @@ test('manager changes of 2026-11-12', () => {
   assert.ok(!page('about/facilities').includes('BRAINz campus</div>'));
   const programs = page('about/programs');
   assert.match(programs, /<h1[^>]*>Our <span class="tt">programs\.<\/span><\/h1>/);
-  assert.deepEqual([...programs.matchAll(/<a id="([\w-]+)" class="prog-row"/g)].map((m) => m[1]), ['artlabs', 'advanced-robotics', 'industry-5', 'wired-wireless', 'academy', 'tir', 'vip', 'rdi', 'social-impact', 'health', 'language']); // manager 2026-11-19
+  assert.deepEqual([...programs.matchAll(/<a id="([\w-]+)" class="prog-row"/g)].map((m) => m[1]), ['artlabs', 'tir', 'vip', 'rdi', 'social-impact']); // manager 2026-11-22: five programs, one row each
   assert.match(programs, /RDI Scheme · Focused Research Organisation/);
   assert.match(page('about/programs/tir'), /<a class="btn btn-primary" href="\/apply">Apply for TIR/);
   assert.match(page('about/programs/vip'), /<a class="btn btn-primary" href="\/apply">Apply for VIP/);
@@ -242,16 +242,16 @@ test('manager changes of 2026-11-19: countdown on both public sites, merged page
   const countdown = (host, p) => { const r = v.filter((x) => x.has && x.has[0].value === host).find((x) => new RegExp('^/(?:' + x.source.match(/^\/:path\((.*)\)$/)[1] + ')$').test(p)); return r ? r.destination : null; }; // alternatives grouped, as path-to-regexp does
   for (const host of ['artpark.in', 'www.artpark.in', 'artparkin.vercel.app']) {
     assert.equal(countdown(host, '/stories/acceleration-robotics'), '/work-in-progress', host);
-    // Nirav (2026-11-20): the Programs overview, ArtLabs and Social Impact until Monday 23 Nov; their project and
-    // publication pages follow them (user, same day).
-    for (const p of ['/about/programs', '/about/programs/artlabs', '/about/programs/social-impact', '/projects/prism-h', '/projects/camras', '/publications/llm-landscape-lmics']) assert.equal(countdown(host, p), '/work-in-progress/programs', host + p);
     // Nirav (2026-11-20): Tenders and Careers 15 days, Sign in 30 days.
     for (const p of ['/tenders', '/careers', '/careers/embedded-engineer-heed']) assert.equal(countdown(host, p), '/work-in-progress/' + p.split('/')[1], host + p);
     assert.equal(countdown(host, '/apply'), '/work-in-progress/sign-in');
-    // Nirav (2026-11-20): Approach, TIR, VIP and RDI are live.
-    for (const p of ['/', '/about/introduction', '/about/approach', '/about/programs/tir', '/about/programs/vip', '/about/programs/rdi', '/about/team', '/about/focus-areas', '/about/facilities', '/about/facilities/artgarage', '/portfolio', '/stories/flo-mobility', '/partnerships', '/contact', '/events', '/news', '/privacy-policy', '/work-in-progress', '/work-in-progress/tenders', '/work-in-progress/sign-in']) assert.equal(countdown(host, p), null, 'live: ' + host + p);
+    // Nirav (2026-11-20): Approach, TIR, VIP and RDI are live; (2026-11-22) Programs, ArtLabs, Social Impact and their
+    // project and publication pages too.
+    for (const p of ['/about/programs', '/about/programs/artlabs', '/about/programs/social-impact', '/projects/prism-h', '/projects/camras', '/publications/llm-landscape-lmics', '/', '/about/introduction', '/about/approach', '/about/programs/tir', '/about/programs/vip', '/about/programs/rdi', '/about/team', '/about/focus-areas', '/about/facilities', '/about/facilities/artgarage', '/portfolio', '/stories/flo-mobility', '/partnerships', '/contact', '/events', '/news', '/privacy-policy', '/work-in-progress', '/work-in-progress/tenders', '/work-in-progress/sign-in']) assert.equal(countdown(host, p), null, 'live: ' + host + p);
   }
-  for (const [r, at] of [['work-in-progress/tenders', '2026-12-05T18:00'], ['work-in-progress/careers', '2026-12-05T18:00'], ['work-in-progress/sign-in', '2026-12-20T18:00'], ['work-in-progress/programs', '2026-11-23T18:00']]) assert.match(page(r), new RegExp('<body data-ready-by="' + at + '">'), r);
+  for (const [r, at] of [['work-in-progress/tenders', '2026-12-05T18:00'], ['work-in-progress/careers', '2026-12-05T18:00'], ['work-in-progress/sign-in', '2026-12-20T18:00']]) assert.match(page(r), new RegExp('<body data-ready-by="' + at + '">'), r);
+  assert.ok(!fs.existsSync(path.join(ROOT, 'dist', 'work-in-progress', 'programs')), 'Programs countdown page removed (live 2026-11-22)');
+  assert.equal((v.find((r) => r.source === '/work-in-progress/programs' && !r.has) || {}).destination, '/about/programs');
   const to = (s) => (v.find((r) => r.source === s && !r.has) || {}).destination;
   assert.equal(to('/about/certifications'), '/about/introduction#certifications');
   assert.equal(to('/about/programs/health'), '/about/programs/social-impact#health');
@@ -267,4 +267,13 @@ test('manager changes of 2026-11-19: countdown on both public sites, merged page
   assert.match(js, /el\.hasAttribute\('data-chips'\) \? el\.parentElement : el\.closest\('div'\)/);
   assert.ok((page('partnerships').match(/data-chips="/g) || []).length >= 5, 'the forms still have chip groups');
   assert.ok(!contact.includes('/about/certifications'));
+});
+
+// 2026-11-22: on 320 px phones a grid column with a fixed minimum (minmax(300px,1fr)) overflowed the screen. The build
+// turns every such minimum into min(…,100%) in the pages and the site CSS, so nothing on the public site scrolls sideways.
+test('small phones: no grid column wider than the screen', () => {
+  const fixed = /minmax\(\d+px,\s*1fr\)/;
+  for (const r of ['', 'about/programs', 'about/programs/artlabs', 'about/programs/social-impact', 'about/team', 'portfolio', 'partnerships']) assert.ok(!fixed.test(page(r)), r || '/');
+  for (const f of fs.readdirSync(path.join(ROOT, 'dist', 'css'))) assert.ok(!fixed.test(fs.readFileSync(path.join(ROOT, 'dist', 'css', f), 'utf8')), f);
+  assert.match(page('about/programs/artlabs'), /minmax\(min\(300px,100%\),1fr\)/);
 });

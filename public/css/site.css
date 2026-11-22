@@ -409,3 +409,12 @@ html.ap-motion.js .reveal { transform: none !important; transition: none !import
 /* Same fix for every mint highlight (carousel headlines, "words", "answered", "part of innovation itself"):
    box trimmed off the line above, full stop close to the box. */
 .hl { background: linear-gradient(var(--artlight), var(--artlight)) 0 100% / 100% 84% no-repeat; padding: 0 .06em 0 .14em; }
+
+/* Small phones (under 360 px, e.g. iPhone SE 1st gen and folded Android phones), 2026-11-22: at the 44 px minimum of
+   the page-title clamp, a long single word ("Communications", "Comprehensive") is wider than the screen and the page
+   scrolls sideways. Titles follow the screen width there instead; a word that still does not fit breaks rather than
+   pushing the page wider. Wider screens are unchanged. */
+@media (max-width: 359px) {
+  h1 { font-size: clamp(30px, 11vw, 44px) !important; overflow-wrap: break-word; }
+  h2 { overflow-wrap: break-word; }
+}

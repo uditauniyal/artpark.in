@@ -401,6 +401,11 @@
       "permanent": false
     },
     {
+      "source": "/work-in-progress/programs",
+      "destination": "/about/programs",
+      "permanent": false
+    },
+    {
       "source": "/:path(tenders.*)",
       "has": [
         {
@@ -431,17 +436,6 @@
         }
       ],
       "destination": "/work-in-progress/sign-in",
-      "permanent": false
-    },
-    {
-      "source": "/:path(about/programs|about/programs/artlabs|about/programs/social-impact|projects.*|publications.*)",
-      "has": [
-        {
-          "type": "host",
-          "value": "artpark.in"
-        }
-      ],
-      "destination": "/work-in-progress/programs",
       "permanent": false
     },
     {
@@ -489,17 +483,6 @@
       "permanent": false
     },
     {
-      "source": "/:path(about/programs|about/programs/artlabs|about/programs/social-impact|projects.*|publications.*)",
-      "has": [
-        {
-          "type": "host",
-          "value": "www.artpark.in"
-        }
-      ],
-      "destination": "/work-in-progress/programs",
-      "permanent": false
-    },
-    {
       "source": "/:path(stories/acceleration-robotics)",
       "has": [
         {
@@ -541,17 +524,6 @@
         }
       ],
       "destination": "/work-in-progress/sign-in",
-      "permanent": false
-    },
-    {
-      "source": "/:path(about/programs|about/programs/artlabs|about/programs/social-impact|projects.*|publications.*)",
-      "has": [
-        {
-          "type": "host",
-          "value": "artparkin.vercel.app"
-        }
-      ],
-      "destination": "/work-in-progress/programs",
       "permanent": false
     },
     {
