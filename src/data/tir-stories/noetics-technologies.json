@@ -2,12 +2,18 @@
   "slug": "noetics-technologies",
   "company": "Noetics Technologies",
   "draft": true,
-  "deckPages": [7],
+  "deckPages": [
+    7
+  ],
   "tag": "FOUNDER STORY",
   "kicker": "Enterprise AI",
   "title": "A model of the organisation, built from its own data.",
   "standfirst": "Dr. Abhay Aradhya and Soumyadeep Bhadra founded Noetics Technologies in Bengaluru to build an AI model of an organisation straight from its live data, one that every team, AI tool and workflow can then run on.",
-  "meta": ["ARTPARK Stories", "About 3 min read", "Noetics Technologies, ARTPARK, Bengaluru"],
+  "meta": [
+    "ARTPARK Stories",
+    "About 3 min read",
+    "Noetics Technologies, ARTPARK, Bengaluru"
+  ],
   "website": "https://noeticstechnologies.com/",
   "hero": null,
   "lead": [
@@ -20,16 +26,44 @@
       "toc": "The platform",
       "blocks": [
         "The company calls the result a sovereign, self-learning brain for the organisation. On top of it, it offers three applications.",
-        { "panel": { "title": "Applications", "items": [
-          ["Root-cause analysis", "Ask a question in plain English and get the root cause, with the reasoning cited."],
-          ["Tracking", "Live AI dashboards for any metric or KPI, set up by describing them."],
-          ["Compliance", "Checks operations against the process as designed and flags each deviation."]
-        ] } },
-        { "panel": { "title": "The company’s figures", "items": [
-          ["About 2 hours", "To deploy, with no ETL."],
-          ["About 60 seconds", "To a cited root cause."],
-          ["No added cost", "For each new use case."]
-        ] } },
+        {
+          "panel": {
+            "title": "Applications",
+            "items": [
+              [
+                "Root-cause analysis",
+                "Ask a question in plain English and get the root cause, with the reasoning cited."
+              ],
+              [
+                "Tracking",
+                "Live AI dashboards for any metric or KPI, set up by describing them."
+              ],
+              [
+                "Compliance",
+                "Checks operations against the process as designed and flags each deviation."
+              ]
+            ]
+          }
+        },
+        {
+          "panel": {
+            "title": "The company’s figures",
+            "items": [
+              [
+                "About 2 hours",
+                "To deploy, with no ETL."
+              ],
+              [
+                "About 60 seconds",
+                "To a cited root cause."
+              ],
+              [
+                "No added cost",
+                "For each new use case."
+              ]
+            ]
+          }
+        },
         "Noetics reports pilots running in logistics, manufacturing, space technology and defence."
       ]
     },
@@ -40,15 +74,29 @@
         "Dr. Abhay Aradhya, founder and CEO, has a PhD in deep learning from NTU Singapore. Abhay is a second-time founder, has designed enterprise AI systems for more than 22 companies, and has published nine papers at venues including AAAI, IEEE, ICDM and IJCAI.",
         "Soumyadeep Bhadra, co-founder and CBO, has an MBA from IIM Ranchi and more than eight years in business development and enterprise transformation at PwC, Deloitte and KPMG.",
         "The team also includes founding engineer Rahul Dev Boipai and AI engineer Arvind Mehta, both with MTech degrees from IISc. Prof. Bharadwaj Amrutur of IISc is an advisor.",
-        { "people": [
-          { "name": "Dr. Abhay Aradhya", "role": "Founder and CEO" },
-          { "name": "Soumyadeep Bhadra", "role": "Co-founder and CBO" }
-        ] }
+        {
+          "people": [
+            {
+              "name": "Dr. Abhay Aradhya",
+              "role": "Founder and CEO"
+            },
+            {
+              "name": "Soumyadeep Bhadra",
+              "role": "Co-founder and CBO"
+            }
+          ]
+        }
       ]
     }
   ],
   "sources": [
-    ["ARTPARK, Technology Innovator in Residence 2026 final presentations (V3), page 7", ""],
-    ["Noetics Technologies", "https://noeticstechnologies.com/"]
+    [
+      "ARTPARK Technology Innovators in Residence, 2026 cohort presentations",
+      ""
+    ],
+    [
+      "Noetics Technologies",
+      "https://noeticstechnologies.com/"
+    ]
   ]
 }

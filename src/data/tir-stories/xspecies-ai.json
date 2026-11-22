@@ -2,12 +2,18 @@
   "slug": "xspecies-ai",
   "company": "xSpecies AI",
   "draft": true,
-  "deckPages": [3],
+  "deckPages": [
+    3
+  ],
   "tag": "FOUNDER STORY",
   "kicker": "Robot manipulation",
   "title": "Teaching robot hands by watching human ones.",
   "standfirst": "Srikanth Vidapanakal and Dr. Midhun Sreekumar co-founded xSpecies AI to build the manipulation layer for robots: gloves that capture how skilled workers handle objects, software that turns those demonstrations into robot policies, and tactile hands that carry them out.",
-  "meta": ["ARTPARK Stories", "About 3 min read", "xSpecies AI, ARTPARK, Bengaluru"],
+  "meta": [
+    "ARTPARK Stories",
+    "About 3 min read",
+    "xSpecies AI, ARTPARK, Bengaluru"
+  ],
   "website": "https://www.xspecies.ai/",
   "hero": null,
   "lead": [
@@ -20,11 +26,25 @@
       "toc": "The system",
       "blocks": [
         "The system has three parts. SPARSH gloves capture how skilled workers handle objects. AIWare turns those demonstrations into policies a robot can follow. DexteraX tactile hands then carry out the work.",
-        { "panel": { "title": "What exists today", "items": [
-          ["Handy V1", "A wheeled platform with 44 degrees of freedom and DexteraX V1 tactile hands, doing autonomous pick-and-place learned from teleoperated demonstrations."],
-          ["DexteraX V2", "The next hand, costed down to its bill of materials."],
-          ["SPARSH", "Glove capture demonstrated."]
-        ] } }
+        {
+          "panel": {
+            "title": "What exists today",
+            "items": [
+              [
+                "Handy V1",
+                "A wheeled platform with 44 degrees of freedom and DexteraX V1 tactile hands, doing autonomous pick-and-place learned from teleoperated demonstrations."
+              ],
+              [
+                "DexteraX V2",
+                "The next hand, costed down to its bill of materials."
+              ],
+              [
+                "SPARSH",
+                "Glove capture demonstrated."
+              ]
+            ]
+          }
+        }
       ]
     },
     {
@@ -33,10 +53,21 @@
       "blocks": [
         "The first market is parcel handling in Indian logistics. xSpecies AI has a top-tier third-party logistics company as a design partner, has filmed a workflow study on its floor, and has scoped a 90-day pilot at an induction station that handles 1,800 to 2,100 parcels an hour.",
         "The plan starts small. The gloves go on the customer’s own operators first, with no change to the floor. Then one station is automated and measured on parcels per hour, uptime and how often a person has to step in. After that, the company plans a per-parcel service across sites.",
-        { "panel": { "title": "Traction, as presented", "items": [
-          ["Demand", "Interest in the gloves from an Indian gig-work platform."],
-          ["Recognition", "Winner, South Park Commons Curiosity 2026, Physical AI; an OpenAI compute grant; DPIIT-recognised startup."]
-        ] } }
+        {
+          "panel": {
+            "title": "Traction, as presented",
+            "items": [
+              [
+                "Demand",
+                "Interest in the gloves from an Indian gig-work platform."
+              ],
+              [
+                "Recognition",
+                "Winner, South Park Commons Curiosity 2026, Physical AI; an OpenAI compute grant; DPIIT-recognised startup."
+              ]
+            ]
+          }
+        }
       ]
     },
     {
@@ -46,15 +77,29 @@
         "Srikanth Vidapanakal, co-founder and CEO, was Director of Embodied AI at Ola Krutrim. Before that, Srikanth worked on driver-assistance systems fitted to more than 100 cars at Ola Electric. Srikanth holds more than 12 patents.",
         "Dr. Midhun Sreekumar, co-founder and CTO, has a PhD from IISc and was a postdoctoral researcher with NASA SSERVI. Midhun has worked on humanoid robots at Samsung and on tactile sensing at ISRO, is a Senior Member of the IEEE and holds more than nine patents.",
         "Heads of mechanical systems and electronics, with backgrounds at ISRO, GE Aviation, Collins Aerospace and Honeywell, are to join the company full time.",
-        { "people": [
-          { "name": "Srikanth Vidapanakal", "role": "Co-founder and CEO" },
-          { "name": "Dr. Midhun Sreekumar", "role": "Co-founder and CTO" }
-        ] }
+        {
+          "people": [
+            {
+              "name": "Srikanth Vidapanakal",
+              "role": "Co-founder and CEO"
+            },
+            {
+              "name": "Dr. Midhun Sreekumar",
+              "role": "Co-founder and CTO"
+            }
+          ]
+        }
       ]
     }
   ],
   "sources": [
-    ["ARTPARK, Technology Innovator in Residence 2026 final presentations (V3), page 3", ""],
-    ["xSpecies AI", "https://www.xspecies.ai/"]
+    [
+      "ARTPARK Technology Innovators in Residence, 2026 cohort presentations",
+      ""
+    ],
+    [
+      "xSpecies AI",
+      "https://www.xspecies.ai/"
+    ]
   ]
 }

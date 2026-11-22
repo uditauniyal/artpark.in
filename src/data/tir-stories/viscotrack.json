@@ -5,7 +5,11 @@
   "kicker": "Liquid sensing",
   "title": "Reading a liquid from a single drop.",
   "standfirst": "Saravanakumar D spent ten years researching liquid sensors at IISc. The company Saravanakumar founded, ViscoTrack, is turning that work into sensors that measure a liquid’s viscosity, density and surface tension in real time. It is part of ARTPARK’s Technology Innovator in Residence cohort of 2026.",
-  "meta": ["ARTPARK Stories", "About 2 min read", "ViscoTrack, ARTPARK, Bengaluru"],
+  "meta": [
+    "ARTPARK Stories",
+    "About 2 min read",
+    "ViscoTrack, ARTPARK, Bengaluru"
+  ],
   "website": "https://viscotrack.com/",
   "hero": null,
   "lead": [
@@ -16,10 +20,21 @@
       "h2": "Two sensors.",
       "toc": "The sensors",
       "blocks": [
-        { "panel": { "title": "ViscoTrack’s sensors", "items": [
-          ["VT-2", "A rugged real-time sensor, built around an actuator and a sensor, that measures a liquid’s viscosity and density."],
-          ["VT-3", "A patented sensor that measures viscosity, density and surface tension from a 10 µl droplet in 10 seconds. A TRL 3 laboratory prototype."]
-        ] } },
+        {
+          "panel": {
+            "title": "ViscoTrack’s sensors",
+            "items": [
+              [
+                "VT-2",
+                "A rugged real-time sensor, built around an actuator and a sensor, that measures a liquid’s viscosity and density."
+              ],
+              [
+                "VT-3",
+                "A patented sensor that measures viscosity, density and surface tension from a 10 µl droplet in 10 seconds. A TRL 3 laboratory prototype."
+              ]
+            ]
+          }
+        },
         "TRL 3 is the stage ARTPARK’s TIR programme is built for: technology validated in the lab, with the main risks still open."
       ]
     },
@@ -29,16 +44,30 @@
       "blocks": [
         "Saravanakumar D, who holds a PhD, is co-founder and CEO. Saravanakumar researched liquid sensors at IISc for ten years and holds two patents.",
         "Two professors at IISc’s Centre for Nano Science and Engineering (CeNSE) advise the company. Prof. Prosenjit Sen has 20 years of experience in microfluidics and semiconductor packaging. Prof. M. M. Nayak has been a visiting professor at CeNSE since August 2011, and was Director of the Launch Vehicle Programme Office at ISRO headquarters, Bengaluru, in 2010–11.",
-        { "people": [
-          { "name": "Saravanakumar D", "role": "Co-founder and CEO" },
-          { "name": "Prof. Prosenjit Sen", "role": "Advisor" },
-          { "name": "Prof. M. M. Nayak", "role": "Advisor" }
-        ] },
+        {
+          "people": [
+            {
+              "name": "Saravanakumar D",
+              "role": "Co-founder and CEO"
+            },
+            {
+              "name": "Prof. Prosenjit Sen",
+              "role": "Advisor"
+            },
+            {
+              "name": "Prof. M. M. Nayak",
+              "role": "Advisor"
+            }
+          ]
+        },
         "ViscoTrack is part of ARTPARK’s Technology Innovator in Residence (TIR) programme, 2026 cohort, which gives innovators six months, funding and IISc infrastructure to take lab-proven technology towards a product and a company."
       ]
     }
   ],
   "sources": [
-    ["ARTPARK, Technology Innovator in Residence 2026, final presentations (V3), page 15", ""]
+    [
+      "ARTPARK Technology Innovators in Residence, 2026 cohort presentations",
+      ""
+    ]
   ]
 }

@@ -2,12 +2,18 @@
   "slug": "axd",
   "company": "AxD",
   "draft": true,
-  "deckPages": [4],
+  "deckPages": [
+    4
+  ],
   "tag": "FOUNDER STORY",
   "kicker": "Predictive maintenance",
   "title": "Reading the machines a factory already has.",
   "standfirst": "Mihir Deshmukh and Maithili Deshmukh co-founded AxD to build FutureFix, an industrial intelligence platform for manufacturers who cannot afford downtime or guesswork.",
-  "meta": ["ARTPARK Stories", "About 2 min read", "AxD, ARTPARK, Bengaluru"],
+  "meta": [
+    "ARTPARK Stories",
+    "About 2 min read",
+    "AxD, ARTPARK, Bengaluru"
+  ],
   "website": "https://www.axd-us.com/",
   "hero": null,
   "lead": [
@@ -21,11 +27,25 @@
       "blocks": [
         "FutureFix has two parts that work on the same stream of machine data. Connect, which exists today, shows what every machine is doing now. Predict aims to get ahead of failures before they happen.",
         "Deployment runs in one direction, from Connect to Predict. The team’s aim is for value to arrive in the first week, and for the AI to get better the longer the system runs.",
-        { "panel": { "title": "FutureFix, as presented", "items": [
-          ["Connect", "Live view of every machine on the shop floor."],
-          ["Predict", "Brings production, quality and maintenance under one view, and flags failures ahead of time."],
-          ["Fit", "Works alongside existing plant systems; no rip-and-replace."]
-        ] } }
+        {
+          "panel": {
+            "title": "FutureFix, as presented",
+            "items": [
+              [
+                "Connect",
+                "Live view of every machine on the shop floor."
+              ],
+              [
+                "Predict",
+                "Brings production, quality and maintenance under one view, and flags failures ahead of time."
+              ],
+              [
+                "Fit",
+                "Works alongside existing plant systems; no rip-and-replace."
+              ]
+            ]
+          }
+        }
       ]
     },
     {
@@ -34,15 +54,29 @@
       "blocks": [
         "Mihir Deshmukh, co-founder, CEO and CTO, studied mechanical engineering at BITS Pilani. Mihir worked at Lam Research on hardware for semiconductor wafer fabrication, and automated two injection-moulding lines in Slovakia, on controls and integration. Mihir builds the product and leads engineering.",
         "Maithili Deshmukh, co-founder and CSO, has an MSc in Production Systems Engineering from RWTH Aachen University in Germany. At Flanders Make in Belgium, Maithili built knowledge graphs and ontologies for manufacturing. Maithili has co-authored two peer-reviewed papers on industrial intelligence, and leads strategy, business development and HR.",
-        { "people": [
-          { "name": "Mihir Deshmukh", "role": "Co-founder, CEO and CTO" },
-          { "name": "Maithili Deshmukh", "role": "Co-founder and CSO" }
-        ] }
+        {
+          "people": [
+            {
+              "name": "Mihir Deshmukh",
+              "role": "Co-founder, CEO and CTO"
+            },
+            {
+              "name": "Maithili Deshmukh",
+              "role": "Co-founder and CSO"
+            }
+          ]
+        }
       ]
     }
   ],
   "sources": [
-    ["ARTPARK, Technology Innovator in Residence 2026 final presentations (V3), page 4", ""],
-    ["AxD", "https://www.axd-us.com/"]
+    [
+      "ARTPARK Technology Innovators in Residence, 2026 cohort presentations",
+      ""
+    ],
+    [
+      "AxD",
+      "https://www.axd-us.com/"
+    ]
   ]
 }

@@ -5,7 +5,11 @@
   "kicker": "Agricultural robotics",
   "title": "Spraying only the plant.",
   "standfirst": "Vidhya Sagar and Viboosithasri N S, both robotics postgraduates of IISc, lead Versor Robotics. Their robot follows a farmer down a vegetable row, or drives it alone, and sprays only where it sees a leaf. Versor is part of ARTPARK’s Technology Innovator in Residence cohort of 2026.",
-  "meta": ["ARTPARK Stories", "About 2 min read", "Versor Robotics, ARTPARK, Bengaluru"],
+  "meta": [
+    "ARTPARK Stories",
+    "About 2 min read",
+    "Versor Robotics, ARTPARK, Bengaluru"
+  ],
   "website": "https://www.versorbots.com/",
   "hero": null,
   "lead": [
@@ -16,11 +20,25 @@
       "h2": "Three things it does.",
       "toc": "The robot",
       "blocks": [
-        { "panel": { "title": "What the robot does", "items": [
-          ["Precision spraying", "Vision picks out each leaf and fires only the nozzles facing it, sideways into the canopy."],
-          ["Follow-me and collaboration", "It tracks the farmer down the row today; hand-guided control is next."],
-          ["Autonomous navigation", "It runs the row on its own, in lanes from 60 cm wide."]
-        ] } },
+        {
+          "panel": {
+            "title": "What the robot does",
+            "items": [
+              [
+                "Precision spraying",
+                "Vision picks out each leaf and fires only the nozzles facing it, sideways into the canopy."
+              ],
+              [
+                "Follow-me and collaboration",
+                "It tracks the farmer down the row today; hand-guided control is next."
+              ],
+              [
+                "Autonomous navigation",
+                "It runs the row on its own, in lanes from 60 cm wide."
+              ]
+            ]
+          }
+        },
         "The robot in the field is the CMR-200: a collaborative base with a spray module, four-wheel drive, a 175 kg payload, seven hours of running time and an IP67 rating."
       ]
     },
@@ -36,16 +54,30 @@
       "toc": "The team",
       "blocks": [
         "Vidhya Sagar and Viboosithasri N S lead the company together. Vidhya Sagar holds an MTech (Research) in Robotics from IISc and a BEng from Leeds Beckett University in the UK, and has spent more than five years building mobile robots. Viboosithasri N S also holds an MTech (Research) in Robotics from IISc and builds the robot’s perception and autonomy stack: ROS 2, vision and AI. Prof. Bharadwaj Amrutur, Director of ARTPARK and Professor at IISc, advises the team.",
-        { "people": [
-          { "name": "Vidhya Sagar", "role": "Co-lead" },
-          { "name": "Viboosithasri N S", "role": "Co-lead" },
-          { "name": "Prof. Bharadwaj Amrutur", "role": "Advisor" }
-        ] },
+        {
+          "people": [
+            {
+              "name": "Vidhya Sagar",
+              "role": "Co-lead"
+            },
+            {
+              "name": "Viboosithasri N S",
+              "role": "Co-lead"
+            },
+            {
+              "name": "Prof. Bharadwaj Amrutur",
+              "role": "Advisor"
+            }
+          ]
+        },
         "Versor Robotics is part of ARTPARK’s Technology Innovator in Residence (TIR) programme, 2026 cohort, which gives innovators six months, funding and IISc infrastructure to take lab-proven technology towards a product and a company."
       ]
     }
   ],
   "sources": [
-    ["ARTPARK, Technology Innovator in Residence 2026, final presentations (V3), page 17", ""]
+    [
+      "ARTPARK Technology Innovators in Residence, 2026 cohort presentations",
+      ""
+    ]
   ]
 }

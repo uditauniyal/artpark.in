@@ -2,12 +2,18 @@
   "slug": "sutra",
   "company": "SUTRA",
   "draft": true,
-  "deckPages": [5],
+  "deckPages": [
+    5
+  ],
   "tag": "FOUNDER STORY",
   "kicker": "Manufacturing execution for small factories",
   "title": "Fixing the line while it is still running.",
   "standfirst": "Harshit Kadam and Dr. Sachin Karadgi are building SUTRA, short for Semantic Unified Traceability & Real-time Analytics: a manufacturing execution system (MES) that runs on the shop floor of small and medium manufacturers, with no dependence on the cloud.",
-  "meta": ["ARTPARK Stories", "About 3 min read", "SUTRA, ARTPARK, Bengaluru"],
+  "meta": [
+    "ARTPARK Stories",
+    "About 3 min read",
+    "SUTRA, ARTPARK, Bengaluru"
+  ],
   "website": "",
   "hero": null,
   "lead": [
@@ -28,13 +34,33 @@
       "toc": "How it works",
       "blocks": [
         "SUTRA is built in five layers, each of which can be deployed on its own. A factory can start by collecting machine data and switch on closed-loop control when it is ready.",
-        { "panel": { "title": "The five layers", "items": [
-          ["L0 · Shop floor", "Production lines, machine tools, sensors, PLCs and test stations."],
-          ["L1 · Protocol abstraction", "Vendor-agnostic drivers for OPC UA, MQTT 5, Modbus and fieldbuses."],
-          ["L2 · Semantic normalisation", "One common event model and ontology, with genealogy and recipe mapping, so different machines speak the same language."],
-          ["L3 · Edge inference", "In-line anomaly detection, statistical gating and a small language model (SLM) planner, running locally."],
-          ["L4 · Closed-loop action", "Automatic setpoint adjustments, recipe tuning and guidance for operators."]
-        ] } },
+        {
+          "panel": {
+            "title": "The five layers",
+            "items": [
+              [
+                "L0 · Shop floor",
+                "Production lines, machine tools, sensors, PLCs and test stations."
+              ],
+              [
+                "L1 · Protocol abstraction",
+                "Vendor-agnostic drivers for OPC UA, MQTT 5, Modbus and fieldbuses."
+              ],
+              [
+                "L2 · Semantic normalisation",
+                "One common event model and ontology, with genealogy and recipe mapping, so different machines speak the same language."
+              ],
+              [
+                "L3 · Edge inference",
+                "In-line anomaly detection, statistical gating and a small language model (SLM) planner, running locally."
+              ],
+              [
+                "L4 · Closed-loop action",
+                "Automatic setpoint adjustments, recipe tuning and guidance for operators."
+              ]
+            ]
+          }
+        },
         "Results from final inspection and testing are fed back to tune the process steps further up the line."
       ]
     },
@@ -44,14 +70,25 @@
       "blocks": [
         "Harshit Kadam leads the work. Harshit studied electronics and communication at KLE Tech, was an AI/ML intern at ARTPARK @ IISc, and has IEEE and Springer publications.",
         "Dr. Sachin Karadgi is co-lead. Sachin studied mechanical engineering, took an MS in Automation and Robotics at the Technical University of Dortmund and a PhD at the University of Siegen. Sachin has 12 years of MES experience, including at Tieto Germany, and nine years of teaching at KLE Technological University. Sachin has worked with aerospace, automotive and process industries and contributed to ISO and VDMA standards.",
-        { "people": [
-          { "name": "Harshit Kadam", "role": "Lead" },
-          { "name": "Dr. Sachin Karadgi", "role": "Co-lead" }
-        ] }
+        {
+          "people": [
+            {
+              "name": "Harshit Kadam",
+              "role": "Lead"
+            },
+            {
+              "name": "Dr. Sachin Karadgi",
+              "role": "Co-lead"
+            }
+          ]
+        }
       ]
     }
   ],
   "sources": [
-    ["ARTPARK, Technology Innovator in Residence 2026 final presentations (V3), page 5", ""]
+    [
+      "ARTPARK Technology Innovators in Residence, 2026 cohort presentations",
+      ""
+    ]
   ]
 }

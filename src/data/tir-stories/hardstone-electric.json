@@ -2,12 +2,18 @@
   "slug": "hardstone-electric",
   "company": "Hardstone Electric",
   "draft": true,
-  "deckPages": [2],
+  "deckPages": [
+    2
+  ],
   "tag": "FOUNDER STORY",
   "kicker": "High-voltage power systems",
   "title": "A power supply that floats at 8,000 volts.",
   "standfirst": "Bharat Suji founded Hardstone Electric in Bengaluru to build high-reliability high-voltage power systems for deep-tech industrial and defence uses. Hardstone Electric is part of ARTPARK’s Technology Innovator in Residence cohort of 2026.",
-  "meta": ["ARTPARK Stories", "About 2 min read", "Hardstone Electric, ARTPARK, Bengaluru"],
+  "meta": [
+    "ARTPARK Stories",
+    "About 2 min read",
+    "Hardstone Electric, ARTPARK, Bengaluru"
+  ],
   "website": "",
   "hero": null,
   "lead": [
@@ -20,11 +26,25 @@
       "toc": "The product",
       "blocks": [
         "Hardstone Electric describes its aim as building high-reliability high-voltage power systems for deep-tech industrial and defence applications.",
-        { "panel": { "title": "From the TIR 2026 presentation", "items": [
-          ["Product", "An alternating and/or direct current switch mode power source floating at 8,000 volts, for electron emission."],
-          ["Under test", "A thermal image of the unit, labelled 8.1 kV and 10 kW."],
-          ["Uses", "Deep-tech industrial and defence applications."]
-        ] } }
+        {
+          "panel": {
+            "title": "From the TIR 2026 presentation",
+            "items": [
+              [
+                "Product",
+                "An alternating and/or direct current switch mode power source floating at 8,000 volts, for electron emission."
+              ],
+              [
+                "Under test",
+                "A thermal image of the unit, labelled 8.1 kV and 10 kW."
+              ],
+              [
+                "Uses",
+                "Deep-tech industrial and defence applications."
+              ]
+            ]
+          }
+        }
       ]
     },
     {
@@ -33,14 +53,25 @@
       "blocks": [
         "Bharat Suji works in electric-vehicle and defence electronics. Before Hardstone Electric, Bharat worked at Ather Energy, Tata Advanced Systems and EKO.",
         "The company is registered in Bengaluru as Hardstone Electric (OPC) Private Limited, incorporated in September 2024.",
-        { "people": [
-          { "name": "Bharat Suji", "role": "Founder" }
-        ] }
+        {
+          "people": [
+            {
+              "name": "Bharat Suji",
+              "role": "Founder"
+            }
+          ]
+        }
       ]
     }
   ],
   "sources": [
-    ["ARTPARK, Technology Innovator in Residence 2026 final presentations (V3), page 2", ""],
-    ["Company registration record (Tracxn), Hardstone Electric (OPC) Private Limited", ""]
+    [
+      "ARTPARK Technology Innovators in Residence, 2026 cohort presentations",
+      ""
+    ],
+    [
+      "Company registration record (Tracxn), Hardstone Electric (OPC) Private Limited",
+      ""
+    ]
   ]
 }

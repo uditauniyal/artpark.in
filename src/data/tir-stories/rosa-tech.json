@@ -5,7 +5,11 @@
   "kicker": "Field robotics",
   "title": "Robots for rough ground and extreme conditions.",
   "standfirst": "Rohit Anand and Saket Anand co-founded ROSA Tech to build robots that work on unstructured terrain, in extreme temperatures and in chaotic environments. It is part of ARTPARK’s Technology Innovator in Residence cohort of 2026.",
-  "meta": ["ARTPARK Stories", "About 1 min read", "ROSA Tech, ARTPARK, Bengaluru"],
+  "meta": [
+    "ARTPARK Stories",
+    "About 1 min read",
+    "ROSA Tech, ARTPARK, Bengaluru"
+  ],
   "website": "https://www.rosatech.in/",
   "hero": null,
   "lead": [
@@ -25,15 +29,26 @@
       "toc": "The team",
       "blocks": [
         "Rohit Anand is CEO and Saket Anand is COO; both are co-founders. The team has more than 15 people.",
-        { "people": [
-          { "name": "Rohit Anand", "role": "CEO and Co-founder" },
-          { "name": "Saket Anand", "role": "COO and Co-founder" }
-        ] },
+        {
+          "people": [
+            {
+              "name": "Rohit Anand",
+              "role": "CEO and Co-founder"
+            },
+            {
+              "name": "Saket Anand",
+              "role": "COO and Co-founder"
+            }
+          ]
+        },
         "ROSA Tech is part of ARTPARK’s Technology Innovator in Residence (TIR) programme, 2026 cohort, which gives innovators six months, funding and IISc infrastructure to take lab-proven technology towards a product and a company."
       ]
     }
   ],
   "sources": [
-    ["ARTPARK, Technology Innovator in Residence 2026, final presentations (V3), page 16", ""]
+    [
+      "ARTPARK Technology Innovators in Residence, 2026 cohort presentations",
+      ""
+    ]
   ]
 }

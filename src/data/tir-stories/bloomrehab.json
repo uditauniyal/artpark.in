@@ -5,7 +5,11 @@
   "kicker": "Rehabilitation robotics",
   "title": "Rehabilitation that comes to the bedside.",
   "standfirst": "Prashanth Jonna’s company, registered as BloomRehab Technologies and now trading as Anthera Dynamics, builds Therabot: a portable robot for arm, leg and gait rehabilitation. It is part of ARTPARK’s Technology Innovator in Residence cohort of 2026.",
-  "meta": ["ARTPARK Stories", "About 2 min read", "Anthera Dynamics, ARTPARK, Bengaluru"],
+  "meta": [
+    "ARTPARK Stories",
+    "About 2 min read",
+    "Anthera Dynamics, ARTPARK, Bengaluru"
+  ],
   "website": "https://antheradynamics.com/",
   "hero": null,
   "lead": [
@@ -17,12 +21,29 @@
       "h2": "One robot, three kinds of therapy.",
       "toc": "The robot",
       "blocks": [
-        { "panel": { "title": "Therabot, as the company describes it", "items": [
-          ["Arm, leg and gait", "One portable robot for all three kinds of rehabilitation."],
-          ["Repetitions", "10 to 20 times as many as a therapist gives by hand in the same time, by the company’s figures."],
-          ["Set-up", "Three to four minutes, with no extra infrastructure in the clinic or hospital."],
-          ["Analytics", "Range of motion, strength, power and asymmetry."]
-        ] } },
+        {
+          "panel": {
+            "title": "Therabot, as the company describes it",
+            "items": [
+              [
+                "Arm, leg and gait",
+                "One portable robot for all three kinds of rehabilitation."
+              ],
+              [
+                "Repetitions",
+                "10 to 20 times as many as a therapist gives by hand in the same time, by the company’s figures."
+              ],
+              [
+                "Set-up",
+                "Three to four minutes, with no extra infrastructure in the clinic or hospital."
+              ],
+              [
+                "Analytics",
+                "Range of motion, strength, power and asymmetry."
+              ]
+            ]
+          }
+        },
         "The next version is designed to weigh 16 to 17 kg and stand 70 cm tall: small enough, the team says, to carry on a scooter."
       ]
     },
@@ -32,18 +53,38 @@
       "blocks": [
         "Prashanth Jonna founded the company and is its CEO. Prashanth has worked on robotic rehabilitation for more than five years, studied electronics and communication engineering at IIIT Bangalore, and has more than ten IEEE publications on rehabilitation technology.",
         "The company was first called BloomRehab. Its registered name is BloomRehab Technologies Pvt Ltd, and it now trades as Anthera Dynamics.",
-        { "people": [
-          { "name": "Prashanth Jonna", "role": "Founder and CEO" },
-          { "name": "Ankit Ojha", "role": "Lead Mechanical Engineer" },
-          { "name": "Sreenivas Palem", "role": "Embedded Engineer" },
-          { "name": "Vishvek Methwani", "role": "Software Engineer and Game Developer" }
-        ] },
+        {
+          "people": [
+            {
+              "name": "Prashanth Jonna",
+              "role": "Founder and CEO"
+            },
+            {
+              "name": "Ankit Ojha",
+              "role": "Lead Mechanical Engineer"
+            },
+            {
+              "name": "Sreenivas Palem",
+              "role": "Embedded Engineer"
+            },
+            {
+              "name": "Vishvek Methwani",
+              "role": "Software Engineer and Game Developer"
+            }
+          ]
+        },
         "Anthera Dynamics is part of ARTPARK’s Technology Innovator in Residence (TIR) programme, 2026 cohort, which gives innovators six months, funding and IISc infrastructure to take lab-proven technology towards a product and a company."
       ]
     }
   ],
   "sources": [
-    ["ARTPARK, Technology Innovator in Residence 2026, final presentations (V3), page 14", ""],
-    ["Anthera Dynamics", "https://www.antheradynamics.com/"]
+    [
+      "ARTPARK Technology Innovators in Residence, 2026 cohort presentations",
+      ""
+    ],
+    [
+      "Anthera Dynamics",
+      "https://www.antheradynamics.com/"
+    ]
   ]
 }
