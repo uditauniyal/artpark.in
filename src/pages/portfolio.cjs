@@ -77,7 +77,7 @@ ${CARDS.map((c) => {
       </${tag}>`;
 }).join('\n')}
     </div>
-      <p style="margin-top:20px;font-size:13px;color:var(--ink-dim)">Company list from the ARTPARK Start Up portfolio 2026${TIR.length ? '; Technology Innovators in Residence from the 2026 cohort' : ''}. Stories are drawn from company announcements, press coverage and ARTPARK interviews; sources are listed on each story.</p>
+      <!-- User (2026-11-23): the source line under the grid was removed. -->
     </div>
   </div>`,
   }),

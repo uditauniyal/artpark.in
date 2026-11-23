@@ -101,5 +101,5 @@ test('portfolio page: programme switch, domain sidebar with counts, 35 cards, no
   for (const f of walk(path.join(ROOT, 'dist'))) assert.ok(!fs.readFileSync(f, 'utf8').includes('href="/stories/a-thon"'), f);
   assert.match(html, /data-domain="Space Tech"[^>]*>[\s\S]*?Space Tech[\s\S]*?>3</); // two startups and Foucault
   assert.ok(!html.includes('data-programme="Social"') && !html.includes('Social impact listings'), 'no Social filter (Nirav, 2026-11-22)');
-  assert.match(html, /Company list from the ARTPARK Start Up portfolio 2026; Technology Innovators in Residence from the 2026 cohort\./);
+  assert.ok(!html.includes('Company list from') && !html.includes('Stories are drawn from'), 'no source line under the grid (user, 2026-11-23)');
 });
