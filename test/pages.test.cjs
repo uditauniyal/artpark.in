@@ -170,10 +170,12 @@ test('changes of 2026-11-14', () => {
   assert.match(programs, /<a id="tir" class="prog-row" href="\/about\/programs\/tir"[^>]*><div class="prog-img"><img src="\/assets\/art\/prog-tir\.jpg"/);
   assert.match(programs, /<a id="vip" class="prog-row" href="\/about\/programs\/vip"[^>]*><div class="prog-img"><img src="\/assets\/art\/prog-vip\.jpg"/);
   const team = page('about/team');
-  // Manager (2026-11-19 design): his Team page, board first, then the leadership team, then the hub governing board.
+  // Manager (2026-11-19 design): his Team page, board first, then the leadership team.
+  // User (2026-11-27): the hub governing board is no longer shown.
   const text = team.replace(/<[^>]+>/g, '\n').split('\n').map((t) => t.trim()).filter(Boolean);
   const at = (t) => text.indexOf(t);
-  assert.ok(at('Board of directors.') > 0 && at('Board of directors.') < at('Innovation and programs team.') && at('Innovation and programs team.') < at('Hub governing board.'));
+  assert.ok(at('Board of directors.') > 0 && at('Board of directors.') < at('Innovation and programs team.'));
+  assert.ok(!/Hub governing board|Governing board/.test(team));
   for (const who of ['Manjunath Krishnaswamy', 'Sailaja Gudla', 'Raghu Dharmaraju', 'Nirav Dedhia']) assert.ok(at(who) > 0, who);
   assert.ok(!/Research advisory board|Executive advisors/.test(team));
   assert.ok(fs.existsSync(path.join(ROOT, 'public', 'assets', 'team-page', 'portraits-wc.webp')));
