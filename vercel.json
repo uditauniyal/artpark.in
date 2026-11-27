@@ -7,6 +7,10 @@
   "functions": {
     "api/content.js": {
       "includeFiles": "{src,research}/**"
+    },
+    "api/contact.js": {
+      "includeFiles": "src/data/forms.cjs",
+      "maxDuration": 30
     }
   },
   "crons": [

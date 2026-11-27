@@ -1,8 +1,8 @@
 // Contact: ported from .reference/claude-design/Contact.dc.html.
 // Manager: "For Contact us page please directly use the design I created."
-const { page, esc } = require('../lib.cjs');
+const { page, esc, honeypot } = require('../lib.cjs');
+const { CONTACT_ROLES: ROLES } = require('../data/forms.cjs');
 
-const ROLES = ['Researcher', 'Startup', 'Builder', 'Industry partner', 'Media'];
 // The intro line, the message label and its placeholder follow the "I am a" choice (public/js/site.js).
 const ROLE_COPY = {
   Researcher: ['Working on research that could leave the lab? Tell us about it, and where you want to take it.', 'What research would you like to take further?', 'The problem, where the work stands today, and what would move it forward.'],
@@ -11,7 +11,7 @@ const ROLE_COPY = {
   'Industry partner': ['Looking to work with ARTPARK? Tell us about your organisation and the problem you want solved.', 'How would you like to partner with us?', 'Your organisation, the challenge, and how you\'d like to work together.'],
   Media: ['Writing about ARTPARK? Tell us about your story and your deadline.', 'What is your story about?', 'Your publication, the angle, and your deadline.'],
 };
-const SENT_TO = ' Messages go to the ARTPARK team at connect@artpark.in.';
+const SENT_TO = ' Messages go straight to the ARTPARK team.';
 const [introR, labelR, phR] = ROLE_COPY[ROLES[0]];
 
 const roleChip = (label, on) => `              <button type="button" data-role="${esc(label)}" aria-pressed="${on}" style="border:1px solid ${on ? 'var(--artblack)' : 'var(--line-strong)'};background:${on ? 'var(--artblack)' : 'transparent'};color:${on ? '#fff' : 'var(--ink)'};padding:7px 14px;font-family:var(--font-display);font-weight:700;font-size:12px;letter-spacing:0.06em;border-radius:2px;cursor:pointer;transition:all 150ms ease">${esc(label.toUpperCase())}</button>`;
@@ -42,7 +42,7 @@ const body = `
 
   <div class="contact-grid" style="max-width:1180px;margin:0 auto;padding:56px 24px 112px;display:flex;flex-wrap:wrap;gap:48px">
     <div style="flex:1 1 420px;min-width:0">
-      <form id="contact-form" data-mailto="connect@artpark.in" style="display:flex;flex-direction:column;gap:16px">
+      <form id="contact-form" novalidate style="display:flex;flex-direction:column;gap:16px;position:relative">
         <div style="display:flex;flex-direction:column;gap:8px"><span class="eyebrow" id="role-label">I am a</span>
           <div role="group" aria-labelledby="role-label" data-role-group data-value="${ROLES[0]}" data-on='{"bg":"var(--artblack)","ink":"#fff","border":"var(--artblack)"}' data-off='{"bg":"transparent","ink":"var(--ink)","border":"var(--line-strong)"}' style="display:flex;flex-wrap:wrap;gap:8px">
 ${ROLES.map((r, i) => roleChip(r, i === 0)).join('\n')}
@@ -51,9 +51,10 @@ ${ROLES.map((r, i) => roleChip(r, i === 0)).join('\n')}
         <label style="display:flex;flex-direction:column;gap:8px"><span class="eyebrow">Name</span><input class="field" name="name" autocomplete="name" required></label>
         <label style="display:flex;flex-direction:column;gap:8px"><span class="eyebrow">Work email</span><input class="field" name="email" type="email" autocomplete="email" required></label>
         <label style="display:flex;flex-direction:column;gap:8px"><span class="eyebrow" data-role-label>${esc(labelR)}</span><textarea class="field" name="message" rows="5" placeholder="${esc(phR)}"></textarea></label>
-        <div><button type="submit" class="btn btn-primary">Send message <span class="arrow">→</span></button></div>
+        ${honeypot}
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:14px"><button type="submit" class="btn btn-primary">Send message <span class="arrow">→</span></button><span data-msg role="status" style="font-size:13px;color:var(--ink-dim)"></span></div>
       </form>
-      <div id="contact-sent" hidden style="border:1px solid var(--line-strong);padding:28px"><h2 style="font-size:26px">Thank you.</h2><p style="margin-top:8px;font-size:15px;line-height:1.65;color:var(--ink-soft)">Your email app should have opened with the message addressed to connect@artpark.in — send it from there and someone from the ARTPARK team will write back.</p></div>
+      <div id="contact-sent" hidden style="border:1px solid var(--line-strong);padding:28px"><h2 style="font-size:26px">Thank you.</h2><p style="margin-top:8px;font-size:15px;line-height:1.65;color:var(--ink-soft)">We have your message, and a confirmation is on its way to <b data-sent-to></b>. Someone from the ARTPARK team will write back.</p></div>
     </div>
     <div style="flex:1 1 480px;min-width:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;align-content:start">
 ${placeCard({
@@ -76,7 +77,7 @@ module.exports = {
   route: '/contact',
   html: () => page({
     title: 'Contact — ARTPARK',
-    description: "Tell us what you're working on and where you're stuck. Messages go to the ARTPARK team at connect@artpark.in.",
+    description: "Tell us what you're working on and where you're stuck. Messages go straight to the ARTPARK team.",
     active: 'contact',
     body: body + `<script>window.AP_ROLE_COPY=${JSON.stringify(Object.fromEntries(Object.entries(ROLE_COPY).map(([k, [i, l, p]]) => [k, { intro: i + SENT_TO, label: l, placeholder: p }]))).replace(/</g, '\\u003c')};</script>\n`,
   }),

@@ -42,7 +42,7 @@ test('titles are two-tone', () => {
 const ROLE_LABELS = ['What research would you like to take further?', 'What does your startup need from us?', 'What would you like to build with us?', 'How would you like to partner with us?', 'What is your story about?'];
 test('contact page: Researcher copy by default, every role in the switch data', () => {
   const html = page('contact');
-  assert.match(html, /data-role-intro[^>]*>Working on research that could leave the lab\? Tell us about it, and where you want to take it\. Messages go to the ARTPARK team at connect@artpark\.in\./);
+  assert.match(html, /data-role-intro[^>]*>Working on research that could leave the lab\? Tell us about it, and where you want to take it\. Messages go straight to the ARTPARK team\./);
   assert.match(html, /data-role-label[^>]*>What research would you like to take further\?</);
   assert.match(html, /placeholder="The problem, where the work stands today, and what would move it forward\."/);
   assert.match(html, /window\.AP_ROLE_COPY=/);

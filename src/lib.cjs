@@ -300,6 +300,9 @@ const section = (inner, { last = false, label = '' } = {}) => `    <section${lab
       ${inner}
     </section>`;
 
+// A field people never see; a bot that fills it in gets a "sent" reply and no email (api/contact.js).
+const honeypot = '<div aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden"><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label></div>';
+
 const ABOUT_TABS = ABOUT_ITEMS.map(([k, l, , h]) => [k, l, h]);
 const OUTREACH_TABS = OUTREACH_ITEMS.map(([k, l, , h]) => [k, l, h]);
 
@@ -316,4 +319,4 @@ const ICONS = {
 };
 const icon = (name, size = 24) => `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name]}</svg>`;
 
-module.exports = { floatStage, icon, esc, R, page, pageIntro, ABOUT_TABS, OUTREACH_TABS, LOCKUP, LOCKUP_ALT, sectionHead, rows, statGrid, photoCard, photoGrid, figure, quote, linkRows, wrap, section };
+module.exports = { floatStage, icon, esc, R, page, pageIntro, ABOUT_TABS, OUTREACH_TABS, LOCKUP, LOCKUP_ALT, sectionHead, rows, statGrid, photoCard, photoGrid, figure, quote, linkRows, wrap, section, honeypot };

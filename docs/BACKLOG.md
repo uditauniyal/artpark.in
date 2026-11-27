@@ -19,7 +19,7 @@ Last updated: 2026-11-22 (found during the move to the new laptop; checked again
 | 7 | Countdown pages don't go live by themselves | P1 | S | Nothing (a push per go-live) |
 | 8 | Draft founder quotes are live | P1 | S | Founders' approval |
 | 9 | Careers is a 24 Oct snapshot, not live | P2 | M | Decision before 5 Dec |
-| 10 | Forms open the visitor's email app (no real submission) | P2 | M | Brevo setup |
+| 10 | Contact and Partnerships forms send email (done 27 Nov); Home quick form and RDI still open the email app | P2 | S | SMTP settings on Vercel |
 | 11 | Leaving Squarespace: website plan renews 7 Dec; the domain must move before it is cancelled | P1 | M | Udita/Nirav decision before 7 Dec |
 | 12 | Working notes from the old laptop are lost | P3 | S | Old laptop back from repair |
 | 13 | Small Windows annoyances in the dev tools | P3 | S | Nothing |
@@ -286,30 +286,30 @@ so closed jobs stay and new ones don't appear. Careers goes live on 5 December.
 **Effort.** M. **Needs.** Decision before 5 Dec, and whether the artparkcareers.in feed is stable/public. **Status.**
 Open.
 
-## 10. Forms open the visitor's email app
+## 10. Forms: Contact and Partnerships send email; Home and RDI still open the email app
 
-**Plain.** The Contact, Partnerships and RDI forms don't send anything themselves. Pressing Send opens the visitor's
-email app with a message already filled in to connect@artpark.in. If they have no email app set up (common on office
-computers), nothing happens, and we never know someone tried.
+**Plain.** Since 27 Nov the Contact and Partnerships forms send the enquiry to the team themselves. It goes to
+dev@artpark.in, with the form and category in the subject (for example "[Website] Partnerships · Industry — Acme (Name)").
+The sender gets a branded "Thanks for reaching out" email with a copy of what they sent. The Home "Start a conversation"
+form and the RDI form still open the visitor's email app, addressed to connect@artpark.in.
 
 **Technical.**
-- `src/pages/contact.cjs`: `<form id="contact-form" data-mailto="connect@artpark.in">`; handled in `public/js/site.js`
-  (`mailto:` around lines 277 and 490).
-- Partnerships: `[data-pform]` forms in `src/pages/outreach.cjs`, handled in `public/js/site.js` (~line 400).
-- RDI: inline script in `src/data/nirav-pages/rdi.json` (`tail`) builds a `mailto:`. Its "pitch deck" upload can't be
-  attached this way.
-- Brevo is already allowed to send mail for the domain: the SPF record is
-  `v=spf1 include:_spf.google.com include:spf.brevo.com mx ~all`.
+- `api/contact.js` sends both emails with Nodemailer (MIT, open source) over SMTP. The fields and categories come from
+  `src/data/forms.cjs`, the same list the pages are built from (`api/_lib/enquiry.js`). The email designs are in
+  `api/_lib/mail-templates.js`.
+- Spam protection: a hidden honeypot field, a minimum fill time of 2.5 s, and at most 5 sends per IP per 10 minutes.
+- Settings are in README, "Contact and Partnerships forms". Without `SMTP_HOST` the form says "not set up yet" and
+  points people to connect@artpark.in.
+- Any SMTP server works. Google Workspace (artpark.in mail already runs on it, with SPF and DKIM in place) is free; the
+  Brevo SMTP relay is already allowed by SPF; a self-hosted Postal server is the fully open-source option.
 
-**Fix (planned with Brevo; Udita: "we will work on Brevo shortly").**
-1. Add `api/contact.js`: validate, rate-limit or add a honeypot, send through the Brevo transactional email API to
-   connect@artpark.in, with the visitor's address as reply-to. Optionally add them to a Brevo list if they tick a box.
-2. New environment variable `BREVO_API_KEY`.
-3. Switch the three forms to `fetch('/api/contact')`, keeping `mailto:` as a fallback.
-4. RDI deck upload: either a link field, or an upload up to ~3 MB reusing `api/_lib/uploads.js` checks.
-5. Update the privacy policy if form data is stored in Brevo.
+**Still open.**
+1. Set the SMTP variables on Vercel (Production) and redeploy.
+2. Home quick form (`[data-quick-form]` in `public/js/site.js`) and RDI (`tail` in `src/data/nirav-pages/rdi.json`) can
+   move to `/api/contact` once their fields and categories are added to `src/data/forms.cjs`. The RDI pitch deck stays
+   a link.
 
-**Effort.** M. **Needs.** Brevo account access and API key, and who receives which form. **Status.** Open.
+**Status.** Contact and Partnerships done, waiting for SMTP settings. Home and RDI open.
 
 ## 11. Leaving Squarespace: the domain must move first
 

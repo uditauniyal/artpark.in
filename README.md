@@ -1,7 +1,7 @@
 # artpark.in, rebuilt from the manager's Claude Design
 
 A static site: the manager's page designs (`../.reference/claude-design/*.dc.html`) ported to plain HTML,
-filled with verified ARTPARK content. No framework, no npm dependencies.
+filled with verified ARTPARK content. No framework; the one npm dependency is nodemailer, for the form emails.
 
 ## Run it
 
@@ -69,6 +69,43 @@ The marketing team edits the Outreach pages at `/admin`, with no code involved. 
 - A bigger file can be hosted elsewhere and its link pasted in instead.
 - Upcoming events need a photo.
 - On tenders, the tender document is needed from the start, and the result document once the progress slider reaches "Price bids opened".
+
+## Contact and Partnerships forms: email
+
+Both forms post to `/api/contact`.
+
+**What gets sent:**
+- **To the team:** one email to `CONTACT_TO` (default `dev@artpark.in`), with the form and category in the subject, for example `[Website] Partnerships · Industry — Acme (Priya Sharma)` or `[Website] Contact · Startup — Rahul Menon`. Reply-To is the sender.
+- **To the sender:** a branded "Thanks for reaching out" email with a copy of what they sent. Reply-To is the team.
+
+**Where the code is:**
+- Fields and categories: `src/data/forms.cjs`. The pages are built from it, and the API accepts nothing else.
+- Email designs: `api/_lib/mail-templates.js`. The logo is `public/assets/brand/email-lockup.png`, a PNG because many email clients can't show WebP.
+
+**Sending:** Nodemailer (MIT) over SMTP, so any SMTP server works:
+- Google Workspace (artpark.in mail already runs on it): `smtp.gmail.com`, port 465, a Workspace user with 2-Step Verification and an app password. Limit 2,000 messages a day.
+- Brevo SMTP relay (already allowed by the domain's SPF record): `smtp-relay.brevo.com`, port 587, SMTP login and SMTP key. Limit 300 a day on the free plan.
+- A self-hosted Postal server, if everything has to be open source.
+
+| Variable | Value |
+|---|---|
+| `SMTP_HOST` | the mail server. Without it the form answers "not set up yet" and points people to connect@artpark.in |
+| `SMTP_PORT` | `465` (TLS, the default) or `587` (STARTTLS) |
+| `SMTP_USER` / `SMTP_PASS` | the SMTP login (for Google, the Workspace address and its app password) |
+| `MAIL_FROM` | e.g. `ARTPARK <noreply@artpark.in>`. Google only sends as the user or one of its aliases. Default: `ARTPARK <SMTP_USER>` |
+| `CONTACT_TO` | optional; where enquiries go. Default `dev@artpark.in` |
+| `SITE_URL` | optional; for links and the logo in the emails. Default `https://artpark.in` |
+
+**Spam protection:**
+- A hidden field that bots fill in.
+- A minimum fill time of 2.5 seconds.
+- At most 5 sends per IP address per 10 minutes.
+- Bots get a normal "sent" reply, so they learn nothing, and no email is sent.
+
+**Try it locally without sending real mail:**
+1. `brew install mailpit && mailpit`. Mailpit is open source and catches the mail at http://127.0.0.1:8025.
+2. `SMTP_HOST=127.0.0.1 SMTP_PORT=1025 node tools/serve.cjs dist 3010`.
+3. Send the form, then open http://127.0.0.1:8025 to read both emails.
 
 ## Deploying (the user deploys; nothing here deploys)
 

@@ -349,7 +349,32 @@
     careers.querySelector('[data-q]').addEventListener('input', function (e) { state.q = e.target.value; apply(); });
   }
 
-  // ---------- Partnerships: partner-type tabs, chip fields, mailto form (Partnerships.dc.html) ----------
+  // ---------- Contact and Partnerships forms: POST to /api/contact, which emails the team and thanks the sender ----------
+  var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  var FALLBACK = 'connect@artpark.in';
+  var sendEnquiry = function (form, payload, setMsg, done) {
+    var btn = form.querySelector('button[type="submit"]');
+    var hp = form.elements.website;
+    payload.values.website = hp ? hp.value : '';
+    payload.elapsed = Date.now() - (form.__shownAt || 0);
+    btn.disabled = true;
+    btn.style.opacity = '0.6';
+    setMsg('Sending…', false);
+    fetch('/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (b) { return { ok: r.ok, body: b }; }); })
+      .then(function (r) {
+        if (!r.ok) throw new Error(r.body.error || '');
+        setMsg('', false);
+        done();
+      })
+      .catch(function (err) {
+        setMsg((err.message || 'We could not send that just now.') + ' You can also write to ' + FALLBACK + '.', true);
+      })
+      .then(function () { btn.disabled = false; btn.style.opacity = ''; });
+  };
+  document.querySelectorAll('#contact-form, [data-pform]').forEach(function (f) { f.__shownAt = Date.now(); });
+
+  // ---------- Partnerships: partner-type tabs, chip fields, enquiry form (Partnerships.dc.html) ----------
   var partner = document.querySelector('[data-partner]');
   if (partner) {
     var ptabs = partner.querySelectorAll('[data-ptype]');
@@ -378,7 +403,7 @@
       var panel = form.closest('[data-ppanel]');
       var msg = form.querySelector('[data-msg]');
       var setMsg = function (t, err) { msg.textContent = t; msg.style.color = err ? 'var(--accent-coral)' : 'var(--ink-dim)'; msg.style.fontWeight = err ? '600' : '400'; };
-      form.addEventListener('input', function () { setMsg('Goes to connect@artpark.in · * required', false); });
+      form.addEventListener('input', function () { setMsg('* required', false); });
       form.addEventListener('submit', function (e) {
         e.preventDefault();
         // A chip group is itself a div, so its label sits in the wrapper around it. (Found 2026-11-19: looking inside
@@ -387,19 +412,17 @@
         var miss = Array.prototype.filter.call(form.querySelectorAll('[data-req]'), function (el) { return !el.value.trim(); });
         if (miss.length) return setMsg('Please fill in: ' + miss.map(label).join(', ') + '.', true);
         var em = form.querySelector('input[type="email"]');
-        if (em && em.value && !/^\S+@\S+\.\S+$/.test(em.value)) return setMsg('Please enter a valid email.', true);
-        var lines = [];
-        form.querySelectorAll('input,select,textarea,[data-chips]').forEach(function (el) {
-          var v = el.hasAttribute('data-chips')
-            ? Array.prototype.map.call(el.querySelectorAll('[aria-pressed="true"]'), function (c) { return c.getAttribute('data-chip'); }).join(', ')
-            : el.value;
-          lines.push(label(el) + ': ' + (v || '—'));
+        if (em && em.value && !EMAIL_RE.test(em.value.trim())) return setMsg('Please enter a valid email.', true);
+        var values = {};
+        form.querySelectorAll('input[name],select[name],textarea[name]').forEach(function (el) { values[el.name] = el.value; });
+        form.querySelectorAll('[data-chips]').forEach(function (g) {
+          values[g.getAttribute('data-chips')] = Array.prototype.map.call(g.querySelectorAll('[aria-pressed="true"]'), function (c) { return c.getAttribute('data-chip'); });
         });
-        var org = (form.elements.org && form.elements.org.value) || '';
-        var subject = 'Partnership enquiry — ' + form.getAttribute('data-label') + ' — ' + org;
-        window.location.href = 'mailto:connect@artpark.in?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(lines.join('\n'));
-        form.hidden = true;
-        panel.querySelector('[data-psent]').hidden = false;
+        sendEnquiry(form, { form: 'partnership', category: form.getAttribute('data-category'), values: values }, setMsg, function () {
+          panel.querySelector('[data-sent-to]').textContent = values.email.trim();
+          form.hidden = true;
+          panel.querySelector('[data-psent]').hidden = false;
+        });
       });
       panel.querySelector('[data-preset]').addEventListener('click', function () {
         form.reset();
@@ -477,19 +500,24 @@
     });
   });
 
-  // ---------- Contact form: hands off to the visitor's email app (as in his design) ----------
+  // ---------- Contact form: sent to the ARTPARK team through /api/contact ----------
   var form = document.getElementById('contact-form');
   if (form) {
+    var cmsg = form.querySelector('[data-msg]');
+    var setCMsg = function (t, err) { cmsg.textContent = t; cmsg.style.color = err ? 'var(--accent-coral)' : 'var(--ink-dim)'; cmsg.style.fontWeight = err ? '600' : '400'; };
+    form.addEventListener('input', function () { setCMsg('', false); });
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-      var group = form.querySelector('[data-role-group]');
-      var role = group.getAttribute('data-value');
       var el = form.elements;
-      var subject = 'Website enquiry — ' + role + ' — ' + el.name.value;
-      var body = 'Name: ' + el.name.value + '\nEmail: ' + el.email.value + '\nI am a: ' + role + '\n\n' + el.message.value;
-      window.location.href = 'mailto:' + form.getAttribute('data-mailto') + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-      form.hidden = true;
-      document.getElementById('contact-sent').hidden = false;
+      var values = { name: el.name.value, email: el.email.value, message: el.message.value, website: el.website.value };
+      if (!values.name.trim() || !values.email.trim()) return setCMsg('Please fill in your name and work email.', true);
+      if (!EMAIL_RE.test(values.email.trim())) return setCMsg('Please enter a valid email.', true);
+      var category = form.querySelector('[data-role-group]').getAttribute('data-value');
+      sendEnquiry(form, { form: 'contact', category: category, values: values }, setCMsg, function () {
+        document.querySelector('#contact-sent [data-sent-to]').textContent = values.email.trim();
+        form.hidden = true;
+        document.getElementById('contact-sent').hidden = false;
+      });
     });
   }
 
