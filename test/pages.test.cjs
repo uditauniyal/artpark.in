@@ -176,7 +176,7 @@ test('changes of 2026-11-14', () => {
   const at = (t) => text.indexOf(t);
   assert.ok(at('Board of directors.') > 0 && at('Board of directors.') < at('Innovation and programs team.'));
   assert.ok(!/Hub governing board|Governing board/.test(team));
-  for (const who of ['Manjunath Krishnaswamy', 'Sailaja Gudla', 'Raghu Dharmaraju', 'Nirav Dedhia']) assert.ok(at(who) > 0, who);
+  for (const who of ['Manjunath Krishnaswamy', 'Sailaja Gudla', 'Raghu Dharmaraju', 'Nirav Dedhia', 'M N Saquib Khan']) assert.ok(at(who) > 0, who);
   assert.ok(!/Research advisory board|Executive advisors/.test(team));
   assert.ok(fs.existsSync(path.join(ROOT, 'public', 'assets', 'team-page', 'portraits-wc.webp')));
   assert.ok(!/Sheela/i.test(team) && !team.includes('tv2') && !team.includes('tv-switch'));

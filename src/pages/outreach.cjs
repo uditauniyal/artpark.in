@@ -46,7 +46,7 @@ ${C.upcomingEvents.slice(0, 2).map((e) => `        <div class="lift" style="bord
             <span style="display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;letter-spacing:0.14em;color:var(--ink-dim)"><span class="dot green"></span>${esc((M.formatRange(e.start, e.end) + (e.venue ? ' · ' + e.venue : '')).toUpperCase())}</span>
             <h3 style="font-size:22px">${esc(e.title)}</h3>
             <p style="font-size:14.5px;line-height:1.6;color:var(--ink-soft)">${esc(e.blurb)}${e.time ? ' ' + esc(e.time) + '.' : ''}</p>
-            ${e.register ? `<a href="${esc(e.register)}" target="_blank" rel="noopener" style="font-family:var(--font-display);font-weight:700;font-size:14px;text-decoration:none;margin-top:6px">Register →</a>` : ''}
+            ${e.register || M.eventHasPage(e) ? `<div style="display:flex;flex-wrap:wrap;gap:20px;margin-top:6px">${M.eventHasPage(e) ? `<a href="${R.events}/${e.id}" style="font-family:var(--font-display);font-weight:700;font-size:14px;text-decoration:none">Details →</a>` : ''}${e.register ? `<a href="${esc(e.register)}" target="_blank" rel="noopener" style="font-family:var(--font-display);font-weight:700;font-size:14px;text-decoration:none">Register →</a>` : ''}</div>` : ''}
           </div>
         </div>`).join('\n')}
       </div>${C.upcomingEvents.length > 2 ? `<div style="border-top:1px solid var(--line-strong);margin-top:24px">

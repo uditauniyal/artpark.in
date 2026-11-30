@@ -1,5 +1,31 @@
 [
   {
+    "id": "automind-dynamics-workshop-roscon-india-2026",
+    "title": "AutoMind Dynamics workshop at ROSCon India 2026",
+    "start": "2026-12-02",
+    "end": "",
+    "time": "10:00 am to 1:30 pm",
+    "venue": "J N Tata Auditorium, IISc Bengaluru",
+    "blurb": "A hands-on ROSCon India workshop under the ARTPARK Skilling Initiative: AutoMind Dynamics takes you through building autonomous mobile robots on the R1 Mini UGV, from ROS 2 bring-up and sensor fusion to mapping, navigation, manipulation and a real-time person follower. Robots provided; bring an Ubuntu 22.04 laptop with ROS 2 Humble.",
+    "body": [
+      "On 2 December, the workshop day of ROSCon India 2026, AutoMind Dynamics runs a hands-on workshop under the ARTPARK Skilling Initiative: Self-driving robotics using the R1 Mini UGV. AutoMind Dynamics’ engineering leadership takes you through building autonomous mobile robots on the R1 Mini UGV, from ROS 2 bring-up and sensor fusion to real-time mapping, navigation, manipulation and person following.",
+      "Format: hands-on, in the morning workshop slot (10:00 am to 1:30 pm) at the J N Tata Auditorium, IISc Bengaluru. R1 Mini UGV platforms are provided and worked on in small groups; you write and run ROS 2 code on your own laptop throughout the session.",
+      "What the session covers: bringing up and controlling the R1 Mini UGV under ROS 2; mapping and navigation, with SLAM, localization and path planning in real environments; sensor fusion, combining IMU, wheel odometry and perception data for robust multi-modal autonomy; robotic manipulation, commanding and integrating actuation workflows with ROS 2; and building a real-time person follower pipeline using onboard perception and tracking.",
+      "What you take away: hands-on experience deploying a self-driving autonomy stack on the R1 Mini UGV using ROS 2; working knowledge of SLAM, autonomous navigation and multi-sensor fusion pipelines; practical skills in manipulation controls and a real-time person follower; and reusable ROS 2 workflows and architecture patterns you can apply to your own ground robots.",
+      "Who it is for: roboticists, students and developers with basic ROS 2 knowledge. You should be comfortable with Ubuntu, nodes, topics and building a workspace. No prior experience with the R1 Mini UGV or full autonomy stacks is needed.",
+      "What to bring: a laptop running Ubuntu 22.04 (a native installation or dual-boot is recommended) with ROS 2 Humble installed and verified before you arrive. You do not need to bring a robot; R1 Mini UGV hardware is provided.",
+      "Who runs it: Akarsh Hirennavar, Co-founder and CTO of AutoMind Dynamics, leads robotics architecture, autonomy software and hardware-software integration, working across ROS 2, autonomous navigation, sensor fusion and real-time control for unmanned ground vehicles. Nihal Rahoof, COO of AutoMind Dynamics, oversees operations and technical delivery of the company’s autonomous ground vehicles and modular robotics platforms, including the R1 and R1 Mini, across embedded systems, ROS 2, real-time control and edge AI on NVIDIA Jetson.",
+      "About ROSCon India 2026: the fourth edition runs 2 to 4 December 2026 at the J N Tata Auditorium, IISc Bengaluru, hosted by RigBetel Labs and powered by ARTPARK, in association with Open Robotics. Day one is workshops, run in parallel; days two and three bring keynotes, ROS talks, panels, the startup showcase and the exhibit floor. Details at rosconindia.in.",
+      "Registration: workshops are ticketed separately from the two-day conference. Register on the ROSCon India 2026 KonfHub page (konfhub.com/rosconin-26) and choose this workshop. Questions: organizing@rosconindia.in."
+    ],
+    "image": "/assets/events/automind-roscon-workshop-26.webp",
+    "imageAlt": "AutoMind Dynamics’ R1 Mini UGV, a four-wheeled robot with a lidar and depth camera, with the AutoMind Dynamics logo",
+    "register": "https://konfhub.com/rosconin-26",
+    "recap": "",
+    "source": "https://rosconindia.in/",
+    "placement": "auto"
+  },
+  {
     "id": "roscon-india-2026",
     "title": "ROSCon India 2026",
     "start": "2026-12-02",
