@@ -405,6 +405,16 @@
       "permanent": false
     },
     {
+      "source": "/work-in-progress/careers",
+      "destination": "https://www.artparkcareers.in",
+      "permanent": false
+    },
+    {
+      "source": "/work-in-progress/sign-in",
+      "destination": "https://apply.artpark.info/apply/signin",
+      "permanent": false
+    },
+    {
       "source": "/:path(tenders.*)",
       "has": [
         {
@@ -423,7 +433,7 @@
           "value": "artpark.in"
         }
       ],
-      "destination": "/work-in-progress/careers",
+      "destination": "https://www.artparkcareers.in",
       "permanent": false
     },
     {
@@ -434,7 +444,7 @@
           "value": "artpark.in"
         }
       ],
-      "destination": "/work-in-progress/sign-in",
+      "destination": "https://apply.artpark.info/apply/signin",
       "permanent": false
     },
     {
@@ -467,7 +477,7 @@
           "value": "www.artpark.in"
         }
       ],
-      "destination": "/work-in-progress/careers",
+      "destination": "https://www.artparkcareers.in",
       "permanent": false
     },
     {
@@ -478,7 +488,7 @@
           "value": "www.artpark.in"
         }
       ],
-      "destination": "/work-in-progress/sign-in",
+      "destination": "https://apply.artpark.info/apply/signin",
       "permanent": false
     },
     {
@@ -511,7 +521,7 @@
           "value": "artparkin.vercel.app"
         }
       ],
-      "destination": "/work-in-progress/careers",
+      "destination": "https://www.artparkcareers.in",
       "permanent": false
     },
     {
@@ -522,7 +532,7 @@
           "value": "artparkin.vercel.app"
         }
       ],
-      "destination": "/work-in-progress/sign-in",
+      "destination": "https://apply.artpark.info/apply/signin",
       "permanent": false
     },
     {

@@ -1,6 +1,5 @@
-// Applications and sign-in, in progress. User (2026-11-14): no link on the site goes to apply.artpark.info; it will be
-// merged into artpark.in later. Until then "Apply", "Sign in" and "Sign up" open this page, built from his inner-page
-// intro and button components.
+// Applications, in progress. "Apply" opens this page, built from his inner-page intro and button components;
+// Sign in and Sign up go to the live apply portal (apply.artpark.info).
 const { page, pageIntro, R } = require('../lib.cjs');
 
 module.exports = {

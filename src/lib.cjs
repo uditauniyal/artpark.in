@@ -22,12 +22,13 @@ const R = {
   news: '/news',                           // Outreach-News.dc.html
   tenders: '/tenders',                     // Outreach-Tenders.dc.html
   careers: '/careers',
+  careersPortal: 'https://www.artparkcareers.in',
   stories: '/stories',
   contact: '/contact',
-  // User (2026-11-14): no links to apply.artpark.info until it merges into artpark.in; applying and signing in open
-  // an "in progress" page (src/pages/apply.cjs).
+  // Applying opens an "in progress" page (src/pages/apply.cjs); Sign in and Sign up go to the live apply portal.
   apply: '/apply',
-  applySignIn: '/apply',
+  applySignIn: 'https://apply.artpark.info/apply/signin',
+  applySignUp: 'https://apply.artpark.info/apply/signup',
 };
 
 // Manager (2026-11-19 design): About is Introduction, Approach, Focus Areas, Our Team, Facilities; Programs is its own
@@ -97,11 +98,11 @@ ${PROGRAM_ITEMS.map(([k, l, d, href]) => `                <a role="menuitem" hre
   <div class="util-bar" style="background:var(--artblack);color:#fff">
     <div style="max-width:1180px;margin:0 auto;padding:7px 24px;display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:6px 20px;font-size:12.5px">
       <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px">
-        <a href="${R.careers}" style="color:${util(active === 'careers')};text-decoration:none">Careers</a>
+        <a href="${R.careersPortal}" style="color:${util(active === 'careers')};text-decoration:none">Careers</a>
         <a href="${R.tenders}" style="color:${util(sub === 'tenders')};text-decoration:none">Tenders</a>
         <span style="width:1px;height:14px;background:rgba(255,255,255,0.3)"></span>
         <a href="${R.applySignIn}" style="color:#fff;text-decoration:none;font-weight:600">Sign in</a>
-        <a href="${R.applySignIn}" style="background:var(--artlight);color:var(--artblue);padding:4px 14px;border-radius:999px;text-decoration:none;font-family:var(--font-display);font-weight:700">Sign up</a>
+        <a href="${R.applySignUp}" style="background:var(--artlight);color:var(--artblue);padding:4px 14px;border-radius:999px;text-decoration:none;font-family:var(--font-display);font-weight:700">Sign up</a>
       </div>
     </div>
   </div>
@@ -119,7 +120,7 @@ ${programsMenu(active === 'programs')}
         <a class="nav-link" href="${R.partnerships}" style="line-height:1.2;color:${ink(active === 'partnerships')}">Partnerships</a>
 ${menu('outreach', 'Outreach', OUTREACH_ITEMS, active === 'outreach', 260)}
         <a class="nav-link" href="${R.contact}" style="line-height:1.2;color:${ink(active === 'contact')}">Contact</a>
-        <div class="nav-extra">${home ? '<a class="btn btn-primary" href="#building" style="border-radius:999px;justify-content:center">What we build</a><a class="btn btn-primary" href="#collaborate" style="border-radius:999px;justify-content:center">Work with us</a>' : ''}<div class="nav-extra-links"><a href="${R.careers}">Careers</a><a href="${R.tenders}">Tenders</a><a href="${R.applySignIn}">Sign in</a><a class="is-pill" href="${R.applySignIn}">Sign up</a></div></div>
+        <div class="nav-extra">${home ? '<a class="btn btn-primary" href="#building" style="border-radius:999px;justify-content:center">What we build</a><a class="btn btn-primary" href="#collaborate" style="border-radius:999px;justify-content:center">Work with us</a>' : ''}<div class="nav-extra-links"><a href="${R.careersPortal}">Careers</a><a href="${R.tenders}">Tenders</a><a href="${R.applySignIn}">Sign in</a><a class="is-pill" href="${R.applySignUp}">Sign up</a></div></div>
       </nav>
 ${home ? `      <a class="btn btn-primary site-cta" href="#building" style="border-radius:999px;padding:11px 16px;flex:none;white-space:nowrap;margin-right:6px">What we build</a>
       <a class="btn btn-primary site-cta" href="#collaborate" style="border-radius:999px;padding:11px 16px;flex:none;white-space:nowrap">Work with us</a>
@@ -162,7 +163,7 @@ function footer() {
       </div>
 ${col('HOME', [['Stories', R.home + '#stories'], ['What we believe', R.home + '#believe'], ['What we’re building', R.home + '#building'], ['Work with us', R.home + '#collaborate']].map(a).join(''))}
 ${col('ABOUT', ABOUT_ITEMS.map(([, l, , h]) => a([l, h])).join(''))}
-${col('EXPLORE', `<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 20px">${[['Programs', R.programs], ['Portfolio', R.portfolio], ['Partnerships', R.partnerships], ['Events', R.events], ['News', R.news], ['Tenders', R.tenders], ['Careers', R.careers], ['Contact', R.contact]].map(a).join('')}</div>`)}
+${col('EXPLORE', `<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 20px">${[['Programs', R.programs], ['Portfolio', R.portfolio], ['Partnerships', R.partnerships], ['Events', R.events], ['News', R.news], ['Tenders', R.tenders], ['Careers', R.careersPortal], ['Contact', R.contact]].map(a).join('')}</div>`)}
     </div>
     <div style="margin-top:28px;border-top:1px solid rgba(255,255,255,0.15);padding-top:18px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px">
       <div class="footer-sponsors" style="display:flex;flex-wrap:wrap;align-items:center;gap:14px 40px">
