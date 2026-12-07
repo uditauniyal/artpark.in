@@ -40,12 +40,13 @@ const pages = Object.entries(PAGES).map(([slug, o]) => {
   return { route: meta.route, html: () => render(meta.bodyAttrs), render };
 });
 
-// Nirav (2026-11-20): Tenders and Careers count down 15 days, the Sign in page (/apply) 30 days, from the original
-// 20 Nov 18:00 IST deadline; later the same day the Programs overview, ArtLabs and Social Impact until Monday 23 Nov.
+// Nirav (2026-11-20): Tenders count down 15 days from the original 20 Nov 18:00 IST deadline; later the same day the
+// Programs overview, ArtLabs and Social Impact until Monday 23 Nov.
 // Each gets its own copy of the countdown page; vercel.json sends those pages to it.
 // User (2026-11-22): Programs, ArtLabs and Social Impact (with their project and publication pages) went live with
 // Nirav's 22 Nov design, so their countdown page is gone; vercel.json sends /work-in-progress/programs to /about/programs.
-const WIP_READY_BY = { tenders: '2026-12-05T18:00', careers: '2026-12-05T18:00', 'sign-in': '2026-12-20T18:00' };
+// Careers and Sign in now go to the live portals (artparkcareers.in, apply.artpark.info), so their countdowns are gone.
+const WIP_READY_BY = { tenders: '2026-12-05T18:00' };
 const wip = pages.find((p) => p.route === '/work-in-progress');
 for (const [key, at] of Object.entries(WIP_READY_BY)) pages.push({ route: `/work-in-progress/${key}`, html: () => wip.render(`data-ready-by="${at}"`) });
 

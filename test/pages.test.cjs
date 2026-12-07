@@ -157,13 +157,16 @@ test('RDI express-interest form hands off to the email app', () => {
   assert.ok(!html.includes('We\'ve received your details'));
 });
 
-// User (2026-11-14): no links to apply.artpark.info (applying and signing in open /apply, "in progress");
+// User (2026-11-14): applying opens /apply ("in progress"); Sign in, Sign up and Careers go to the live portals;
 // TIR/VIP links go to the program pages; footer description; Team page is the Editorial design with the fixes.
 test('changes of 2026-11-14', () => {
   const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => e.isDirectory() ? walk(path.join(d, e.name)) : e.name.endsWith('.html') ? [path.join(d, e.name)] : []);
-  for (const f of walk(path.join(ROOT, 'dist'))) if (!f.includes(path.sep + 'admin' + path.sep)) assert.ok(!fs.readFileSync(f, 'utf8').includes('apply.artpark.info'), f);
+  for (const f of walk(path.join(ROOT, 'dist'))) assert.ok(!/work-in-progress\/(careers|sign-in)/.test(fs.readFileSync(f, 'utf8')), f);
   assert.match(page('apply'), /We are working <span class="tt">on it\.<\/span>/);
-  assert.match(page(''), /href="\/apply" style="color:#fff;text-decoration:none;font-weight:600">Sign in</);
+  assert.match(page(''), /href="https:\/\/apply\.artpark\.info\/apply\/signin" style="color:#fff;text-decoration:none;font-weight:600">Sign in</);
+  assert.match(page(''), /href="https:\/\/apply\.artpark\.info\/apply\/signup" style="[^"]*">Sign up</);
+  assert.match(page(''), /<a href="https:\/\/apply\.artpark\.info\/apply\/signin">Sign in<\/a><a class="is-pill" href="https:\/\/apply\.artpark\.info\/apply\/signup">Sign up<\/a>/);
+  assert.match(page(''), /<a href="https:\/\/www\.artparkcareers\.in" style="[^"]*">Careers<\/a>/);
   assert.match(page(''), /ARTPARK \(AI &amp; Robotics Technology Park\) is a not-for-profit Section-8 company at the Indian Institute of Science, Bangalore, committed to building and deploying AI &amp; Robotics technologies for Society, Economy, and Sovereignty\./);
   const programs = page('about/programs');
   // 2026-11-16: painted versions of the TIR and VIP photographs (manager).
@@ -239,19 +242,22 @@ test('manager changes of 2026-11-16', () => {
 test('manager changes of 2026-11-19: countdown on both public sites, merged pages redirect', () => {
   const v = require(path.join(ROOT, 'vercel.json')).redirects;
   assert.deepEqual([...new Set(v.filter((r) => r.has).map((r) => r.has[0].value))].sort(), ['artpark.in', 'artparkin.vercel.app', 'www.artpark.in']);
-  assert.ok(v.filter((r) => r.has).every((r) => /^\/work-in-progress/.test(r.destination) && !r.permanent));
+  const PORTALS = ['https://www.artparkcareers.in', 'https://apply.artpark.info/apply/signin'];
+  assert.ok(v.filter((r) => r.has).every((r) => (/^\/work-in-progress/.test(r.destination) || PORTALS.includes(r.destination)) && !r.permanent));
   // First matching rule for a host, as Vercel applies them.
   const countdown = (host, p) => { const r = v.filter((x) => x.has && x.has[0].value === host).find((x) => new RegExp('^/(?:' + x.source.match(/^\/:path\((.*)\)$/)[1] + ')$').test(p)); return r ? r.destination : null; }; // alternatives grouped, as path-to-regexp does
   for (const host of ['artpark.in', 'www.artpark.in', 'artparkin.vercel.app']) {
     assert.equal(countdown(host, '/stories/acceleration-robotics'), '/work-in-progress', host);
-    // Nirav (2026-11-20): Tenders and Careers 15 days, Sign in 30 days.
-    for (const p of ['/tenders', '/careers', '/careers/embedded-engineer-heed']) assert.equal(countdown(host, p), '/work-in-progress/' + p.split('/')[1], host + p);
-    assert.equal(countdown(host, '/apply'), '/work-in-progress/sign-in');
+    // Nirav (2026-11-20): Tenders 15 days. Careers and Sign in go to the live portals.
+    assert.equal(countdown(host, '/tenders'), '/work-in-progress/tenders', host);
+    for (const p of ['/careers', '/careers/embedded-engineer-heed']) assert.equal(countdown(host, p), 'https://www.artparkcareers.in', host + p);
+    assert.equal(countdown(host, '/apply'), 'https://apply.artpark.info/apply/signin');
     // Nirav (2026-11-20): Approach, TIR, VIP and RDI are live; (2026-11-22) Programs, ArtLabs, Social Impact and their
     // project and publication pages too.
-    for (const p of ['/about/programs', '/about/programs/artlabs', '/about/programs/social-impact', '/projects/prism-h', '/projects/camras', '/publications/llm-landscape-lmics', '/', '/about/introduction', '/about/approach', '/about/programs/tir', '/about/programs/vip', '/about/programs/rdi', '/about/team', '/about/focus-areas', '/about/facilities', '/about/facilities/artgarage', '/portfolio', '/stories/flo-mobility', '/partnerships', '/contact', '/events', '/news', '/privacy-policy', '/work-in-progress', '/work-in-progress/tenders', '/work-in-progress/sign-in']) assert.equal(countdown(host, p), null, 'live: ' + host + p);
+    for (const p of ['/about/programs', '/about/programs/artlabs', '/about/programs/social-impact', '/projects/prism-h', '/projects/camras', '/publications/llm-landscape-lmics', '/', '/about/introduction', '/about/approach', '/about/programs/tir', '/about/programs/vip', '/about/programs/rdi', '/about/team', '/about/focus-areas', '/about/facilities', '/about/facilities/artgarage', '/portfolio', '/stories/flo-mobility', '/partnerships', '/contact', '/events', '/news', '/privacy-policy', '/work-in-progress', '/work-in-progress/tenders']) assert.equal(countdown(host, p), null, 'live: ' + host + p);
   }
-  for (const [r, at] of [['work-in-progress/tenders', '2026-12-05T18:00'], ['work-in-progress/careers', '2026-12-05T18:00'], ['work-in-progress/sign-in', '2026-12-20T18:00']]) assert.match(page(r), new RegExp('<body data-ready-by="' + at + '">'), r);
+  assert.match(page('work-in-progress/tenders'), /<body data-ready-by="2026-12-05T18:00">/);
+  for (const r of ['careers', 'sign-in']) assert.ok(!fs.existsSync(path.join(ROOT, 'dist', 'work-in-progress', r)), r + ' countdown page removed (live portal)');
   assert.ok(!fs.existsSync(path.join(ROOT, 'dist', 'work-in-progress', 'programs')), 'Programs countdown page removed (live 2026-11-22)');
   assert.equal((v.find((r) => r.source === '/work-in-progress/programs' && !r.has) || {}).destination, '/about/programs');
   const to = (s) => (v.find((r) => r.source === s && !r.has) || {}).destination;
