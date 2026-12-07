@@ -254,7 +254,7 @@ ${C.jobs.filter((j) => j.atArtpark === at).map((j) => `          <article data-j
         </div>
       </section>`).join('\n')}
       <div data-empty hidden style="border:1px solid var(--line);padding:28px;margin-top:8px;font-size:15px;color:var(--ink-soft)">No roles listed for this filter yet.</div>
-      <p style="margin-top:20px;font-size:13px;color:var(--ink-dim)">Roles as listed on <a href="https://www.artparkcareers.in/" target="_blank" rel="noopener">artparkcareers.in</a> on ${ROLES_CHECKED}. Each role page has the latest details and how to apply.</p>
+      <p style="margin-top:20px;font-size:13px;color:var(--ink-dim)">Roles as listed on <a href="https://careers.artpark.in/" target="_blank" rel="noopener">careers.artpark.in</a> on ${ROLES_CHECKED}. Each role page has the latest details and how to apply.</p>
       <div style="margin-top:40px;background:var(--paper-soft);padding:32px clamp(24px,3vw,36px);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px">
         <div style="flex:1 1 360px"><h2 style="font-size:26px">Don't see your role?</h2><p style="margin-top:8px;font-size:15px;line-height:1.65;color:var(--ink-soft)">Send a short note on the problem you'd like to work on and why.</p></div>
         <a class="btn btn-primary" href="${R.contact}">Write to us <span class="arrow">→</span></a>
