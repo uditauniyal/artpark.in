@@ -163,10 +163,10 @@ test('changes of 2026-11-14', () => {
   const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => e.isDirectory() ? walk(path.join(d, e.name)) : e.name.endsWith('.html') ? [path.join(d, e.name)] : []);
   for (const f of walk(path.join(ROOT, 'dist'))) assert.ok(!/work-in-progress\/(careers|sign-in)/.test(fs.readFileSync(f, 'utf8')), f);
   assert.match(page('apply'), /We are working <span class="tt">on it\.<\/span>/);
-  assert.match(page(''), /href="https:\/\/apply\.artpark\.info\/apply\/signin" style="color:#fff;text-decoration:none;font-weight:600">Sign in</);
-  assert.match(page(''), /href="https:\/\/apply\.artpark\.info\/apply\/signup" style="[^"]*">Sign up</);
-  assert.match(page(''), /<a href="https:\/\/apply\.artpark\.info\/apply\/signin">Sign in<\/a><a class="is-pill" href="https:\/\/apply\.artpark\.info\/apply\/signup">Sign up<\/a>/);
-  assert.match(page(''), /<a href="https:\/\/www\.artparkcareers\.in" style="[^"]*">Careers<\/a>/);
+  assert.match(page(''), /href="https:\/\/apply\.artpark\.in\/apply\/signin" style="color:#fff;text-decoration:none;font-weight:600">Sign in</);
+  assert.match(page(''), /href="https:\/\/apply\.artpark\.in\/apply\/signup" style="[^"]*">Sign up</);
+  assert.match(page(''), /<a href="https:\/\/apply\.artpark\.in\/apply\/signin">Sign in<\/a><a class="is-pill" href="https:\/\/apply\.artpark\.in\/apply\/signup">Sign up<\/a>/);
+  assert.match(page(''), /<a href="https:\/\/careers\.artpark\.in" style="[^"]*">Careers<\/a>/);
   assert.match(page(''), /ARTPARK \(AI &amp; Robotics Technology Park\) is a not-for-profit Section-8 company at the Indian Institute of Science, Bangalore, committed to building and deploying AI &amp; Robotics technologies for Society, Economy, and Sovereignty\./);
   const programs = page('about/programs');
   // 2026-11-16: painted versions of the TIR and VIP photographs (manager).
@@ -242,7 +242,7 @@ test('manager changes of 2026-11-16', () => {
 test('manager changes of 2026-11-19: countdown on both public sites, merged pages redirect', () => {
   const v = require(path.join(ROOT, 'vercel.json')).redirects;
   assert.deepEqual([...new Set(v.filter((r) => r.has).map((r) => r.has[0].value))].sort(), ['artpark.in', 'artparkin.vercel.app', 'www.artpark.in']);
-  const PORTALS = ['https://www.artparkcareers.in', 'https://apply.artpark.info/apply/signin'];
+  const PORTALS = ['https://careers.artpark.in', 'https://apply.artpark.in/apply/signin'];
   assert.ok(v.filter((r) => r.has).every((r) => (/^\/work-in-progress/.test(r.destination) || PORTALS.includes(r.destination)) && !r.permanent));
   // First matching rule for a host, as Vercel applies them.
   const countdown = (host, p) => { const r = v.filter((x) => x.has && x.has[0].value === host).find((x) => new RegExp('^/(?:' + x.source.match(/^\/:path\((.*)\)$/)[1] + ')$').test(p)); return r ? r.destination : null; }; // alternatives grouped, as path-to-regexp does
@@ -250,8 +250,8 @@ test('manager changes of 2026-11-19: countdown on both public sites, merged page
     assert.equal(countdown(host, '/stories/acceleration-robotics'), '/work-in-progress', host);
     // Nirav (2026-11-20): Tenders 15 days. Careers and Sign in go to the live portals.
     assert.equal(countdown(host, '/tenders'), '/work-in-progress/tenders', host);
-    for (const p of ['/careers', '/careers/embedded-engineer-heed']) assert.equal(countdown(host, p), 'https://www.artparkcareers.in', host + p);
-    assert.equal(countdown(host, '/apply'), 'https://apply.artpark.info/apply/signin');
+    for (const p of ['/careers', '/careers/embedded-engineer-heed']) assert.equal(countdown(host, p), 'https://careers.artpark.in', host + p);
+    assert.equal(countdown(host, '/apply'), 'https://apply.artpark.in/apply/signin');
     // Nirav (2026-11-20): Approach, TIR, VIP and RDI are live; (2026-11-22) Programs, ArtLabs, Social Impact and their
     // project and publication pages too.
     for (const p of ['/about/programs', '/about/programs/artlabs', '/about/programs/social-impact', '/projects/prism-h', '/projects/camras', '/publications/llm-landscape-lmics', '/', '/about/introduction', '/about/approach', '/about/programs/tir', '/about/programs/vip', '/about/programs/rdi', '/about/team', '/about/focus-areas', '/about/facilities', '/about/facilities/artgarage', '/portfolio', '/stories/flo-mobility', '/partnerships', '/contact', '/events', '/news', '/privacy-policy', '/work-in-progress', '/work-in-progress/tenders']) assert.equal(countdown(host, p), null, 'live: ' + host + p);

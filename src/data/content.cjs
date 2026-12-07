@@ -170,7 +170,7 @@ const FAMILY_CAT = { 'Software, AI & Computational Engineering': 'Engineering', 
 const MODE = { on_site: 'On-site', hybrid: 'Hybrid', remote: 'Remote (India)' };
 const KNOWN_ORGS = new Set(col.jobs.map((j) => j.organization));
 const fromFeed = (LIVE || []).filter((r) => !col.jobs.some((j) => j.url.endsWith(r.id))).map((r) => ({
-  title: r.title, url: 'https://www.artparkcareers.in/roles/' + r.id,
+  title: r.title, url: 'https://careers.artpark.in/roles/' + r.id,
   organization: !r.tirEntity ? 'ARTPARK' : KNOWN_ORGS.has(r.tirEntity) ? r.tirEntity : r.team,
   description: (r.jd && r.jd.summary) || '', location: r.location, workMode: MODE[r.workMode] || r.workMode,
   category: FAMILY_CAT[r.jobFamily] || 'Operations & Business', type: JOB_TYPE[r.jobType] || '',

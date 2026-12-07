@@ -22,13 +22,13 @@ const R = {
   news: '/news',                           // Outreach-News.dc.html
   tenders: '/tenders',                     // Outreach-Tenders.dc.html
   careers: '/careers',
-  careersPortal: 'https://www.artparkcareers.in',
+  careersPortal: 'https://careers.artpark.in',
   stories: '/stories',
   contact: '/contact',
   // Applying opens an "in progress" page (src/pages/apply.cjs); Sign in and Sign up go to the live apply portal.
   apply: '/apply',
-  applySignIn: 'https://apply.artpark.info/apply/signin',
-  applySignUp: 'https://apply.artpark.info/apply/signup',
+  applySignIn: 'https://apply.artpark.in/apply/signin',
+  applySignUp: 'https://apply.artpark.in/apply/signup',
 };
 
 // Manager (2026-11-19 design): About is Introduction, Approach, Focus Areas, Our Team, Facilities; Programs is its own
