@@ -137,7 +137,7 @@ const storyPage = (s, T = THEME[s.kicker] || DEF) => ({
     <aside class="story-toc" style="flex:0 1 220px;position:sticky;top:132px;display:flex;flex-direction:column;gap:10px">
       <span class="eyebrow">In this story</span>
 ${s.sections.map((x, i) => `      <a href="#s${i + 1}" style="font-size:14px;line-height:1.4;color:var(--ink-soft);text-decoration:none">${esc(x.toc || x.h2.replace(/\.$/, ''))}</a>`).join('\n')}
-      <a href="#sources" style="font-size:14px;line-height:1.4;color:var(--ink-soft);text-decoration:none">Sources</a>
+${s.sources && s.sources.length ? `      <a href="#sources" style="font-size:14px;line-height:1.4;color:var(--ink-soft);text-decoration:none">Sources</a>` : ''}
     </aside>
 
     <article style="flex:1 1 560px;min-width:0;max-width:700px;display:flex;flex-direction:column;gap:24px;font-size:19px;line-height:1.75;color:var(--ink);text-wrap:pretty">
@@ -146,12 +146,12 @@ ${s.sections.map((x, i) => `
       <h2 id="s${i + 1}" style="font-size:clamp(28px,3.2vw,34px);line-height:1.15;margin-top:32px;scroll-margin-top:132px">${esc(x.h2)}</h2>
 ${x.blocks.map(block).join('\n')}`).join('\n')}
 
-      <section id="sources" style="margin-top:40px;border-top:1px solid var(--line-strong);padding-top:28px;scroll-margin-top:96px;display:flex;flex-direction:column;gap:12px">
+${s.sources && s.sources.length ? `      <section id="sources" style="margin-top:40px;border-top:1px solid var(--line-strong);padding-top:28px;scroll-margin-top:96px;display:flex;flex-direction:column;gap:12px">
         <span class="eyebrow">Sources &amp; further reading</span>
         <ol style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;font-size:14.5px;line-height:1.6;color:var(--ink-soft)">
 ${s.sources.map(([label, url]) => `          <li>${esc(label)}${url ? `. <a href="${url}" target="_blank" rel="noopener">${esc(url.replace(/^https?:\/\/(www\.)?/, '').split('/')[0])}</a>` : ''}</li>`).join('\n')}
         </ol>
-      </section>
+      </section>` : ''}
     </article>
   </div>
 
