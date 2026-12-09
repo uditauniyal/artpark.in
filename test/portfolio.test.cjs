@@ -86,11 +86,11 @@ test('portfolio page: programme switch, domain sidebar with counts, 35 cards, no
   assert.equal((html.match(/data-domain="/g) || []).length, 6);
   assert.deepEqual([...html.matchAll(/data-programme="([^"]+)"/g)].map((m) => m[1]), ['All', 'Innovations', 'Startups']); // Nirav (2026-11-22): Social removed for now
   assert.ok(!html.includes('data-sector-filter'));
-  // 35 startups plus the 18 Technology Innovators in Residence of the 2026 cohort (user, 2026-11-20).
-  assert.equal((html.match(/data-company /g) || []).length, 53);
+  // 35 startups plus the 19 Technology Innovators in Residence (the 2026 cohort of 18 plus Pakketa, added 2026-12-08).
+  assert.equal((html.match(/data-company /g) || []).length, 54);
   assert.equal((html.match(/data-programme-of="Startups"/g) || []).length, 35);
-  assert.equal((html.match(/data-programme-of="Innovations"/g) || []).length, 18);
-  assert.match(html, /<span data-pcount class="pf-count">53 in the portfolio</);
+  assert.equal((html.match(/data-programme-of="Innovations"/g) || []).length, 19);
+  assert.match(html, /<span data-pcount class="pf-count">54 in the portfolio</);
   assert.ok(!html.includes('href="/stories/a-thon"'), 'A-Thon not listed');
   // Nirav (2026-11-20): A-Thon is no longer with ARTPARK; no story page, the old address goes to the portfolio, and no
   // other story's "Next founder story" card points to it.

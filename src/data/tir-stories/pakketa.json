@@ -1,0 +1,106 @@
+{
+  "slug": "pakketa",
+  "company": "Pakketa",
+  "draft": true,
+  "tag": "FOUNDER STORY",
+  "kicker": "Cold-chain infrastructure",
+  "title": "One trusted network for a broken cold chain.",
+  "standfirst": "Pakketa is building open digital public infrastructure for India's cold chain: a shared layer of foundational AI, knowledge graphs and digital twins that lets cold stores, trucks, pack-houses and buyers discover, transact and monitor cold-chain capacity on one interoperable network. It is a public-good initiative led by Dr. Abhijit Lele, an Innovator-in-Residence at ARTPARK @ IISc.",
+  "meta": [
+    "ARTPARK Stories",
+    "About 3 min read",
+    "Pakketa, ARTPARK, Bengaluru"
+  ],
+  "website": "https://pakketa.com/",
+  "hero": null,
+  "lead": [
+    "India's cold chain is fragmented. Cold stores, refrigerated trucks, pack-houses, exporters and retailers run on separate systems, with unreliable data passing between them. Pakketa puts the cost of that fragmentation — search friction, trust gaps, manual judgement, unreliable shelf-life prediction and audits that cannot be traced — at a loss of **$14 billion**, its own figure.",
+    "Pakketa's premise is that the cold chain should be treated as one integrated network, not a collection of isolated actors. Its answer is a common digital layer, built as public-good infrastructure, that brings every stakeholder onto one interface with shared trust, transparency and intelligence."
+  ],
+  "sections": [
+    {
+      "h2": "A common layer, built as infrastructure.",
+      "toc": "The idea",
+      "blocks": [
+        "Rather than another app for one link in the chain, Pakketa is designed as Digital Public Infrastructure for the whole of it: open, interoperable and intelligence-first. The same layer is meant to serve warehouse operators, logistics providers, exporters, processors, retailers and farmer organisations.",
+        {
+          "panel": {
+            "title": "Building blocks of Pakketa",
+            "items": [
+              [
+                "Foundational AI",
+                "Models for shelf-life prediction, route optimisation, energy efficiency, spoilage detection and equipment-health monitoring."
+              ],
+              [
+                "Knowledge graphs & ontologies",
+                "A standardised representation of commodities, microclimates, packaging, compliance rules and farm-to-fork traceability."
+              ],
+              [
+                "Digital twins",
+                "Real-time twins of pack-houses, warehouses, trucks, containers and export units, for forecasting, alerts and autonomous control."
+              ],
+              [
+                "Open APIs & protocols",
+                "Interfaces for data portability, discoverability and interoperability across the ecosystem."
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "h2": "An open stack, discoverable like a network.",
+      "toc": "The C3TP stack",
+      "blocks": [
+        "The technology is organised as the Open Source Cold Chain Technology Stack, or C3TP: a modular stack in four layers — signals from sensors and field systems, an exchange layer of open APIs and trusted transactions, a context layer of knowledge graphs and digital twins, and an intelligence layer of models, optimisation and alerts. Pakketa describes it as a way to make sensors, logistics, warehouses and ERPs work together as one network instead of isolated silos.",
+        "On top of that stack sit the Pakketa apps. A seller app gives warehouses and operators real-time inventory and space visibility, temperature monitoring, digital documentation and compliance, and analytics. A buyer app lets exporters, processors, retailers and farmer producer organisations discover and book capacity, track shipments, verify compliance and receive violation alerts. Discovery and booking run on the open BECKN protocol, with ONDC onboarding, so cold-chain capacity can be listed and found the way retail and mobility services already are on India's open networks."
+      ]
+    },
+    {
+      "h2": "From sensors to decisions.",
+      "toc": "In the field",
+      "blocks": [
+        "The intelligence is grounded in on-the-ground data. Verified sensor readings feed real-time product monitoring; digital twins model energy use and equipment health; knowledge engineering helps optimise shelf life and cut spoilage. The aim is that each stakeholder gets smarter, AI-driven decisions from the same shared network.",
+        "In an ongoing field pilot, Pakketa is validating its end-to-end IoT suite and foundational-intelligence layer in real cold-chain operations: sensor-hardware deployment, real-time monitoring, spoilage modelling and operations optimisation."
+      ]
+    },
+    {
+      "h2": "The team.",
+      "toc": "Team",
+      "blocks": [
+        "Pakketa is led by Dr. Abhijit Lele. He holds a PhD from the Indian Institute of Science, Bengaluru, in wireless networks and applications of AI and machine learning, and has more than 25 years of experience applying AI across cleantech, EV technologies, battery-management systems and automotive connected solutions. He has co-founded three startups in energy management and EV, and previously worked at Bosch, Motorola and Samsung. He is an Innovator-in-Residence at ARTPARK, leading a programme on foundational AI for smart decisions in critical logistics.",
+        "The wider team brings together foundational-model and agentic-systems researchers, software and platform engineers, and advisors from IISc and industry.",
+        {
+          "people": [
+            {
+              "name": "Dr. Abhijit Lele",
+              "role": "Lead · Innovator-in-Residence, ARTPARK"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    [
+      "Pakketa, \u201cIntelligence for the Cold Chain Industry\u201d",
+      "https://pakketa.com/pakketa-landing-page/"
+    ],
+    [
+      "Pakketa",
+      "https://www.pakketa.in/"
+    ],
+    [
+      "Dr. Abhijit Lele, ACCS India (ADCOM 2025)",
+      "https://accsindia.org/dr-abhijit-lele-at-adcom-2025/"
+    ],
+    [
+      "ARTPARK, ARTLabs (Cold Chain Systems)",
+      "https://www.artpark.in/artlabs"
+    ],
+    [
+      "ARTPARK, Technology Innovator in Residence programme",
+      "/about/programs/tir"
+    ]
+  ]
+}

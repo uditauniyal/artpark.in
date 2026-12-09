@@ -207,5 +207,17 @@
     "kind": "deck-painted",
     "deckPage": 3,
     "placeholder": true
+  },
+  "pakketa": {
+    "image": "/assets/art/focus-ai.jpg",
+    "src": "/assets/art/focus-ai.jpg",
+    "alt": "A watercolour abstract of AI models and connected data networks",
+    "pos": "50% 50%",
+    "ratio": "16/9",
+    "caption": "",
+    "kind": "site-painting",
+    "deckPage": null,
+    "placeholder": true,
+    "source": "/assets/art/focus-ai.jpg"
   }
 }
