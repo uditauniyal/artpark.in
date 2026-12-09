@@ -19,9 +19,11 @@ const LISTED = C.portfolio.filter((c) => c.slug !== 'a-thon');
 // User (2026-11-20): the programme switch filters for real. Startups = the 2026 startup portfolio; Innovations = the
 // Technology Innovators in Residence of the 2026 cohort (src/data/tir-2026.json, from the cohort presentation V3, the
 // source of truth); Social comes later. TIR cards show logo, name, one line and domains, and open the venture's website
-// when it has one (stories follow once each innovator approves theirs).
+// when it has one (stories follow once each innovator approves theirs). Listed A to Z by name, like the Startups.
 const TIR_FILE = path.join(__dirname, '..', 'data', 'tir-2026.json');
-const TIR = fs.existsSync(TIR_FILE) ? JSON.parse(fs.readFileSync(TIR_FILE, 'utf8')) : [];
+const TIR = (fs.existsSync(TIR_FILE) ? JSON.parse(fs.readFileSync(TIR_FILE, 'utf8')) : []).sort((a, b) =>
+  a.name.localeCompare(b.name, 'en', { sensitivity: 'base' })
+);
 const CARDS = [...LISTED.map((c) => ({ ...c, prog: 'Startups' })), ...TIR.map((t) => ({ ...t, prog: 'Innovations' }))];
 const domainCount = (d) => CARDS.filter((c) => !d || c.domains.includes(d)).length;
 

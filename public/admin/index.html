@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>ARTPARK Admin — Outreach</title>
+<title>Website Admin — ARTPARK</title>
 <link rel="icon" href="/favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,8 +15,8 @@
 <body>
 <section id="login" class="a-login" hidden>
   <div class="a-login-card">
-    <img src="/assets/brand/artpark-iisc-lockup.webp" alt="ARTPARK at IISc" class="a-login-logo">
-    <h1>Outreach admin</h1>
+    <img src="/assets/brand/artpark-iisc-lockup.webp" alt="ARTPARK at IISc" width="210" height="42" class="a-login-logo">
+    <h1>Website Admin</h1>
     <p class="a-muted">Sign in to update events, news and tenders on artpark.in.</p>
     <form id="login-form">
       <label>Email<input type="email" id="login-email" autocomplete="username" required></label>
@@ -28,18 +28,18 @@
 </section>
 
 <div id="app" class="a-app" hidden>
-  <aside class="a-side">
-    <a href="/" class="a-side-brand" title="Open artpark.in"><span class="a-side-logo"><img src="/assets/brand/artpark-iisc-lockup.webp" alt="ARTPARK"></span><span>Outreach admin</span></a>
-    <nav class="a-nav" aria-label="Sections">
+  <header class="a-top">
+    <a href="/" class="a-brand" title="Open artpark.in"><img src="/assets/brand/artpark-iisc-lockup.webp" alt="ARTPARK at IISc" width="168" height="34" class="a-brand-logo"><span class="a-brand-name">Website Admin</span></a>
+    <nav class="a-switch" aria-label="Sections">
       <button type="button" data-tab="events"><span>Events</span><span data-count></span></button>
       <button type="button" data-tab="news"><span>News</span><span data-count></span></button>
       <button type="button" data-tab="tenders"><span>Tenders</span><span data-count></span></button>
     </nav>
-    <div class="a-side-foot">
+    <div class="a-user">
       <span id="who"></span>
       <button type="button" id="logout">Log out</button>
     </div>
-  </aside>
+  </header>
 
   <main class="a-main">
     <header class="a-head">

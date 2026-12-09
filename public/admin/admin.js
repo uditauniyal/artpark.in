@@ -1,4 +1,4 @@
-// Outreach admin: sign in, then add, edit and delete events, news and tenders through /api/content.
+// Website Admin: sign in, then add, edit and delete events, news and tenders through /api/content.
 // Files are sent as base64 and referenced from the item as 'upload:N'.
 (function () {
   var $ = function (s, el) { return (el || document).querySelector(s); };
@@ -41,7 +41,7 @@
   function showLogin() { $('#login').hidden = false; $('#app').hidden = true; closePanel(); }
   function showApp(email) {
     $('#login').hidden = true; $('#app').hidden = false;
-    $('#who').textContent = email;
+    $('#who').textContent = email; $('#who').title = email;
     load().then(function () { selectTab(state.tab); });
   }
   $('#login-form').addEventListener('submit', function (ev) {
@@ -79,14 +79,16 @@
     }
     if (tab === 'news') return { meta: (x.date ? fmt(x.date) + ', ' : '') + x.outlet, pill: null };
     var st = { active: ['is-active', 'Active'], closed: ['is-closed', 'Closed'], rfp: ['is-rfp', 'RFP'] }[x.status] || ['is-past', x.status];
-    return { meta: x.status === 'rfp' ? x.cat : STAGES[x.phase], pill: st };
+    var docs = (x.docs || []).length;
+    return { meta: [x.cat, x.status === 'rfp' ? '' : STAGES[x.phase], docs ? docs + (docs === 1 ? ' document' : ' documents') : 'No documents'].filter(Boolean).join(' · '), pill: st };
   }
   function summary(tab) {
     var list = state.data[tab];
     if (tab === 'events') { var u = list.filter(isUpcoming).length; return u + ' upcoming · ' + (list.length - u) + ' past'; }
     if (tab === 'news') return list.length + (list.length === 1 ? ' story' : ' stories') + ' in the press';
-    var a = list.filter(function (t) { return t.status === 'active'; }).length;
-    return a + ' active · ' + (list.length - a) + ' closed or RFP';
+    var count = function (s) { return list.filter(function (t) { return t.status === s; }).length; };
+    var rfp = count('rfp');
+    return count('active') + ' active · ' + count('closed') + ' closed' + (rfp ? ' · ' + rfp + ' RFP' : '');
   }
   function renderList() {
     var tab = state.tab;
