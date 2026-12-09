@@ -415,17 +415,6 @@
       "permanent": false
     },
     {
-      "source": "/:path(tenders.*)",
-      "has": [
-        {
-          "type": "host",
-          "value": "artpark.in"
-        }
-      ],
-      "destination": "/work-in-progress/tenders",
-      "permanent": false
-    },
-    {
       "source": "/:path(careers.*)",
       "has": [
         {
@@ -459,17 +448,6 @@
       "permanent": false
     },
     {
-      "source": "/:path(tenders.*)",
-      "has": [
-        {
-          "type": "host",
-          "value": "www.artpark.in"
-        }
-      ],
-      "destination": "/work-in-progress/tenders",
-      "permanent": false
-    },
-    {
       "source": "/:path(careers.*)",
       "has": [
         {
@@ -500,17 +478,6 @@
         }
       ],
       "destination": "/work-in-progress",
-      "permanent": false
-    },
-    {
-      "source": "/:path(tenders.*)",
-      "has": [
-        {
-          "type": "host",
-          "value": "artparkin.vercel.app"
-        }
-      ],
-      "destination": "/work-in-progress/tenders",
       "permanent": false
     },
     {
