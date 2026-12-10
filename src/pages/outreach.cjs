@@ -191,78 +191,6 @@ ${t.docs.map(({ label: n, href, kind }) => `            <a class="t-doc" href="$
 // ---------- Careers (Careers.dc.html) ----------
 // Posting dates as dates (a relative "3 days ago" goes stale between refreshes of the roles feed).
 const ago = (iso) => 'Posted ' + M.formatShort(String(iso).slice(0, 10));
-const ROLES_CHECKED = '16 November 2026';
-const CATS = ['All categories', 'Engineering', 'Research', 'Product & Design', 'Operations & Business', 'Leadership'];
-const MODES = ['All', 'Hybrid', 'On-site', 'Remote (India)'];
-const careers = {
-  route: R.careers,
-  html: () => page({
-    title: 'Careers — ARTPARK', active: 'careers',
-    description: 'Open roles on the ARTPARK team and at TIR startups building at ARTPARK.',
-    body: `
-  <section style="padding:clamp(56px,8vw,96px) 0 0">
-    <div style="max-width:1180px;margin:0 auto;padding:0 24px">
-      <div class="eyebrow-rule">Careers</div>
-      <h1 style="font-size:clamp(44px,6.4vw,80px);line-height:1.03;margin-top:20px">Work at ARTPARK.</h1>
-      <p style="margin-top:24px;max-width:680px;font-size:18px;line-height:1.7;color:var(--ink-soft)">Roles at ARTPARK, and at startups hiring through ARTPARK — for engineers, researchers and operators who like the work between a lab result and real-world use.</p>
-    </div>
-  </section>
-
-  <div data-careers class="careers-grid" style="max-width:1180px;margin:0 auto;padding:56px 24px 112px;display:flex;flex-wrap:wrap;gap:40px 48px;align-items:flex-start">
-    <aside style="flex:0 1 260px;min-width:220px;display:flex;flex-direction:column;gap:32px">
-      <div style="display:flex;flex-direction:column;gap:10px">
-        <span class="eyebrow">Search</span>
-        <input class="field" type="search" data-q placeholder="Title, skill, team…" aria-label="Search roles">
-      </div>
-      <div style="display:flex;flex-direction:column;gap:4px" role="group" aria-label="Employer">
-        <span class="eyebrow" style="margin-bottom:6px">Employer</span>
-${[['all', 'Everyone', C.jobs.length], ['artpark', 'ARTPARK team', C.jobs.filter((j) => j.atArtpark).length], ['startup', 'TIR startups', C.jobs.filter((j) => !j.atArtpark).length]].map(([k, l, n], i) => `        <button type="button" data-org="${k}" aria-pressed="${i === 0}" style="display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;border:0;border-radius:2px;padding:11px 14px;background:${i === 0 ? 'var(--artblue)' : 'transparent'};color:${i === 0 ? '#fff' : 'var(--ink)'};font:inherit;font-size:15px;cursor:pointer;transition:background 150ms ease,color 150ms ease"><span>${l}</span><span style="font-size:13px;opacity:0.75">${n}</span></button>`).join('\n')}
-      </div>
-      <div style="display:flex;flex-direction:column;gap:4px" role="group" aria-label="Category">
-        <span class="eyebrow" style="margin-bottom:6px">Category</span>
-${CATS.map((c, i) => {
-  const n = i === 0 ? C.jobs.length : C.jobs.filter((j) => j.cat === c).length;
-  const off = i > 0 && n === 0;
-  return `        <button type="button" data-cat="${esc(c)}" aria-pressed="${i === 0}"${off ? ' disabled' : ''} style="display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;border:0;border-radius:2px;padding:11px 14px;background:${i === 0 ? 'var(--artblue)' : 'transparent'};color:${i === 0 ? '#fff' : off ? 'var(--ink-dim)' : 'var(--ink)'};font:inherit;font-size:15px;cursor:${off ? 'default' : 'pointer'};transition:background 150ms ease,color 150ms ease"><span>${esc(c)}</span><span style="font-size:13px;opacity:0.75">${i === 0 ? '' : n || ''}</span></button>`;
-}).join('\n')}
-      </div>
-      <div style="display:flex;flex-direction:column;gap:4px" role="group" aria-label="Work mode">
-        <span class="eyebrow" style="margin-bottom:6px">Work mode</span>
-${MODES.map((m, i) => `        <button type="button" data-mode="${esc(m)}" aria-pressed="${i === 0}" style="display:flex;width:100%;text-align:left;border:0;border-radius:2px;padding:11px 14px;background:${i === 0 ? 'var(--artblue)' : 'transparent'};color:${i === 0 ? '#fff' : 'var(--ink)'};font:inherit;font-size:15px;cursor:pointer;transition:background 150ms ease,color 150ms ease">${esc(m)}</button>`).join('\n')}
-      </div>
-    </aside>
-
-    <div style="flex:1 1 560px;min-width:0">
-      <p style="font-size:18px;color:var(--ink-soft)"><b data-count style="font-family:var(--font-display);color:var(--ink)">${C.jobs.length} open roles</b>: ${C.jobs.filter((j) => j.atArtpark).length} on the ARTPARK team, ${C.jobs.filter((j) => !j.atArtpark).length} at startups building at ARTPARK.</p>
-${[[true, 'artpark', 'On the ARTPARK team', 'Roles at ARTPARK itself, in Bengaluru.'], [false, 'startup', 'At startups building at ARTPARK', 'These companies are in ARTPARK’s Technology Innovators in Residence (TIR) program. You join the startup; ARTPARK lists the role and runs the application.']].map(([at, key, h, sub]) => `      <section class="job-group" data-group="${key}">
-        <div style="margin-top:40px;display:flex;flex-direction:column;gap:6px"><span class="eyebrow">${at ? 'ARTPARK team' : 'TIR startups'}</span><h2 style="font-size:26px">${h}</h2><p style="font-size:15px;line-height:1.65;color:var(--ink-soft);max-width:640px">${sub}</p></div>
-        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin-top:24px">
-${C.jobs.filter((j) => j.atArtpark === at).map((j) => `          <article data-job data-org="${key}" data-cat="${esc(j.cat)}" data-mode="${esc(j.mode)}" data-text="${esc([j.title, j.company, j.about, j.desc, j.cat, ...j.tags].join(' ').toLowerCase())}" style="border:1px solid var(--line);padding:28px;display:flex;flex-direction:column;gap:14px;border-radius:2px">
-            <div style="display:flex;align-items:center;gap:14px">
-              <span style="width:44px;height:44px;flex:none;display:flex;align-items:center;justify-content:center;background:var(--paper-soft);color:var(--artblue);font-family:var(--font-display);font-weight:700;font-size:15px;border-radius:2px">${at ? '<img src="/assets/brand/artpark-logo.png" alt="" style="width:30px;height:30px;object-fit:cover;object-position:left center">' : 'TIR'}</span>
-              <div><div style="font-family:var(--font-display);font-weight:700;font-size:16px;color:var(--artblue)">${esc(j.company)}</div><div style="font-size:13px;color:var(--ink-dim)">${at ? 'Internal hiring' : 'TIR startup · hiring via ARTPARK'}</div></div>
-            </div>
-            <h2 style="font-size:22px;line-height:1.2">${esc(j.title)}</h2>
-            <p style="font-size:15px;line-height:1.6;color:var(--ink-soft)">${esc(j.desc)}</p>
-            <div style="font-size:14px;color:var(--ink-soft)">${esc([j.location, j.type, j.mode].join(' · '))}</div>
-            <div style="margin-top:auto;padding-top:14px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px">
-              <div style="display:flex;flex-wrap:wrap;gap:6px">${j.tags.map((t) => `<span style="font-size:12.5px;padding:4px 10px;border:1px solid var(--line-strong);background:var(--paper-soft);color:var(--artblue);border-radius:2px">${esc(t)}</span>`).join('')}</div>
-              <span style="font-size:13px;color:var(--ink-dim)">${ago(j.postedAt)}</span>
-            </div>
-            <a href="${R.careers}/${j.slug}" style="font-family:var(--font-display);font-weight:700;font-size:14px;text-decoration:none">View role →</a>
-          </article>`).join('\n')}
-        </div>
-      </section>`).join('\n')}
-      <div data-empty hidden style="border:1px solid var(--line);padding:28px;margin-top:8px;font-size:15px;color:var(--ink-soft)">No roles listed for this filter yet.</div>
-      <p style="margin-top:20px;font-size:13px;color:var(--ink-dim)">Roles as listed on <a href="https://careers.artpark.in/" target="_blank" rel="noopener">careers.artpark.in</a> on ${ROLES_CHECKED}. Each role page has the latest details and how to apply.</p>
-      <div style="margin-top:40px;background:var(--paper-soft);padding:32px clamp(24px,3vw,36px);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px">
-        <div style="flex:1 1 360px"><h2 style="font-size:26px">Don't see your role?</h2><p style="margin-top:8px;font-size:15px;line-height:1.65;color:var(--ink-soft)">Send a short note on the problem you'd like to work on and why.</p></div>
-        <a class="btn btn-primary" href="${R.contact}">Write to us <span class="arrow">→</span></a>
-      </div>
-    </div>
-  </div>`,
-  }),
-};
 
 // ---------- Partnerships (Partnerships.dc.html) ----------
 
@@ -408,4 +336,4 @@ ${more.map((o) => `        <a class="job-card role-mini" href="${R.careers}/${o.
   },
 }));
 
-module.exports = [events, ...eventPages, news, tenders, careers, ...rolePages, partnerships];
+module.exports = [events, ...eventPages, news, tenders, ...rolePages, partnerships];

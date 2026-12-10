@@ -1,0 +1,9 @@
+{
+  "route": "/sign-in",
+  "title": "Sign in — ARTPARK",
+  "description": "",
+  "style": ".si-in{width:100%;min-width:0;box-sizing:border-box;border:0;border-bottom:2px solid var(--ink);background:transparent;padding:14px 0 16px;font:400 clamp(17px,2.2vw,21px) var(--font-body);color:var(--ink);border-radius:0}\n.si-in:focus{outline:none;border-bottom-color:var(--artblue)}\n.si-ul{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line-strong);padding-bottom:2px}\n.si-ul:hover{color:var(--artblue);border-bottom-color:var(--artblue)}\n.si-show{background:none;border:0;padding:0 0 2px;cursor:pointer;font:600 12px var(--font-body);letter-spacing:.12em;text-transform:uppercase;color:var(--ink);border-bottom:1px solid var(--line-strong)}",
+  "bodyAttrs": "",
+  "tail": "<script>document.addEventListener('DOMContentLoaded',function(){var b=document.getElementById('si-show'),p=document.getElementById('si-password');if(b&&p)b.addEventListener('click',function(){var show=p.type==='password';p.type=show?'text':'password';b.textContent=show?'Hide':'Show';b.setAttribute('aria-label',show?'Hide password':'Show password');});});</script>",
+  "source": "Manager, design canvas static export (artpark-pages, 2026-12-10)"
+}

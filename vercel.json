@@ -415,7 +415,7 @@
       "permanent": false
     },
     {
-      "source": "/:path(careers.*)",
+      "source": "/careers/:path+",
       "has": [
         {
           "type": "host",
@@ -448,7 +448,7 @@
       "permanent": false
     },
     {
-      "source": "/:path(careers.*)",
+      "source": "/careers/:path+",
       "has": [
         {
           "type": "host",
@@ -481,7 +481,7 @@
       "permanent": false
     },
     {
-      "source": "/:path(careers.*)",
+      "source": "/careers/:path+",
       "has": [
         {
           "type": "host",
