@@ -174,13 +174,14 @@ test('changes of 2026-11-14', () => {
   assert.match(programs, /<a id="vip" class="prog-row" href="\/about\/programs\/vip"[^>]*><div class="prog-img"><img src="\/assets\/art\/prog-vip\.jpg"/);
   const team = page('about/team');
   // Manager (2026-11-19 design): his Team page, board first, then the leadership team.
-  // User (2026-11-27): the hub governing board is no longer shown.
+  // User (2026-12-10): the Hub Governing Board and the Research Advisory Board are shown, as separate sections after
+  // the leadership team, each in the order of the official annexure.
   const text = team.replace(/<[^>]+>/g, '\n').split('\n').map((t) => t.trim()).filter(Boolean);
   const at = (t) => text.indexOf(t);
   assert.ok(at('Board of directors.') > 0 && at('Board of directors.') < at('Innovation and programs team.'));
-  assert.ok(!/Hub governing board|Governing board/.test(team));
+  assert.ok(at('Innovation and programs team.') < at('Hub governing board.') && at('Hub governing board.') < at('Research advisory board.'));
   for (const who of ['Manjunath Krishnaswamy', 'Sailaja Gudla', 'Raghu Dharmaraju', 'Nirav Dedhia', 'M N Saquib Khan']) assert.ok(at(who) > 0, who);
-  assert.ok(!/Research advisory board|Executive advisors/.test(team));
+  assert.ok(!/Executive advisors/.test(team));
   assert.ok(fs.existsSync(path.join(ROOT, 'public', 'assets', 'team-page', 'portraits-wc.webp')));
   assert.ok(!/Sheela/i.test(team) && !team.includes('tv2') && !team.includes('tv-switch'));
   for (const v of ['v1', 'v2', 'v3', 'versions']) assert.ok(!fs.existsSync(path.join(ROOT, 'dist', 'about', 'team', v)), v);
@@ -248,8 +249,8 @@ test('manager changes of 2026-11-19: countdown on both public sites, merged page
   const countdown = (host, p) => { const r = v.filter((x) => x.has && x.has[0].value === host).find((x) => new RegExp('^/(?:' + x.source.match(/^\/:path\((.*)\)$/)[1] + ')$').test(p)); return r ? r.destination : null; }; // alternatives grouped, as path-to-regexp does
   for (const host of ['artpark.in', 'www.artpark.in', 'artparkin.vercel.app']) {
     assert.equal(countdown(host, '/stories/acceleration-robotics'), '/work-in-progress', host);
-    // Nirav (2026-11-20): Tenders 15 days. Careers and Sign in go to the live portals.
-    assert.equal(countdown(host, '/tenders'), '/work-in-progress/tenders', host);
+    // User (2026-12-10): Tenders are live (all closed), no countdown. Careers and Sign in go to the live portals.
+    assert.equal(countdown(host, '/tenders'), null, host);
     for (const p of ['/careers', '/careers/embedded-engineer-heed']) assert.equal(countdown(host, p), 'https://careers.artpark.in', host + p);
     assert.equal(countdown(host, '/apply'), 'https://apply.artpark.in/apply/signin');
     // Nirav (2026-11-20): Approach, TIR, VIP and RDI are live; (2026-11-22) Programs, ArtLabs, Social Impact and their

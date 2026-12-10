@@ -18,9 +18,6 @@ const PAGES = {
   // Manager, 2026-11-19 design (tools/import-nirav-1119.cjs). Descriptions are each page's own intro sentence.
   introduction: { active: 'about', sub: 'introduction', scripts: ['/js/motion.js'], description: 'ARTPARK (AI & Robotics Technology Park) at IISc, Bengaluru, is a nonprofit (section-8) organisation building India’s next generation of innovations and innovators for its economy, sovereignty and society.' },
   team: { active: 'about', sub: 'team', scripts: ['/js/team-versions.js'], description: 'Meet the people behind the ARTPARK engine, from the board that sets our course to the team that turns research into ventures, every day.' },
-  // Manager, design canvas export (tools/import-nirav-careers-signin-team.cjs): the new Careers landing and Sign in.
-  careers: { active: 'careers', description: 'Open roles at ARTPARK and at the startups building here — engineering, research and operations turning deep-tech breakthroughs into real-world solutions.' },
-  'sign-in': { active: '', description: 'One sign-on for ARTPARK applicants, startups, innovators and reviewers. Sign in with your email and password to pick up where you left off.' },
   facilities: { active: 'about', sub: 'facilities', description: 'The labs and infrastructure teams can use, and the programs through which they come in.' },
   programs: { active: 'programs', sub: 'programs', description: 'ARTPARK’s programs span three tracks: ArtLabs, Venture Building and Social Impact.' },
   artlabs: { active: 'programs', sub: 'artlabs', description: 'ARTLabs is where bold ideas become innovations, technologies and ventures, bringing together deep-tech researchers, engineers and entrepreneurs across AI, robotics, health, climate and advanced systems.' },

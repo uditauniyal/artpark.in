@@ -1,8 +1,8 @@
-// Imports the three pages the manager redesigned in his design canvas (static export at
-// /Users/apple/Downloads/artpark-pages): the rebuilt Our Team (replaces the current one, adds the Hub Governing
-// Board section) and the new Careers landing and Sign in pages. Same mechanism as tools/import-nirav-1122.cjs:
-// each page's body (between the site header and footer), its head <style>, <body> attributes and trailing inline
-// script go to src/data/nirav-pages/; src/pages/nirav-pages.cjs serves them inside our header and footer.
+// Imports the manager's rebuilt Our Team page (static export at /Users/apple/Downloads/artpark-pages), which adds
+// the Hub Governing Board section. Same mechanism as tools/import-nirav-1122.cjs: the page body (between the site
+// header and footer), its head <style>, <body> attributes and trailing inline script go to src/data/nirav-pages/;
+// src/pages/nirav-pages.cjs serves it inside our header and footer. The export's Careers and Sign in pages went to
+// the live portals instead (careers.artpark.in Landing, apply.artpark.in SignInPage).
 // Usage: node tools/import-nirav-careers-signin-team.cjs "<path to artpark-pages>"
 const fs = require('fs');
 const path = require('path');
@@ -13,8 +13,6 @@ const SRC = process.argv[2] || '/Users/apple/Downloads/artpark-pages';
 
 const PAGES = [
   ['team', '/about/team', 'about/team/index.html'],
-  ['careers', '/careers', 'careers/index.html'],
-  ['sign-in', '/sign-in', 'sign-in/index.html'],
 ];
 const unescape = (t) => t.replace(/&#x27;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
 const ours = (t) => t.split('https://artparkin.vercel.app/').join('/').replace(/((?:href|src)="\/[^"#?]*?)\/(?=["#?])/g, '$1');
