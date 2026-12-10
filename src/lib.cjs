@@ -25,8 +25,10 @@ const R = {
   careersPortal: 'https://careers.artpark.in',
   stories: '/stories',
   contact: '/contact',
-  // Applying opens an "in progress" page (src/pages/apply.cjs); Sign in and Sign up go to the live apply portal.
+  // Sign in and Careers now open the in-house pages (/sign-in, /careers). Sign up and account creation still go to the
+  // live apply portal (src/data/nirav-pages/sign-in.html and careers.html link "Create an account" to /apply).
   apply: '/apply',
+  signIn: '/sign-in',
   applySignIn: 'https://apply.artpark.in/apply/signin',
   applySignUp: 'https://apply.artpark.in/apply/signup',
 };
@@ -98,10 +100,10 @@ ${PROGRAM_ITEMS.map(([k, l, d, href]) => `                <a role="menuitem" hre
   <div class="util-bar" style="background:var(--artblack);color:#fff">
     <div style="max-width:1180px;margin:0 auto;padding:7px 24px;display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:6px 20px;font-size:12.5px">
       <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px">
-        <a href="${R.careersPortal}" style="color:${util(active === 'careers')};text-decoration:none">Careers</a>
+        <a href="${R.careers}" style="color:${util(active === 'careers')};text-decoration:none">Careers</a>
         <a href="${R.tenders}" style="color:${util(sub === 'tenders')};text-decoration:none">Tenders</a>
         <span style="width:1px;height:14px;background:rgba(255,255,255,0.3)"></span>
-        <a href="${R.applySignIn}" style="color:#fff;text-decoration:none;font-weight:600">Sign in</a>
+        <a href="${R.signIn}" style="color:#fff;text-decoration:none;font-weight:600">Sign in</a>
         <a href="${R.applySignUp}" style="background:var(--artlight);color:var(--artblue);padding:4px 14px;border-radius:999px;text-decoration:none;font-family:var(--font-display);font-weight:700">Sign up</a>
       </div>
     </div>
@@ -120,7 +122,7 @@ ${programsMenu(active === 'programs')}
         <a class="nav-link" href="${R.partnerships}" style="line-height:1.2;color:${ink(active === 'partnerships')}">Partnerships</a>
 ${menu('outreach', 'Outreach', OUTREACH_ITEMS, active === 'outreach', 260)}
         <a class="nav-link" href="${R.contact}" style="line-height:1.2;color:${ink(active === 'contact')}">Contact</a>
-        <div class="nav-extra">${home ? '<a class="btn btn-primary" href="#building" style="border-radius:999px;justify-content:center">What we build</a><a class="btn btn-primary" href="#collaborate" style="border-radius:999px;justify-content:center">Work with us</a>' : ''}<div class="nav-extra-links"><a href="${R.careersPortal}">Careers</a><a href="${R.tenders}">Tenders</a><a href="${R.applySignIn}">Sign in</a><a class="is-pill" href="${R.applySignUp}">Sign up</a></div></div>
+        <div class="nav-extra">${home ? '<a class="btn btn-primary" href="#building" style="border-radius:999px;justify-content:center">What we build</a><a class="btn btn-primary" href="#collaborate" style="border-radius:999px;justify-content:center">Work with us</a>' : ''}<div class="nav-extra-links"><a href="${R.careers}">Careers</a><a href="${R.tenders}">Tenders</a><a href="${R.signIn}">Sign in</a><a class="is-pill" href="${R.applySignUp}">Sign up</a></div></div>
       </nav>
 ${home ? `      <a class="btn btn-primary site-cta" href="#building" style="border-radius:999px;padding:11px 16px;flex:none;white-space:nowrap;margin-right:6px">What we build</a>
       <a class="btn btn-primary site-cta" href="#collaborate" style="border-radius:999px;padding:11px 16px;flex:none;white-space:nowrap">Work with us</a>
