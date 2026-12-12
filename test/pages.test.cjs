@@ -174,12 +174,12 @@ test('changes of 2026-11-14', () => {
   assert.match(programs, /<a id="vip" class="prog-row" href="\/about\/programs\/vip"[^>]*><div class="prog-img"><img src="\/assets\/art\/prog-vip\.jpg"/);
   const team = page('about/team');
   // Manager (2026-11-19 design): his Team page, board first, then the leadership team.
-  // User (2026-12-10): the Hub Governing Board and the Research Advisory Board are shown, as separate sections after
-  // the leadership team, each in the order of the official annexure.
+  // User (2026-12-12): the Hub Governing Board and Research Advisory Board are hidden until further notice
+  // (restore from commit 0c776cb).
   const text = team.replace(/<[^>]+>/g, '\n').split('\n').map((t) => t.trim()).filter(Boolean);
   const at = (t) => text.indexOf(t);
   assert.ok(at('Board of directors.') > 0 && at('Board of directors.') < at('Innovation and programs team.'));
-  assert.ok(at('Innovation and programs team.') < at('Hub governing board.') && at('Hub governing board.') < at('Research advisory board.'));
+  assert.ok(!/Hub governing board|Research advisory board/i.test(team));
   for (const who of ['Manjunath Krishnaswamy', 'Sailaja Gudla', 'Raghu Dharmaraju', 'Nirav Dedhia', 'M N Saquib Khan']) assert.ok(at(who) > 0, who);
   assert.ok(!/Executive advisors/.test(team));
   assert.ok(fs.existsSync(path.join(ROOT, 'public', 'assets', 'team-page', 'portraits-wc.webp')));
