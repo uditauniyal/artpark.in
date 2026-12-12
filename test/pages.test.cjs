@@ -166,7 +166,7 @@ test('changes of 2026-11-14', () => {
   assert.match(page(''), /href="https:\/\/apply\.artpark\.in\/apply\/signin" style="color:#fff;text-decoration:none;font-weight:600">Sign in</);
   assert.match(page(''), /href="https:\/\/apply\.artpark\.in\/apply\/signup" style="[^"]*">Sign up</);
   assert.match(page(''), /<a href="https:\/\/apply\.artpark\.in\/apply\/signin">Sign in<\/a><a class="is-pill" href="https:\/\/apply\.artpark\.in\/apply\/signup">Sign up<\/a>/);
-  assert.match(page(''), /<a href="https:\/\/careers\.artpark\.in" style="[^"]*">Careers<\/a>/);
+  assert.match(page(''), /<a href="\/careers" style="[^"]*">Careers<\/a>/); // 2026-12-12: www.artpark.in/careers
   assert.match(page(''), /ARTPARK \(AI &amp; Robotics Technology Park\) is a not-for-profit Section-8 company at the Indian Institute of Science, Bangalore, committed to building and deploying AI &amp; Robotics technologies for Society, Economy, and Sovereignty\./);
   const programs = page('about/programs');
   // 2026-11-16: painted versions of the TIR and VIP photographs (manager).
@@ -243,15 +243,16 @@ test('manager changes of 2026-11-16', () => {
 test('manager changes of 2026-11-19: countdown on both public sites, merged pages redirect', () => {
   const v = require(path.join(ROOT, 'vercel.json')).redirects;
   assert.deepEqual([...new Set(v.filter((r) => r.has).map((r) => r.has[0].value))].sort(), ['artpark.in', 'artparkin.vercel.app', 'www.artpark.in']);
-  const PORTALS = ['https://careers.artpark.in', 'https://apply.artpark.in/apply/signin'];
+  const PORTALS = ['https://apply.artpark.in/apply/signin'];
   assert.ok(v.filter((r) => r.has).every((r) => (/^\/work-in-progress/.test(r.destination) || PORTALS.includes(r.destination)) && !r.permanent));
   // First matching rule for a host, as Vercel applies them.
   const countdown = (host, p) => { const r = v.filter((x) => x.has && x.has[0].value === host).find((x) => new RegExp('^/(?:' + x.source.match(/^\/:path\((.*)\)$/)[1] + ')$').test(p)); return r ? r.destination : null; }; // alternatives grouped, as path-to-regexp does
   for (const host of ['artpark.in', 'www.artpark.in', 'artparkin.vercel.app']) {
     assert.equal(countdown(host, '/stories/acceleration-robotics'), '/work-in-progress', host);
-    // User (2026-12-10): Tenders are live (all closed), no countdown. Careers and Sign in go to the live portals.
+    // User (2026-12-10): Tenders are live (all closed), no countdown. Sign in goes to the live portal.
     assert.equal(countdown(host, '/tenders'), null, host);
-    for (const p of ['/careers', '/careers/embedded-engineer-heed']) assert.equal(countdown(host, p), 'https://careers.artpark.in', host + p);
+    // User (2026-12-12): Careers lives at www.artpark.in/careers (proxied to the careers app), not careers.artpark.in.
+    for (const p of ['/careers', '/careers/roles']) assert.equal(countdown(host, p), null, host + p);
     assert.equal(countdown(host, '/apply'), 'https://apply.artpark.in/apply/signin');
     // Nirav (2026-11-20): Approach, TIR, VIP and RDI are live; (2026-11-22) Programs, ArtLabs, Social Impact and their
     // project and publication pages too.

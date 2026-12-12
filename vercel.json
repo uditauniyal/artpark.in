@@ -406,7 +406,7 @@
     },
     {
       "source": "/work-in-progress/careers",
-      "destination": "https://careers.artpark.in",
+      "destination": "/careers",
       "permanent": false
     },
     {
@@ -420,17 +420,6 @@
       "permanent": false
     },
     {
-      "source": "/:path(careers.*)",
-      "has": [
-        {
-          "type": "host",
-          "value": "artpark.in"
-        }
-      ],
-      "destination": "https://careers.artpark.in",
-      "permanent": false
-    },
-    {
       "source": "/:path(apply.*)",
       "has": [
         {
@@ -450,17 +439,6 @@
         }
       ],
       "destination": "/work-in-progress",
-      "permanent": false
-    },
-    {
-      "source": "/:path(careers.*)",
-      "has": [
-        {
-          "type": "host",
-          "value": "www.artpark.in"
-        }
-      ],
-      "destination": "https://careers.artpark.in",
       "permanent": false
     },
     {
@@ -486,17 +464,6 @@
       "permanent": false
     },
     {
-      "source": "/:path(careers.*)",
-      "has": [
-        {
-          "type": "host",
-          "value": "artparkin.vercel.app"
-        }
-      ],
-      "destination": "https://careers.artpark.in",
-      "permanent": false
-    },
-    {
       "source": "/:path(apply.*)",
       "has": [
         {
@@ -517,6 +484,16 @@
       ],
       "destination": "/work-in-progress",
       "permanent": false
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/careers",
+      "destination": "https://artpark-careers.vercel.app/careers"
+    },
+    {
+      "source": "/careers/:path*",
+      "destination": "https://artpark-careers.vercel.app/careers/:path*"
     }
   ]
 }
