@@ -1,5 +1,8 @@
 # Outreach Admin Implementation Plan
 
+> Update 2026-12-18: tenders left the admin. They are issued in the apply portal's Tender Admin and `/tenders` reads
+> them from its API; `src/data/outreach/tenders.json` and the admin's Tenders section were removed (docs/ADMIN.md).
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** A logged-in marketing person adds, edits and deletes events, news and tenders at `/admin`. Saving commits to GitHub (Vercel rebuilds), or writes to disk and rebuilds when run locally.

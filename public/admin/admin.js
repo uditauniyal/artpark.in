@@ -1,12 +1,11 @@
-// Website Admin: sign in, then add, edit and delete events, news and tenders through /api/content.
-// Files are sent as base64 and referenced from the item as 'upload:N'.
+// Website Admin: sign in, then add, edit and delete events and news through /api/content. Tenders are issued in the
+// apply portal's Tender Admin since 2026-12-18. An event photo is sent as base64 and referenced as 'upload:N'.
 (function () {
   var $ = function (s, el) { return (el || document).querySelector(s); };
   var $$ = function (s, el) { return Array.prototype.slice.call((el || document).querySelectorAll(s)); };
-  var STAGES = ['Notice published', 'Pre-bid meeting', 'Corrigenda', 'Technical bids opened', 'Price bids opened'];
-  var PAGE = { events: '/events', news: '/news', tenders: '/tenders' };
-  var TITLE = { events: 'Events', news: 'News', tenders: 'Tenders' };
-  var NOUN = { events: 'event', news: 'news item', tenders: 'tender' };
+  var PAGE = { events: '/events', news: '/news' };
+  var TITLE = { events: 'Events', news: 'News' };
+  var NOUN = { events: 'event', news: 'news item' };
   var state = { data: null, tab: 'events', current: null, opener: null, dirty: false, pending: null };
   var today = new Date(Date.now() + 5.5 * 3600e3).toISOString().slice(0, 10);
   var MB3 = 3 * 1024 * 1024;
@@ -77,18 +76,12 @@
       var up = isUpcoming(x);
       return { thumb: true, meta: fmt(x.start) + (x.venue ? ', ' + x.venue : ''), pill: up ? ['is-up', 'Upcoming'] : ['is-past', 'Past'] };
     }
-    if (tab === 'news') return { meta: (x.date ? fmt(x.date) + ', ' : '') + x.outlet, pill: null };
-    var st = { active: ['is-active', 'Active'], closed: ['is-closed', 'Closed'], rfp: ['is-rfp', 'RFP'] }[x.status] || ['is-past', x.status];
-    var docs = (x.docs || []).length;
-    return { meta: [x.cat, x.status === 'rfp' ? '' : STAGES[x.phase], docs ? docs + (docs === 1 ? ' document' : ' documents') : 'No documents'].filter(Boolean).join(' · '), pill: st };
+    return { meta: (x.date ? fmt(x.date) + ', ' : '') + x.outlet, pill: null };
   }
   function summary(tab) {
     var list = state.data[tab];
     if (tab === 'events') { var u = list.filter(isUpcoming).length; return u + ' upcoming · ' + (list.length - u) + ' past'; }
-    if (tab === 'news') return list.length + (list.length === 1 ? ' story' : ' stories') + ' in the press';
-    var count = function (s) { return list.filter(function (t) { return t.status === s; }).length; };
-    var rfp = count('rfp');
-    return count('active') + ' active · ' + count('closed') + ' closed' + (rfp ? ' · ' + rfp + ' RFP' : '');
+    return list.length + (list.length === 1 ? ' story' : ' stories') + ' in the press';
   }
   function renderList() {
     var tab = state.tab;
@@ -211,22 +204,10 @@
           field('imageAlt', 'Photo description', x.imageAlt, { hint: 'For screen readers.' })) +
         group('Links', field('register', 'Registration link', x.register, { ph: 'https://' }) + field('recap', 'Recap link', x.recap, { ph: 'https://', hint: 'If the recap lives elsewhere, such as LinkedIn.' }) +
           (item && !x.recap ? '<p class="a-readonly">Event page: /events/' + esc(x.id) + '</p>' : ''));
-    } else if (state.tab === 'news') {
+    } else {
       body = group('Article', field('title', 'Headline', x.title) +
         '<div class="a-row2">' + field('outlet', 'Outlet', x.outlet, { ph: 'The Economic Times' }) + field('date', 'Date', x.date, { type: 'date' }) + '</div>' +
         field('url', 'Article link', x.url, { ph: 'https://' }));
-    } else {
-      var phase = item ? x.phase : 0;
-      body = group('Basics', field('title', 'Title', x.title) +
-          '<div class="a-row2">' + field('cat', 'Category', x.cat || 'Equipment') +
-          field('status', 'Status', x.status || 'active', { type: 'select', options: [['active', 'Active'], ['closed', 'Closed'], ['rfp', 'Request for proposals']] }) + '</div>' +
-          field('published', 'Published', x.published, { type: 'date' }) +
-          field('note', 'Note', x.note, { type: 'textarea', rows: 3, hint: 'Optional, shown when the tender is opened.' })) +
-        group('Progress', '<div class="a-phase"><label>Stage reached <span class="a-hint">Slide to the stage the tender has reached.</span><input type="range" name="phase" min="0" max="4" step="1" value="' + phase + '"><span class="a-field-err" data-error-for="phase"></span></label><div class="a-steps" id="steps"></div></div>' +
-          '<label class="a-check"><input type="checkbox" name="noPreBid"' + (x.noPreBid ? ' checked' : '') + '> No pre-bid meeting</label>' +
-          '<div class="a-row2">' + field('preBid', 'Pre-bid meeting', x.preBid, { ph: '27 Feb 2025' }) + field('priceBidsDate', 'Price bids opened on', x.priceBidsDate, { type: 'date' }) + '</div>') +
-        group('Documents', '<p class="a-hint">The tender document is needed from the start, and the result document once bidding is done. Corrigenda and others are optional.</p><span class="a-field-err" data-error-for="docs"></span>' +
-          '<div class="a-docs" id="docs"></div><div><button type="button" class="a-btn a-ghost a-small" id="add-doc">Add a document</button></div>');
     }
     f.innerHTML = '<div class="a-panel-head"><h2>' + (item ? 'Edit ' : 'New ') + NOUN[state.tab] + '</h2><button type="button" class="a-close" id="close" aria-label="Close">×</button></div>' +
       '<div class="a-panel-body">' + body + '</div>' +
@@ -238,13 +219,6 @@
     $('#panel').scrollTop = 0;
 
     if (state.tab === 'events') wireEvent(f);
-    if (state.tab === 'tenders') {
-      (item ? x.docs : [{ label: 'Tender document', href: '', kind: '', role: 'tender' }]).forEach(addDoc);
-      $('#add-doc').addEventListener('click', function () { addDoc({ label: '', href: '', kind: '', role: 'other' }); refreshPhase(); });
-      f.phase.addEventListener('input', refreshPhase);
-      f.noPreBid.addEventListener('change', refreshPhase);
-      refreshPhase();
-    }
     $('#cancel').addEventListener('click', function () { closePanel(); renderList(); });
     $('#close').addEventListener('click', function () { closePanel(); renderList(); });
     renderList();
@@ -277,36 +251,6 @@
     });
   }
 
-  function addDoc(d) {
-    var row = document.createElement('div');
-    row.className = 'doc-row';
-    row.innerHTML = '<label>Label<input name="label" value="' + esc(d.label) + '"></label>' +
-      '<label>Type<select name="role"><option value="tender">Tender document</option><option value="result">Result document</option><option value="other">Other (corrigendum, minutes)</option></select></label>' +
-      '<button type="button" class="a-btn a-danger a-small" data-remove-doc>Remove</button>' +
-      '<div class="a-file"><label>Upload <span class="a-hint">PDF or DOCX, up to 3 MB</span><input type="file" name="file" accept=".pdf,.docx,application/pdf"></label>' +
-      '<label>Or a link<input name="href" value="' + esc(/^upload:/.test(d.href) ? '' : d.href) + '" placeholder="https://"></label></div>' +
-      (d.href ? '<div class="a-current">Current file: <a href="' + esc(d.href) + '" target="_blank" rel="noopener">' + esc(d.href) + '</a></div>' : '');
-    row.querySelector('[name=role]').value = d.role;
-    row.querySelector('[name=role]').addEventListener('change', refreshPhase);
-    row.querySelector('[data-remove-doc]').addEventListener('click', function () { row.remove(); refreshPhase(); });
-    row.querySelector('[name=file]').addEventListener('change', function (e) {
-      var file = e.target.files[0];
-      if (file && !row.querySelector('[name=label]').value) row.querySelector('[name=label]').value = file.name.replace(/\.[^.]+$/, '');
-    });
-    $('#docs').appendChild(row);
-  }
-
-  function refreshPhase() {
-    var f = $('#item-form'), off = f.noPreBid.checked, r = f.phase, v = +r.value;
-    if (off && v === 1) { v = (r.dataset.prev && +r.dataset.prev > 1) ? 0 : 2; r.value = v; }
-    r.dataset.prev = v;
-    $('#steps').innerHTML = STAGES.map(function (s, i) { return '<span class="' + (i === 1 && off ? 'is-off' : i <= v ? 'is-done' : '') + '">' + s + '</span>'; }).join('');
-    $$('.doc-row').forEach(function (row) {
-      var role = row.querySelector('[name=role]').value;
-      row.classList.toggle('is-needed', role === 'tender' || (role === 'result' && v === 4));
-    });
-  }
-
   function readFile(file) {
     return new Promise(function (ok, bad) {
       var fr = new FileReader();
@@ -318,9 +262,9 @@
 
   $('#item-form').addEventListener('submit', function (ev) {
     ev.preventDefault();
-    var f = ev.target, x = state.current || {}, uploads = [], jobs = [], total = 0, tooBig = null;
+    var f = ev.target, x = state.current || {}, uploads = [], jobs = [], tooBig = null;
     var val = function (n) { return f[n] && f[n].value != null ? String(f[n].value).trim() : ''; };
-    var upload = function (file) { total += file.size; if (file.size > MB3) tooBig = file.name; var n = uploads.length; uploads.push(null); jobs.push(readFile(file).then(function (u) { uploads[n] = u; })); return 'upload:' + n; };
+    var upload = function (file) { if (file.size > MB3) tooBig = file.name; var n = uploads.length; uploads.push(null); jobs.push(readFile(file).then(function (u) { uploads[n] = u; })); return 'upload:' + n; };
     var item = { id: x.id || '' };
     if (state.tab === 'events') {
       ['title', 'start', 'end', 'time', 'venue', 'blurb', 'imageAlt', 'register', 'recap'].forEach(function (n) { item[n] = val(n); });
@@ -328,26 +272,13 @@
       item.body = val('body') ? val('body').split(/\n\s*\n/).map(function (p) { return p.replace(/\s*\n\s*/g, ' ').trim(); }).filter(Boolean) : [];
       item.image = f.imageFile.files[0] ? upload(f.imageFile.files[0]) : (x.image || '');
       item.source = x.source || '';
-    } else if (state.tab === 'news') {
+    } else {
       ['title', 'outlet', 'date', 'url'].forEach(function (n) { item[n] = val(n); });
       item.dateLabel = x.date === item.date ? (x.dateLabel || '') : '';
-    } else {
-      ['title', 'cat', 'status', 'published', 'note', 'preBid', 'priceBidsDate'].forEach(function (n) { item[n] = val(n); });
-      item.phase = +f.phase.value;
-      item.noPreBid = f.noPreBid.checked;
-      var old = x.docs || [];
-      item.docs = $$('.doc-row').map(function (row) {
-        var file = row.querySelector('[name=file]').files[0];
-        var link = row.querySelector('[name=href]').value.trim();
-        var label = row.querySelector('[name=label]').value.trim();
-        var prev = old.filter(function (d) { return d.label === label && d.href === link; })[0];
-        return { label: label, role: row.querySelector('[name=role]').value, href: file ? upload(file) : link, kind: file ? '' : prev ? prev.kind : /drive\.google/.test(link) ? 'Drive' : /docs\.google/.test(link) ? 'Doc' : 'PDF' };
-      });
     }
     $$('[data-error-for]').forEach(function (e) { e.textContent = ''; });
     // Vercel accepts about 4.5 MB per request, and files grow by a third when sent.
-    if (tooBig) return status('error', esc('"' + tooBig + '" is larger than 3 MB. Compress it, or upload it elsewhere and paste a link.'));
-    if (total > MB3) return status('error', 'Together these files are larger than 3 MB. Upload them in separate saves: add one, save, then add the next.');
+    if (tooBig) return status('error', esc('"' + tooBig + '" is larger than 3 MB. Compress it and choose it again.'));
     status('busy', 'Saving…');
     $('#save').disabled = true;
     Promise.all(jobs).then(function () {

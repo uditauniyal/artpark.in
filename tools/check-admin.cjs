@@ -1,6 +1,6 @@
 // End-to-end check of /admin against the local server (node tools/serve.cjs dist 3010 with .env.local):
-// log in, add news / an upcoming event / a tender, move the tender to "Price bids opened", delete all three,
-// and check the public pages after each step. Leaves the content as it found it.
+// log in, add news and events, delete them, and check the public pages after each step. Leaves the content as it
+// found it. (Tenders are issued in the apply portal's Tender Admin since 2026-12-18.)
 // Usage: ADMIN_EMAIL=… ADMIN_PASSWORD=… node tools/check-admin.cjs [baseUrl=http://127.0.0.1:3010]
 const fs = require('fs');
 const os = require('os');
@@ -9,16 +9,10 @@ const { chromium } = require(process.env.ARTPARK_PLAYWRIGHT || 'C:/Users/localad
 
 const base = process.argv[2] || 'http://127.0.0.1:3010';
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'check-admin-'));
-const pdf = path.join(tmp, 'Admin Test Tender.pdf');
-const result = path.join(tmp, 'Admin Test Result.pdf');
 const png = path.join(tmp, 'admin-test.png');
-fs.writeFileSync(pdf, '%PDF-1.4\n% admin test\n');
-fs.writeFileSync(result, '%PDF-1.4\n% admin test result\n');
-const big = path.join(tmp, 'big.pdf');
-const half1 = path.join(tmp, 'half-1.pdf');
-const half2 = path.join(tmp, 'half-2.pdf');
-for (const [f, mb] of [[big, 3.5], [half1, 2.5], [half2, 2.5]]) { const buf = Buffer.alloc(Math.round(mb * 1024 * 1024), 0x20); buf.write('%PDF-1.4'); fs.writeFileSync(f, buf); }
+const big = path.join(tmp, 'big.png');
 fs.writeFileSync(png, Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==', 'base64'));
+fs.writeFileSync(big, Buffer.concat([fs.readFileSync(png), Buffer.alloc(Math.round(3.5 * 1024 * 1024), 0x20)]));
 const iso = (d) => d.toISOString().slice(0, 10);
 const nextMonth = iso(new Date(Date.now() + 30 * 86400e3));
 
@@ -97,72 +91,33 @@ const check = (name, ok) => { results[name] = !!ok; };
     await p.click('#save');
     await p.waitForSelector('[data-error-for="image"]:not(:empty)');
     check('eventNeedsPhoto', true);
+    // An oversized photo: a clear message, nothing sent
+    await p.setInputFiles('[name=imageFile]', big);
+    await p.click('#save');
+    await p.waitForFunction(() => /3 MB/.test(document.querySelector('#status').textContent));
+    check('bigFileMessage', true);
     await p.setInputFiles('[name=imageFile]', png);
     await p.click('#save');
     await saved();
     const events = await pub('/events');
     check('eventUpcoming', events.indexOf('Admin test event') > -1 && events.indexOf('Admin test event') < events.indexOf('Past events'));
 
-    // Tender: issued with its document, then bidding done with the result
-    await p.click('[data-tab="tenders"]');
-    await p.click('#add-new');
-    await p.fill('[name=title]', 'Admin test tender');
-    await p.fill('[name=cat]', 'Equipment');
-    await p.fill('[name=published]', iso(new Date()));
-    await p.check('[name=noPreBid]');
-    await p.locator('.doc-row').nth(0).locator('[name=file]').setInputFiles(pdf);
-    await p.click('#save');
-    await saved();
-    const tenderId = await p.getAttribute('#item-form', 'data-id');
-
-    // Oversized uploads: a clear message, nothing sent
-    await p.click('#add-doc');
-    await p.locator('.doc-row').last().locator('[name=file]').setInputFiles(big);
-    await p.click('#save');
-    await p.waitForSelector('#status[data-state="error"]');
-    check('bigFileMessage', /3 MB/.test(await p.textContent('#status')));
-    await p.locator('.doc-row').last().locator('[name=file]').setInputFiles(half1);
-    await p.click('#add-doc');
-    await p.locator('.doc-row').last().locator('[name=file]').setInputFiles(half2);
-    await p.click('#save');
-    await p.waitForFunction(() => /separate saves/.test(document.querySelector('#status').textContent));
-    check('totalSizeMessage', true);
-    await p.click('[data-tab="tenders"]');
-    await p.click('[data-discard]');
-    await p.click(`[data-row="${tenderId}"] [data-edit]`);
-    const track = (html) => (html.match(/Admin test tender[\s\S]*?<ol class="t-track">([\s\S]*?)<\/ol>/) || [, ''])[1];
-    check('tenderOneStageDone', (track(await pub('/tenders')).match(/is-done/g) || []).length === 1);
-
-    await p.locator('[name=phase]').evaluate((el) => { el.value = '4'; el.dispatchEvent(new Event('input', { bubbles: true })); });
-    await p.click('#save');
-    await p.waitForSelector('[data-error-for="docs"]:not(:empty)');
-    check('phase4NeedsResult', true);
-    await p.click('#add-doc');
-    const last = p.locator('.doc-row').last();
-    await last.locator('[name=label]').fill('Output of the price bid opening');
-    await last.locator('[name=role]').selectOption('result');
-    await last.locator('[name=file]').setInputFiles(result);
-    await p.click('#save');
-    await saved();
-    const t4 = track(await pub('/tenders'));
-    check('tenderAllStagesDone', (t4.match(/<li /g) || []).length === 4 && (t4.match(/is-done/g) || []).length === 4);
-
-    // Delete all three
-    for (const [tab, id] of [['news', 'admin-test-news'], ['events', 'admin-test-event'], ['events', 'admin-test-past-talk'], ['tenders', tenderId]]) {
+    // Delete the three
+    for (const [tab, id] of [['news', 'admin-test-news'], ['events', 'admin-test-event'], ['events', 'admin-test-past-talk']]) {
       await p.click(`[data-tab="${tab}"]`);
       await row(id).locator('[data-delete]').click();
       await row(id).locator('[data-confirm-delete]').click();
       await saved();
     }
-    check('deletedEverywhere', !(await pub('/news')).includes('Admin test news') && !(await pub('/events')).includes('Admin test event') && !(await pub('/events')).includes('Admin test past talk') && !(await pub('/tenders')).includes('Admin test tender'));
+    check('deletedEverywhere', !(await pub('/news')).includes('Admin test news') && !(await pub('/events')).includes('Admin test event') && !(await pub('/events')).includes('Admin test past talk'));
     const root = path.join(__dirname, '..');
-    for (const f of [path.join(root, 'public/docs/tenders', tenderId), ...fs.readdirSync(path.join(root, 'public/assets/events')).filter((f) => f.startsWith('admin-test-event-')).map((f) => path.join(root, 'public/assets/events', f))]) fs.rmSync(f, { recursive: true, force: true });
+    for (const f of fs.readdirSync(path.join(root, 'public/assets/events')).filter((f) => f.startsWith('admin-test-event-'))) fs.rmSync(path.join(root, 'public/assets/events', f), { force: true });
 
     // Phone width
     await p.setViewportSize({ width: 390, height: 844 });
     await p.reload();
     await p.waitForSelector('[data-tab="events"]');
-    await p.click('[data-tab="tenders"]');
+    await p.click('[data-tab="events"]');
     await p.locator('[data-row] [data-edit]').first().click();
     check('phoneNoOverflow', (await p.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)) <= 1);
     check('phonePanelFull', (await p.evaluate(() => document.querySelector('#panel').getBoundingClientRect().width)) >= 380);

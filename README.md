@@ -17,7 +17,7 @@ Compare with the manager's original: `node tools/serve.cjs ../.reference/claude-
 
 - `src/lib.cjs`: header, footer, page shell and shared components (all from his markup).
 - `src/pages/*.cjs`: one module per page group (home, contact, about, outreach, portfolio, stories, legal).
-- `src/data/`: content. `content.cjs` (people, portfolio, partners, events, news, careers, tenders),
+- `src/data/`: content. `content.cjs` (people, portfolio, partners, events, news, careers),
   `programs.cjs` (programmes and facilities), `stories.json` (home carousel and collage),
   `stories/<slug>.json` (one founder or project story each), `*media*.json` (every image with its source).
 - `public/`: CSS, JS, design-system tokens (`_ds/`), images (`assets/`).
@@ -31,13 +31,13 @@ Compare with the manager's original: `node tools/serve.cjs ../.reference/claude-
 - `node tools/check-home.cjs`: homepage interactions and mobile menu (server must be running).
 - `node --test test/`: content model, admin login, saving and uploads.
 
-## Admin: events, news and tenders
+## Admin: events and news
 
-The marketing team edits the Outreach pages at `/admin`, with no code involved. The content lives in
-`src/data/outreach/{events,news,tenders}.json`, and the admin writes to those files.
+The marketing team edits the Events and News pages at `/admin`, with no code involved. The content lives in
+`src/data/outreach/{events,news}.json`, and the admin writes to those files.
 
 **How saving works:**
-- **On Vercel:** each save is one commit to `main`, with a message like `admin: update tenders gpu-edge-cloud (marketing@artpark.in)`. Vercel redeploys it in about 1 to 2 minutes.
+- **On Vercel:** each save is one commit to `main`, with a message like `admin: update news some-article-id (marketing@artpark.in)`. Vercel redeploys it in about 1 to 2 minutes.
 - **Locally:** each save writes the files and rebuilds `dist/` straight away.
 - **Bad edits can't break the site:** an edit that would stop the pages rendering is refused before anything is written.
 
@@ -65,10 +65,21 @@ The marketing team edits the Outreach pages at `/admin`, with no code involved. 
 - **Undo an admin edit:** `git revert <commit>` and push. Every admin save is its own commit.
 
 **Limits:**
-- Uploads are up to 3 MB each: PDF or DOCX for tender documents; JPG, PNG or WebP for event photos.
-- A bigger file can be hosted elsewhere and its link pasted in instead.
+- Event photos are JPG, PNG or WebP, up to 3 MB each.
 - Upcoming events need a photo.
-- On tenders, the tender document is needed from the start, and the result document once the progress slider reaches "Price bids opened".
+
+## Tenders
+
+Tenders are issued in the apply portal (apply.artpark.in → Tender Admin), not here. `/tenders` keeps its design, but
+its rows come from `GET https://api.artpark.in/public/tenders` when the page opens (`public/js/site.js`), so a
+published tender shows at once, with no rebuild.
+
+- **Vendors register on `/tenders/register`** (`src/pages/vendor-register.cjs`, `public/js/tenders-register.js`): their
+  email, a 6-digit code, then the company's details, documents and a password. The tender admin approves them in the
+  portal; approved vendors sign in at apply.artpark.in and bid there.
+- **Testing against another API:** both pages read the API address from their `data-api` attribute.
+  `ARTPARK_API=http://127.0.0.1:4555 node tools/build.cjs` builds them pointing at a local API or mock, which must
+  allow the site's origin (CORS).
 
 ## Contact and Partnerships forms: email
 

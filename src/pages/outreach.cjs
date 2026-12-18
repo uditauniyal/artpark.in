@@ -26,7 +26,7 @@ const FLOAT_TENDERS = [
   { kind: 'doc', tag: 'PDF', text: 'Tender document', sub: 'Supply of GPU Edge Cloud System', x: 4, y: 4, w: 50, d: 1.2, r: -3, t: 8 },
   { kind: 'doc', tag: 'PDF', text: 'Corrigendum', sub: '28 Feb 2025', x: 52, y: 14, w: 42, d: 0.8, r: 3, t: 9 },
   { kind: 'doc', tag: 'PDF', text: 'Minutes of the commercial bid opening', sub: '17 Mar 2025', x: 16, y: 52, w: 54, d: 1.9, r: -1, t: 7 },
-  { kind: 'stat', n: String(C.tenders.length), l: 'procurement notices on this page', x: 70, y: 58, w: 30, d: 2.6, r: 3, t: 6 },
+  { kind: 'stat', n: '5', l: 'stages, from notice to price bids', x: 70, y: 58, w: 30, d: 2.6, r: 3, t: 6 },
 ];
 
 // ---------- Events (Outreach-Events.dc.html) ----------
@@ -135,45 +135,30 @@ const news = {
   }),
 };
 
-// ---------- Tenders (Outreach-Tenders.dc.html: list + detail; the sample vendor-registration flow is not used) ----------
-const STATUS = { active: ['Active', 'green'], closed: ['Closed', 'coral'], rfp: ['Request for proposals', ''] };
-// Round 8 tenders rework: each tender shows the stages it has reached, read from its own published documents and notes.
-const stageTrack = (t) => `<ol class="t-track">${M.tenderStages(t).map(([l, done, d]) => `<li class="${done ? 'is-done' : ''}"><i></i><span>${esc(l)}</span>${d ? `<small>${esc(d)}</small>` : ''}</li>`).join('')}</ol>`;
+// ---------- Tenders (Outreach-Tenders.dc.html: list + detail) ----------
+// Tender portal (2026-12-18): tenders are issued in the apply portal's Tender Admin and read from its public API when
+// the page opens; public/js/site.js renders each one in the row markup this page used to be built with. Vendors
+// register on /tenders/register and bid in the apply portal.
 const tenders = {
   route: R.tenders,
   html: () => page({
     title: 'Tenders — ARTPARK Outreach', active: 'outreach', sub: 'tenders',
     description: 'Procurement notices, tender documents and requests for proposals from ARTPARK.',
     body: outreachIntro('tenders', 'Tenders.', 'Procurement notices from ARTPARK. Download the documents for each tender, including corrigenda and bid-opening outputs.', FLOAT_TENDERS) + `
-  <div style="max-width:1180px;margin:0 auto;padding:48px 24px 112px" data-tenders>
+  <div style="max-width:1180px;margin:0 auto;padding:48px 24px 112px" data-tenders data-api="${esc(R.api)}" data-bid="${esc(R.vendorBid)}">
+    <div class="t-vendor">
+      <p><b>Supplying ARTPARK?</b> Register once as a vendor, then bid on open tenders online.</p>
+      <div><a class="btn btn-primary" href="${R.tendersRegister}">Register as a vendor <span class="arrow">→</span></a><a class="t-vendor-signin" href="${R.applySignIn}">Vendor sign in</a></div>
+    </div>
     <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;padding-bottom:20px;border-bottom:1px solid var(--line)">
       <div style="display:flex;flex-wrap:wrap;gap:8px" role="group" aria-label="Filter tenders">
 ${['All', 'Active', 'Closed', 'Requests for proposals'].map((l, i) => `        <button type="button" data-filter="${['all', 'active', 'closed', 'rfp'][i]}" aria-pressed="${i === 0}" style="border:1px solid ${i === 0 ? 'var(--artblack)' : 'var(--line-strong)'};background:${i === 0 ? 'var(--artblack)' : 'transparent'};color:${i === 0 ? '#fff' : 'var(--ink)'};padding:7px 16px;font-family:var(--font-display);font-weight:700;font-size:12px;letter-spacing:0.08em;border-radius:2px;cursor:pointer;transition:all 150ms ease">${l.toUpperCase()}</button>`).join('\n')}
       </div>
       <span style="font-size:13px;color:var(--ink-dim)">Questions about a tender: <a href="mailto:connect@artpark.in">connect@artpark.in</a></span>
     </div>
-    <div>
-${C.tenders.map((t) => `      <div data-item data-status="${t.status}" class="t-row" style="border-bottom:1px solid var(--line)">
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px 24px;padding:22px 0;align-items:center">
-          <div style="grid-column:span 2;min-width:0">
-            <div style="font-size:12px;font-weight:600;letter-spacing:0.1em;color:var(--ink-dim)">${esc(t.cat.toUpperCase())}${t.published ? ' · ' + esc(M.formatShort(t.published).toUpperCase()) : ''}</div>
-            <div style="font-family:var(--font-display);font-weight:700;font-size:18px;line-height:1.3;margin-top:4px">${esc(t.title)}</div>
-            <div style="font-size:13.5px;color:var(--ink-soft);margin-top:4px">${t.docs.length ? t.docs.length + (t.docs.length === 1 ? ' document' : ' documents') : 'Document on request'}</div>
-            ${t.status === 'rfp' ? '' : stageTrack(t)}
-          </div>
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px">
-            <span style="display:flex;align-items:center;gap:8px;font-size:13.5px"><span class="dot ${STATUS[t.status][1]}"></span>${STATUS[t.status][0]}</span>
-            <button type="button" class="btn btn-ghost" data-open aria-expanded="false" aria-controls="tender-${t.id}" style="padding:8px 14px">View <span class="arrow">→</span></button>
-          </div>
-        </div>
-        <div id="tender-${t.id}" hidden style="padding:0 0 26px">
-          ${t.note ? `<p style="max-width:760px;font-size:15px;line-height:1.7;color:var(--ink-soft);margin-bottom:14px">${esc(t.note)}</p>` : ''}
-          ${t.docs.length ? `<div class="t-docs">
-${t.docs.map(({ label: n, href, kind }) => `            <a class="t-doc" href="${esc(href)}" target="_blank" rel="noopener"><em class="t-kind is-${esc(kind.toLowerCase())}">${esc(kind)}</em><b>${esc(n)}</b><span>Download <span class="arrow">→</span></span></a>`).join('\n')}
-          </div>` : ''}
-        </div>
-      </div>`).join('\n')}
-    </div>
+    <p class="t-msg" data-tender-msg role="status">Loading tenders…</p>
+    <div data-tender-list></div>
+    <noscript><p class="t-msg">The tenders need JavaScript to load. For the documents, email <a href="mailto:connect@artpark.in">connect@artpark.in</a>.</p></noscript>
 
     <section style="margin-top:72px">
       <span class="eyebrow">How tendering works</span>

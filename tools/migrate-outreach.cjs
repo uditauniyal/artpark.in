@@ -1,6 +1,7 @@
-// One-off (2026-10-29): moved the inline events, news and tenders out of src/data/content.cjs into
-// src/data/outreach/*.json, so the admin can edit them. Kept for the record; it needs the pre-migration
-// content.cjs (git show 891baa0:src/data/content.cjs) and is not part of the build.
+// One-off (2026-10-29): moved the inline events and news out of src/data/content.cjs into src/data/outreach/*.json,
+// so the admin can edit them. Kept for the record; it needs the pre-migration content.cjs
+// (git show 891baa0:src/data/content.cjs) and is not part of the build. It moved the tenders too, until they left for
+// the tender portal on 2026-12-18 (that version is in git history).
 // Usage: node tools/migrate-outreach.cjs <path to old content.cjs>
 const fs = require('fs');
 const path = require('path');
@@ -18,7 +19,6 @@ function parseDate(s) {
   const mon = MON[m[3].slice(0, 3)];
   return { start: iso(m[4], mon, m[1]), end: m[2] ? iso(m[4], mon, m[2]) : '' };
 }
-const dateIn = (str) => (String(str || '').match(/\b(\d{1,2} (?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]* \d{4})\b/) || [])[1] || '';
 
 // Event text from the archived artpark.in page, cleaned exactly as src/pages/outreach.cjs did before.
 function archivedBody(url) {
@@ -58,21 +58,6 @@ for (const n of C.news) {
   news.push({ id, title: n.title, outlet: n.outlet, date: d, dateLabel: n.date || '', url: n.url });
 }
 
-const tenders = C.tenders.map((t) => {
-  const docs = t.docs.map(([label, href, kind]) => ({ label, href, kind, role: /tender document/i.test(label) ? 'tender' : /price.?bid|commercial bid/i.test(label + ' ' + href) ? 'result' : 'other' }));
-  const has = (re) => t.docs.some(([n, h]) => re.test((n + ' ' + h).toLowerCase()));
-  const pre = t.note && /pre-bid/i.test(t.note) ? dateIn(t.note) : '';
-  const corr = t.docs.some(([n]) => /corrigend/i.test(n));
-  // Highest stage the old inference marked done.
-  const phase = has(/price.?bid|commercial bid/) ? 4 : has(/technical bid/) ? 3 : corr ? 2 : pre ? 1 : 0;
-  const priceDoc = t.docs.find(([n]) => /price|commercial/i.test(n));
-  const priceDate = priceDoc && dateIn(priceDoc[0]);
-  return {
-    id: t.id, title: t.title, cat: t.cat, status: t.status, published: t.published ? parseDate(t.published).start : '',
-    note: t.note || '', phase, noPreBid: !pre, preBid: pre, priceBidsDate: priceDate ? parseDate(priceDate).start : '', docs,
-  };
-});
-
 fs.mkdirSync(OUT, { recursive: true });
-for (const [name, data] of Object.entries({ events, news, tenders })) fs.writeFileSync(path.join(OUT, name + '.json'), JSON.stringify(data, null, 2) + '\n');
-console.log(`events ${events.length}, news ${news.length}, tenders ${tenders.length}`);
+for (const [name, data] of Object.entries({ events, news })) fs.writeFileSync(path.join(OUT, name + '.json'), JSON.stringify(data, null, 2) + '\n');
+console.log(`events ${events.length}, news ${news.length}`);

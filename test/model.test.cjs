@@ -32,22 +32,7 @@ test('eventHasPage: no recap and some text', () => {
   assert.equal(M.eventHasPage({ recap: '', body: [], blurb: '' }), false);
 });
 
-test('tenderStages: full track with captions', () => {
-  const st = M.tenderStages({ phase: 4, noPreBid: false, published: '', preBid: '27 Feb 2025', priceBidsDate: '2025-03-17', docs: [{ label: 'Corrigendum · 28 Feb 2025' }] });
-  assert.deepEqual(st.map((s) => s[0]), ['Notice published', 'Pre-bid meeting', 'Corrigenda', 'Technical bids opened', 'Price bids opened']);
-  assert.ok(st.every((s) => s[1] === true));
-  assert.deepEqual(st.map((s) => s[2]), ['', '27 Feb 2025', '1 issued', '', '17 Mar 2025']);
-});
-
-test('tenderStages: no pre-bid hides that stage; phase 0 marks only the notice', () => {
-  const st = M.tenderStages({ phase: 0, noPreBid: true, published: '2024-08-26', docs: [] });
-  assert.equal(st.length, 4);
-  assert.deepEqual(st.map((s) => s[1]), [true, false, false, false]);
-  assert.equal(st[0][2], '26 Aug 2024');
-});
-
 const future = { id: 'x', title: 'Open Day', start: '2999-01-01', end: '', time: '', venue: 'ARTgarage', blurb: 'b', body: [], image: '', imageAlt: '', register: '', recap: '', source: '' };
-const tender = (o) => ({ id: 't', title: 'Supply of X', cat: 'Equipment', status: 'active', published: '2025-01-01', note: '', phase: 0, noPreBid: true, preBid: '', priceBidsDate: '', docs: [{ label: 'Tender document', href: 'https://x.org/a.pdf', kind: 'PDF', role: 'tender' }], ...o });
 const hasField = (errs, f) => errs.some((e) => e.includes(f));
 
 test('validate rejects an upcoming event without an image', () => {
@@ -55,18 +40,6 @@ test('validate rejects an upcoming event without an image', () => {
 });
 test('validate accepts a past event without an image', () => {
   assert.deepEqual(M.validate('events', { ...future, start: '2020-01-01' }), []);
-});
-test('validate rejects a tender without its tender document', () => {
-  assert.ok(hasField(M.validate('tenders', tender({ docs: [] })), 'docs'));
-});
-test('validate rejects phase 4 without a result document', () => {
-  assert.ok(hasField(M.validate('tenders', tender({ phase: 4 })), 'docs'));
-});
-test('validate rejects an out-of-range phase', () => {
-  assert.ok(hasField(M.validate('tenders', tender({ phase: 5 })), 'phase'));
-});
-test('validate accepts an RFP without documents', () => {
-  assert.deepEqual(M.validate('tenders', tender({ status: 'rfp', docs: [] })), []);
 });
 test('validate rejects javascript: links and long titles', () => {
   assert.ok(hasField(M.validate('events', { ...future, register: 'javascript:alert(1)', image: '/assets/events/x.webp' }), 'register'));
@@ -86,10 +59,6 @@ test('todayIST honours BUILD_DATE', () => {
   assert.equal(M.todayIST(), '2026-12-01');
   delete process.env.BUILD_DATE;
   assert.match(M.todayIST(), /^\d{4}-\d{2}-\d{2}$/);
-});
-
-test('validate: doc kind must be a known type', () => {
-  assert.ok(hasField(M.validate('tenders', tender({ docs: [{ label: 'Tender document', href: 'https://x.org/a.pdf', kind: '<b>', role: 'tender' }] })), 'docs'));
 });
 
 // ---- batch 2: placement ----

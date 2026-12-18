@@ -2,6 +2,9 @@
 
 Date: 2026-10-29. Status: draft for approval.
 
+> Update 2026-12-18: tenders left the admin. They are issued in the apply portal's Tender Admin and `/tenders` reads
+> them from its API; `src/data/outreach/tenders.json` and the admin's Tenders section were removed (docs/ADMIN.md).
+
 ## Intent
 
 Today every event, news item and tender on artpark.in is a hardcoded array in `src/data/content.cjs`.

@@ -4,7 +4,7 @@ const fs = require('fs');
 const path = require('path');
 const { spawnSync } = require('child_process');
 
-const KINDS = ['events', 'news', 'tenders'];
+const KINDS = ['events', 'news'];
 const dataPath = (kind) => `src/data/outreach/${kind}.json`;
 const fail = (status, message) => Object.assign(new Error(message), { status });
 
@@ -40,7 +40,7 @@ class GitHubStore {
     }
     return r.json();
   }
-  // Reads all three files at one commit and remembers it, so write() builds on exactly what was read;
+  // Reads both files at one commit and remembers it, so write() builds on exactly what was read;
   // if the branch moved in between, the ref update is not a fast-forward and the caller retries.
   async read() {
     this.head = (await this.api('GET', `git/ref/heads/${this.branch}`)).object.sha;

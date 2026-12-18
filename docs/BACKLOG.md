@@ -140,9 +140,9 @@ Full guide: docs/ADMIN.md
 > together and click through the setup with her.
 
 **Plain, what the admin is.** `www.artpark.in/admin` is a private page where the marketing team can add or edit
-**events, news and tenders** without code. They log in, fill a form and press Save. The website updates itself about
+**events and news** without code. They log in, fill a form and press Save. The website updates itself about
 1–2 minutes later. Nothing else on the site is edited there; stories, portfolio, programs and so on stay with us in
-code.
+code. Tenders moved to the apply portal's Tender Admin on 2026-12-18.
 
 **Plain, why it's down.** The admin needs a few secret settings (passwords and keys) stored in Vercel, not in the code.
 None have been added, so login fails. Verified 2026-11-22: `POST /api/login` answers
@@ -151,7 +151,7 @@ None have been added, so login fails. Verified 2026-11-22: `POST /api/login` ans
 **Plain, how saving works.**
 1. Marketing presses Save.
 2. The admin writes the change into the GitHub repo, exactly as if we had committed it ourselves. Each save is one
-   commit, e.g. `admin: update tenders gpu-edge-cloud (marketing@artpark.in)`.
+   commit, e.g. `admin: update news some-article-id (marketing@artpark.in)`.
 3. Vercel sees the new commit and rebuilds the site, the same as when we push.
 4. If a save is ever wrong, we undo it with `git revert <commit>`.
 

@@ -21,6 +21,7 @@ const R = {
   events: '/events',                       // Outreach-Events.dc.html
   news: '/news',                           // Outreach-News.dc.html
   tenders: '/tenders',                     // Outreach-Tenders.dc.html
+  tendersRegister: '/tenders/register',    // vendor registration for the tender portal (2026-12-18)
   careers: '/careers',
   stories: '/stories',
   contact: '/contact',
@@ -29,6 +30,10 @@ const R = {
   apply: '/apply',
   applySignIn: 'https://apply.artpark.in/apply/signin',
   applySignUp: 'https://apply.artpark.in/apply/signup',
+  // Tender portal (2026-12-18): /tenders reads the tenders from the apply API when the page opens, vendors register on
+  // /tenders/register and bid in the apply portal. ARTPARK_API points both pages at another API for local testing.
+  api: process.env.ARTPARK_API || 'https://api.artpark.in',
+  vendorBid: 'https://apply.artpark.in/vendor/tenders/',
 };
 
 // Manager (2026-11-19 design): About is Introduction, Approach, Focus Areas, Our Team, Facilities; Programs is its own

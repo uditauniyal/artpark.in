@@ -246,3 +246,89 @@ html.js .reveal.in .icon-card, html.js .reveal.in .work-card, html.js .reveal.in
   /* Card footer: domain and "Read story →" share one line where they fit, otherwise the action drops below. */
   .pf-card > div:last-child { flex-wrap: wrap; row-gap: 6px; }
 }
+
+/* Vendor registration (/tenders/register, 2026-12-18): the site's fields and chips in a ruled card (the Partnerships
+   form card), with the steps and a "keep these ready" list beside it. */
+.vr { background: var(--paper-soft); margin-top: clamp(40px, 6vw, 64px); padding: clamp(48px, 7vw, 96px) 0; }
+.vr-layout { max-width: 1180px; margin: 0 auto; padding: 0 24px; display: flex; flex-wrap: wrap; gap: 32px 48px; align-items: flex-start; }
+.vr-aside { flex: 0 1 280px; min-width: 240px; display: flex; flex-direction: column; gap: 28px; position: sticky; top: 140px; }
+.vr-card { flex: 1 1 560px; min-width: 0; background: var(--paper); border: 1px solid var(--line); border-top: 3px solid var(--artblue); padding: clamp(24px, 3.4vw, 44px); }
+.vr-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; border-top: 1px solid var(--line); }
+.vr-steps li { display: grid; grid-template-columns: 40px 1fr; align-items: baseline; padding: 12px 0; border-bottom: 1px solid var(--line); color: var(--ink-dim); }
+.vr-steps b { font-family: var(--font-display); font-size: 20px; color: var(--line-strong); }
+.vr-steps span { font-family: var(--font-display); font-weight: 700; font-size: 15px; }
+.vr-steps li[aria-current="step"] { color: var(--ink); }
+.vr-steps li[aria-current="step"] b, .vr-steps li.is-done b { color: var(--artblue); }
+.vr-steps li.is-done { color: var(--ink-soft); }
+.vr-steps li.is-done span::after { content: " ✓"; color: var(--accent-green); }
+.vr-need-list ul { margin: 10px 0 0; padding-left: 18px; font-size: 14px; line-height: 1.6; color: var(--ink-soft); }
+.vr-need-list li + li { margin-top: 4px; }
+.vr-aside-note { font-size: 14px; line-height: 1.8; color: var(--ink-soft); }
+.vr-kicker { color: var(--artblue); }
+.vr-card h2 { font-size: clamp(26px, 3vw, 34px); line-height: 1.15; margin-top: 10px; }
+.vr-card h2:focus { outline: none; }
+.vr-lede { margin-top: 10px; max-width: 640px; font-size: 15.5px; line-height: 1.65; color: var(--ink-soft); }
+.vr-row { margin-top: 24px; max-width: 440px; }
+.vr-field { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.vr-grid > .is-wide { grid-column: 1 / -1; }
+.vr-hint { font-size: 12.5px; line-height: 1.5; color: var(--ink-dim); }
+.vr-err { font-size: 13px; line-height: 1.4; font-weight: 600; color: var(--accent-coral); }
+.vr-err:empty { display: none; }
+.vr .field[aria-invalid="true"] { border-color: var(--accent-coral); }
+.vr [data-upper] { text-transform: uppercase; }
+/* Selects as tall as the text fields in every browser (Safari draws a native, shorter menu otherwise). */
+.vr select.field { -webkit-appearance: none; appearance: none; padding-right: 40px; background: var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23242424' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 15px center; }
+.vr-code { max-width: 220px; font-family: var(--font-display); font-size: 22px; letter-spacing: .3em; }
+.vr-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; margin-top: 24px; }
+.vr-actions [data-msg] { font-size: 13.5px; line-height: 1.5; color: var(--ink-dim); }
+.vr-links { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 18px; }
+.vr-link { background: none; border: 0; padding: 0; cursor: pointer; font-family: var(--font-display); font-weight: 700; font-size: 14px; color: var(--artblue); }
+.vr-link:disabled { color: var(--ink-dim); cursor: default; }
+.vr-back { font-family: var(--font-display); font-weight: 700; font-size: 14px; text-decoration: none; }
+.vr-group { min-width: 0; margin: 36px 0 0; padding: 28px 0 0; border: 0; border-top: 1px solid var(--line); }
+.vr-group legend { float: left; width: 100%; margin-bottom: 18px; padding: 0; font-family: var(--font-display); font-weight: 700; font-size: 20px; color: var(--ink); }
+.vr-group legend span { margin-right: 12px; color: var(--artblue); }
+.vr-group legend + * { clear: both; }
+.vr-intro { max-width: 640px; margin: -6px 0 18px; font-size: 14px; line-height: 1.6; color: var(--ink-soft); }
+.vr-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px 20px; }
+.vr-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.vr-chips button { border: 1px solid var(--line-strong); background: transparent; color: var(--ink); padding: 8px 14px; font-family: var(--font-display); font-weight: 700; font-size: 13px; border-radius: 2px; cursor: pointer; transition: all 150ms ease; }
+.vr-chips button[aria-pressed="true"] { background: var(--artblue); border-color: var(--artblue); color: #fff; }
+.vr-turnover { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
+.vr-turnover label { display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; color: var(--ink-soft); }
+.vr-docs { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+.vr-doc { display: flex; flex-direction: column; gap: 8px; padding: 16px 18px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); }
+.vr-doc-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.vr-doc-head b { font-family: var(--font-display); font-size: 15px; line-height: 1.35; }
+.vr-need { flex: none; padding: 2px 8px; border-radius: 4px; background: var(--artlight); color: var(--artblue); font: 700 10.5px/1.4 var(--font-display); letter-spacing: .1em; text-transform: uppercase; }
+.vr-file { position: relative; align-self: flex-start; margin-top: 4px; padding: 8px 14px; border: 1px solid var(--line-strong); border-radius: 999px; font-family: var(--font-display); font-weight: 700; font-size: 13px; color: var(--ink); cursor: pointer; transition: border-color 150ms ease; }
+.vr-file:hover { border-color: var(--ink); }
+.vr-file:focus-within { outline: 2px solid var(--artblue); outline-offset: 2px; }
+.vr-file input { position: absolute; left: 0; top: 0; width: 1px; height: 1px; opacity: 0; overflow: hidden; }
+.vr-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.vr-doc-status { font-size: 13px; line-height: 1.45; color: var(--ink-soft); overflow-wrap: anywhere; }
+.vr-doc-status:empty { display: none; }
+.vr-doc-status[data-state="ok"] { color: var(--accent-green); font-weight: 600; }
+.vr-doc-status[data-state="error"] { color: var(--accent-coral); font-weight: 600; }
+.vr-decls { display: flex; flex-direction: column; gap: 14px; }
+.vr-check { display: grid; grid-template-columns: 20px 1fr; gap: 12px; align-items: start; font-size: 14.5px; line-height: 1.6; color: var(--ink-soft); cursor: pointer; }
+.vr-check input { width: 18px; height: 18px; margin: 3px 0 0; accent-color: var(--artblue); }
+.vr-decls .vr-err { display: block; margin: 4px 0 0 32px; }
+.vr-decls .vr-err:empty { display: none; }
+.vr-rules { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; color: var(--ink-dim); }
+.vr-rules li::before { content: "○"; margin-right: 6px; }
+.vr-rules li.is-ok { color: var(--accent-green); }
+.vr-rules li.is-ok::before { content: "●"; }
+.vr-submit { margin-top: 36px; padding-top: 24px; border-top: 1px solid var(--line); }
+/* Narrow screens: the steps, then the form, then the "keep these ready" list and the sign-in note. */
+@media (max-width: 860px) {
+  .vr-layout { gap: 24px; }
+  .vr-aside { display: contents; }
+  .vr-steps { order: 0; flex: 1 1 100%; flex-direction: row; gap: 12px; border-top: 0; }
+  .vr-card { order: 1; }
+  .vr-need-list, .vr-aside-note { order: 2; flex: 1 1 100%; }
+  .vr-steps li { flex: 1 1 0; grid-template-columns: 1fr; padding: 0 0 10px; border-bottom: 2px solid var(--line); }
+  .vr-steps li[aria-current="step"], .vr-steps li.is-done { border-bottom-color: var(--artblue); }
+  .vr-steps b { font-size: 16px; }
+  .vr-steps span { font-size: 13px; line-height: 1.3; }
+}

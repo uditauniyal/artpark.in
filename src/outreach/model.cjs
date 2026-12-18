@@ -28,13 +28,6 @@ function splitEvents(events, today) {
 }
 const eventHasPage = (e) => !e.recap && !!((e.body && e.body.length) || e.blurb);
 
-const STAGES = ['Notice published', 'Pre-bid meeting', 'Corrigenda', 'Technical bids opened', 'Price bids opened'];
-function tenderStages(t) {
-  const corr = (t.docs || []).filter((d) => /corrigend/i.test(d.label)).length;
-  const captions = [formatShort(t.published), t.preBid || '', corr ? corr + ' issued' : '', '', formatShort(t.priceBidsDate)];
-  return STAGES.map((label, i) => [label, i <= t.phase, captions[i]]).filter((s, i) => !(i === 1 && t.noPreBid));
-}
-
 const slugify = (s) => String(s).toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 function uniqueId(base, existing) {
   const taken = new Set(existing);
@@ -45,7 +38,6 @@ function uniqueId(base, existing) {
 }
 
 // Validation: returns a list of messages, each starting with the field name.
-const DOC_KINDS = ['PDF', 'DOCX', 'Drive', 'Doc'];
 const LINK = /^(https?:\/\/[^\s"<>]+|\/(?!\/)[^\s"<>]*)$/;
 function validate(kind, item) {
   const errs = [];
@@ -75,24 +67,8 @@ function validate(kind, item) {
     if (parts(item.start) && isUpcoming(item, todayIST()) && !item.image) errs.push('image: a photo is required for upcoming events');
   } else if (kind === 'news') {
     text('title', 200, true); text('outlet', 120, true); date('date', true); text('dateLabel', 40); link('url', true);
-  } else if (kind === 'tenders') {
-    text('title', 200, true); text('cat', 80, true); text('note', 2000); text('preBid', 80);
-    date('published', false); date('priceBidsDate', false);
-    if (!['active', 'closed', 'rfp'].includes(item.status)) errs.push('status: must be active, closed or rfp');
-    if (!Number.isInteger(item.phase) || item.phase < 0 || item.phase > 4) errs.push('phase: must be a whole number from 0 to 4');
-    if (!Array.isArray(item.docs)) errs.push('docs: must be a list');
-    else {
-      item.docs.forEach((d, i) => {
-        if (!d || typeof d.label !== 'string' || !d.label.trim() || d.label.length > 200) errs.push(`docs: document ${i + 1} needs a label`);
-        if (!d || typeof d.href !== 'string' || d.href.length > 500 || !LINK.test(d.href)) errs.push(`docs: document ${i + 1} needs a file or a web link`);
-        if (!d || !['tender', 'result', 'other'].includes(d.role)) errs.push(`docs: document ${i + 1} has an unknown role`);
-        if (!d || !DOC_KINDS.includes(d.kind)) errs.push(`docs: document ${i + 1} has an unknown file type`);
-      });
-      if (item.status !== 'rfp' && !item.docs.some((d) => d && d.role === 'tender')) errs.push('docs: the tender document is required');
-      if (item.phase === 4 && !item.docs.some((d) => d && d.role === 'result')) errs.push('docs: the result document is required once bidding is done');
-    }
   } else errs.push('kind: unknown');
   return errs;
 }
 
-module.exports = { STAGES, formatShort, formatLong, formatRange, todayIST, isUpcoming, splitEvents, eventHasPage, tenderStages, slugify, uniqueId, validate };
+module.exports = { formatShort, formatLong, formatRange, todayIST, isUpcoming, splitEvents, eventHasPage, slugify, uniqueId, validate };

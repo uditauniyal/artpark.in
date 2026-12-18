@@ -11,22 +11,19 @@ const ROOT = path.join(__dirname, '..');
 const b64 = (buf) => Buffer.from(buf).toString('base64');
 const PNG = Buffer.from('89504e470d0a1a0a0000000d4948445200000001000000010806000000', 'hex');
 
-test('decodeUpload accepts a PDF and a PNG', () => {
-  const pdf = decodeUpload({ name: 'Tender Doc.PDF', data: b64('%PDF-1.4 hello') }, 'doc');
-  assert.equal(pdf.kind, 'PDF');
-  assert.equal(pdf.ext, '.pdf');
-  assert.equal(decodeUpload({ name: 'p.png', data: b64(PNG) }, 'image').ext, '.png');
+test('decodeUpload accepts a PNG and a JPG', () => {
+  assert.equal(decodeUpload({ name: 'p.png', data: b64(PNG) }).ext, '.png');
+  assert.equal(decodeUpload({ name: 'Photo.JPEG', data: b64(Buffer.from('ffd8ffe000104a464946', 'hex')) }).ext, '.jpg');
 });
 
 test('decodeUpload rejects a disguised file', () => {
-  assert.throws(() => decodeUpload({ name: 'x.pdf', data: b64('MZ\x90\x00 not a pdf') }, 'doc'), (e) => e.status === 400 && /PDF/.test(e.message));
-  assert.throws(() => decodeUpload({ name: 'x.png', data: b64('%PDF-1.4') }, 'image'), (e) => e.status === 400);
+  assert.throws(() => decodeUpload({ name: 'x.png', data: b64('%PDF-1.4') }), (e) => e.status === 400 && /JPG, PNG or WebP/.test(e.message));
 });
 
 test('decodeUpload rejects files over 3 MB', () => {
   const big = Buffer.alloc(3 * 1024 * 1024 + 1, 0x20);
-  big.write('%PDF-1.4');
-  assert.throws(() => decodeUpload({ name: 'big.pdf', data: b64(big) }, 'doc'), (e) => e.status === 400 && /3 MB/.test(e.message));
+  PNG.copy(big);
+  assert.throws(() => decodeUpload({ name: 'big.png', data: b64(big) }), (e) => e.status === 400 && /3 MB/.test(e.message));
 });
 
 test('safeName keeps a clean name and the extension', () => {
@@ -46,10 +43,10 @@ test('LocalStore write then read round-trips', async () => {
   const store = new LocalStore(root, { build: false });
   const before = await store.read();
   before.news.unshift({ id: 'n1', title: 'T', outlet: 'Mint', date: '2026-10-29', dateLabel: '', url: 'https://mint.com/x' });
-  await store.write({ files: [{ path: 'src/data/outreach/news.json', content: JSON.stringify(before.news) }, { path: 'public/docs/tenders/t/a.pdf', content: Buffer.from('%PDF') }], message: 'm' });
+  await store.write({ files: [{ path: 'src/data/outreach/news.json', content: JSON.stringify(before.news) }, { path: 'public/assets/events/a.png', content: PNG }], message: 'm' });
   const after = await store.read();
   assert.equal(after.news[0].id, 'n1');
-  assert.equal(fs.readFileSync(path.join(root, 'public/docs/tenders/t/a.pdf'), 'utf8'), '%PDF');
+  assert.ok(fs.readFileSync(path.join(root, 'public/assets/events/a.png')).equals(PNG));
 });
 
 test('LocalStore refuses paths outside its root', async () => {
@@ -99,8 +96,8 @@ test('GitHubStore.write turns a rejected ref update into 409', async () => {
   await assert.rejects(store.write({ files: [{ path: 'a.json', content: '[]' }], message: 'm' }), (e) => e.status === 409);
 });
 
-test('GitHubStore.read fetches the three JSON files raw from the branch head', async () => {
-  const calls = stubFetch([{ status: 200, json: { object: { sha: 'c9' } } }, { status: 200, json: [] }, { status: 200, json: [{ id: 'n' }] }, { status: 200, json: [] }]);
+test('GitHubStore.read fetches both JSON files raw from the branch head', async () => {
+  const calls = stubFetch([{ status: 200, json: { object: { sha: 'c9' } } }, { status: 200, json: [] }, { status: 200, json: [{ id: 'n' }] }]);
   const data = await new GitHubStore({ token: 'tok', repo: 'o/r', branch: 'main' }).read();
   assert.deepEqual(data.news, [{ id: 'n' }]);
   assert.match(calls[1].url, /contents\/src\/data\/outreach\/events\.json\?ref=c9$/);
@@ -108,16 +105,16 @@ test('GitHubStore.read fetches the three JSON files raw from the branch head', a
 });
 
 test('renderCheck passes real content and fails broken content', () => {
-  const data = Object.fromEntries(['events', 'news', 'tenders'].map((k) => [k, JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/outreach', k + '.json'), 'utf8'))]));
+  const data = Object.fromEntries(['events', 'news'].map((k) => [k, JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/outreach', k + '.json'), 'utf8'))]));
   renderCheck(data);
-  data.tenders[0].docs = null;
+  data.events = null;
   assert.throws(() => renderCheck(data), (e) => e.status === 422);
 });
 
 test('I-2: GitHubStore reads every file at one commit and writes on top of that commit', async () => {
   const calls = stubFetch([
     { status: 200, json: { object: { sha: 'c0' } } },
-    { status: 200, json: [] }, { status: 200, json: [] }, { status: 200, json: [] },
+    { status: 200, json: [] }, { status: 200, json: [] },
     { status: 200, json: { tree: { sha: 't0' } } },
     { status: 201, json: { sha: 'b1' } }, { status: 201, json: { sha: 't1' } }, { status: 201, json: { sha: 'c1' } }, { status: 200, json: {} },
   ]);
@@ -127,8 +124,8 @@ test('I-2: GitHubStore reads every file at one commit and writes on top of that 
   const short = calls.map((c) => c.method + ' ' + c.url.replace('https://api.github.com/repos/o/r/', ''));
   assert.deepEqual(short, [
     'GET git/ref/heads/main',
-    'GET contents/src/data/outreach/events.json?ref=c0', 'GET contents/src/data/outreach/news.json?ref=c0', 'GET contents/src/data/outreach/tenders.json?ref=c0',
+    'GET contents/src/data/outreach/events.json?ref=c0', 'GET contents/src/data/outreach/news.json?ref=c0',
     'GET git/commits/c0', 'POST git/blobs', 'POST git/trees', 'POST git/commits', 'PATCH git/refs/heads/main',
   ]);
-  assert.deepEqual(calls[7].body.parents, ['c0']);
+  assert.deepEqual(calls[6].body.parents, ['c0']);
 });

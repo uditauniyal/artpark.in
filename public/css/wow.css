@@ -118,3 +118,19 @@
 
 .t-row > div:first-child > div:last-child { justify-content: flex-end !important; gap: 16px !important; align-self: end; padding-bottom: 2px; }
 @media (max-width: 760px) { .t-row > div:first-child > div:last-child { justify-content: space-between !important; } }
+
+/* Tender portal (2026-12-18): the vendor bar over the list, the loading / error line, and in an opened tender its key
+   facts and the bid button. The rows themselves are rendered by public/js/site.js. */
+.t-vendor { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px 28px; margin-bottom: 28px; padding: 18px 22px; background: var(--paper-soft); border: 1px solid var(--line); border-left: 3px solid var(--artblue); }
+.t-vendor p { flex: 1 1 320px; font-size: 14.5px; line-height: 1.6; color: var(--ink-soft); }
+.t-vendor p b { margin-right: 4px; font-family: var(--font-display); font-size: 17px; color: var(--ink); }
+.t-vendor > div { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; }
+.t-vendor .btn { padding: 10px 18px; }
+.t-vendor-signin { font-family: var(--font-display); font-weight: 700; font-size: 14px; text-decoration: none; }
+.t-msg { padding: 28px 0; border-bottom: 1px solid var(--line); font-size: 15px; line-height: 1.6; color: var(--ink-soft); }
+html:not(.js) .t-msg[data-tender-msg] { display: none; }
+.t-facts { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px 32px; max-width: 980px; margin: 0 0 20px; }
+.t-facts dt { font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-dim); }
+.t-facts dd { margin: 4px 0 0; font-size: 15px; line-height: 1.5; color: var(--ink); overflow-wrap: anywhere; }
+.t-bid { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 22px; }
+.t-bid > span { font-size: 13.5px; color: var(--ink-dim); }

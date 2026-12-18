@@ -11,9 +11,13 @@ Status today: **built and tested, but switched off on the live site** (see secti
 ## 1. What the admin is
 
 **Plain.** `www.artpark.in/admin` is a private page where someone from marketing can log in and add, change or delete
-**events, news items and tenders** using simple forms, without touching code or asking you. When they press Save, the
+**events and news items** using simple forms, without touching code or asking you. When they press Save, the
 website saves the change into GitHub, exactly as if you had pushed it yourself. Vercel notices and puts the updated
 site live about 1–2 minutes later.
+
+**Tenders are no longer edited here** (since 2026-12-18). The tender admin issues them in the apply portal
+(apply.artpark.in → Tender Admin), `/tenders` reads them from the portal when the page opens, and vendors register on
+`/tenders/register`.
 
 ```
 Marketing person
@@ -28,10 +32,9 @@ GitHub ── Vercel sees the new commit
 Vercel rebuilds the site ── live on www.artpark.in in about 1–2 minutes
 ```
 
-**What it can edit:** only the three Outreach lists:
+**What it can edit:** only the two Outreach lists:
 - **Events** (`/events` and each event's own page)
 - **News** (`/news`, the press list)
-- **Tenders** (`/tenders`)
 
 **What it can't edit:** everything else stays with you, in code. That covers the home page, About, Programs,
 portfolio, founder stories, careers, contact, and the "Publications" and "Let's Talk" blocks on the News page.
@@ -45,10 +48,9 @@ portfolio, founder stories, careers, contact, and the "Publications" and "Let's 
   - `api/rebuild.js` is the nightly job (section 4f).
 - A *serverless function* is a small piece of server code that Vercel runs only when someone calls its address
   (e.g. `/api/login`). There is no server running all the time.
-- The content itself lives in three files in the repo:
+- The content itself lives in two files in the repo:
   - `src/data/outreach/events.json`
   - `src/data/outreach/news.json`
-  - `src/data/outreach/tenders.json`
 - The build turns them into the public pages, the same way as every other page.
 - A *commit* is one saved version of the repo in git, with a message saying what changed. Every admin save is exactly
   one commit.
@@ -62,13 +64,12 @@ portfolio, founder stories, careers, contact, and the "Publications" and "Let's 
    - A wrong password always gives the same message: "Wrong email or password." It never reveals which part was wrong.
    - A login lasts **8 hours**; after that they sign in again.
 2. **Sidebar** (dark ARTPARK blue):
-   - the three sections with how many items each has: Events · News · Tenders;
+   - the two sections with how many items each has: Events · News;
    - the signed-in email, and Log out.
 3. **The list.**
    - Each section has a title, a summary line (e.g. "2 upcoming · 16 past"), a **+ New** button and a **search box**
      that filters as you type.
-   - Each row shows a small photo (for events), the title, a grey details line and a status badge: Upcoming / Past /
-     Active / Closed / RFP.
+   - Each row shows a small photo (for events), the title, a grey details line and a status badge: Upcoming / Past.
 4. **The edit panel** slides in on the right, so the list stays visible. On a phone it becomes a full-screen sheet.
    - The form is grouped into sections (basics, when & where, photo, links).
    - Save and Cancel stay at the bottom.
@@ -83,23 +84,10 @@ portfolio, founder stories, careers, contact, and the "Publications" and "Let's 
    - The first two upcoming events get big photo cards; any more show as compact rows underneath.
    - An event without a "recap" link gets its own detail page at `/events/<its-id>`, built from its description.
 6. **News:** headline, outlet, date, article link. The list stays newest first.
-7. **Tenders.**
-   - Status: **Active / Closed / Request for proposals.** This is the dot and label next to each tender, set by hand.
-   - A **phase slider** with 5 steps: Notice published → Pre-bid meeting → Corrigenda → Technical bids opened →
-     Price bids opened. Every step up to the chosen one shows as done on the public track.
-   - A **"No pre-bid meeting"** tick box hides that step.
-   - **Required documents:**
-     - the **tender document** is required from the start (except for RFPs);
-     - the **result document** is required once the slider reaches "Price bids opened";
-     - extra documents (e.g. corrigenda) can be added with a label. Labels containing "Corrigendum" are counted under
-       the Corrigenda step ("2 issued").
-   - Any document can be an upload or a pasted link (e.g. a Google Drive link).
-8. **Uploads.**
-   - Tender documents: **PDF or DOCX**. Event photos: **JPG, PNG or WebP**.
-   - Up to **3 MB per file**, and 3 MB in total per save. With several big files, save after each one.
+7. **Uploads.**
+   - Event photos: **JPG, PNG or WebP**, up to **3 MB** each.
    - The type is checked from the file's contents, not just its name.
-   - A bigger file can be hosted elsewhere and its link pasted in instead.
-9. **After Save:** "Saved. Live on the site in about 1–2 minutes. View the page". The list shows the change right away,
+8. **After Save:** "Saved. Live on the site in about 1–2 minutes. View the page". The list shows the change right away,
    even before the site has rebuilt.
 
 ---
@@ -184,7 +172,7 @@ All of these go into Vercel → project **artpark.in** → **Settings → Enviro
     in a minute."
   - Fix: make a new token the same way, replace `GITHUB_TOKEN` in Vercel, and redeploy.
 - **Technical:**
-  - With a token set, `api/_lib/store.js` uses `GitHubStore`. It reads the three JSON files at the latest commit of
+  - With a token set, `api/_lib/store.js` uses `GitHubStore`. It reads both JSON files at the latest commit of
     `main`, then writes the changed files (plus any uploads) as one commit through GitHub's Git Data API.
   - Without a token it uses `LocalStore`: it writes to disk and runs the build. That's what happens on your laptop.
 
@@ -278,7 +266,6 @@ All of these go into Vercel → project **artpark.in** → **Settings → Enviro
 - **Log everyone out:** change `SESSION_SECRET` and redeploy.
 - **What the history looks like:** every save is one commit on `main` by the token's account. Examples:
   - `admin: add events roscon-india-2027 (marketing@artpark.in)`
-  - `admin: update tenders gpu-edge-cloud (marketing@artpark.in)`
   - `admin: delete news some-article-id (marketing@artpark.in)`
 - **Undo a bad edit:** find the commit in GitHub or with `git log`, then run `git revert <commit>` and push. The site
   goes back to how it was before that save. Uploaded files stay in the repo unless deleted by hand.
@@ -315,7 +302,7 @@ All of these go into Vercel → project **artpark.in** → **Settings → Enviro
 **What can still go wrong:**
 - **A leaked GitHub token** could change files in this repo, and so the site, but nothing else in your GitHub account.
   Fix: delete the token in GitHub (it stops working at once), make a new one, and update Vercel.
-- **A leaked admin password** lets someone edit events, news and tenders until removed. Every edit is a named commit,
+- **A leaked admin password** lets someone edit events and news until removed. Every edit is a named commit,
   so it can be found and reverted.
 - **Your own Vercel and GitHub accounts are the real keys.** Anyone in them can change everything. Turn on two-factor
   login for both. Vercel's CLI already suggested it for this account.
@@ -327,18 +314,13 @@ All of these go into Vercel → project **artpark.in** → **Settings → Enviro
 - **Admin saves go live with no review.** Marketing's Save becomes a commit on `main`, and `main` is the live site.
   There's no step where you check it first. That was the choice made on 2026-10-29; it can be revisited.
 - **Always `git pull` before you start work.** Once the admin is on, GitHub can have commits your laptop doesn't.
-  - If you edit and push without pulling first, git refuses the push, or you build from out-of-date event and tender
+  - If you edit and push without pulling first, git refuses the push, or you build from out-of-date event and news
     files.
   - Pull, then work, then push. Claude should do the same at the start of each session.
 - **Don't hand-edit `src/data/outreach/*.json` while marketing is editing.** That's the one place you can both change
   the same file. If you have to, pull first and push quickly.
-- **The Tenders page is still behind the countdown** until 5 Dec. `vercel.json` sends `/tenders` on artpark.in to
-  `/work-in-progress/tenders`. Tender edits will be saved and built, but the public won't see them until that redirect
-  is removed.
-- **Uploads go into the repo:**
-  - tender documents in `public/docs/tenders/<tender-id>/`;
-  - event photos in `public/assets/events/`.
-  They arrive on your laptop with the next `git pull`.
+- **Uploads go into the repo:** event photos in `public/assets/events/`. They arrive on your laptop with the next
+  `git pull`.
 
 ---
 
@@ -351,12 +333,11 @@ All of these go into Vercel → project **artpark.in** → **Settings → Enviro
 | "Too many attempts. Wait a minute and try again." | 5 failed logins in a minute | Wait a minute |
 | "Please sign in again." | The 8-hour login ran out, the person was removed, or `SESSION_SECRET` changed | Log in again |
 | "Saving failed. Try again in a minute." (also when lists won't load) | GitHub refused: token missing, expired or wrong repo, or GitHub is down | Check `GITHUB_TOKEN` (4c); look at Vercel → project → Logs for "GitHub … 401/403/404" |
-| "… is larger than 3 MB …" | File too big, or several files together over 3 MB | Compress it, save one file at a time, or paste a link instead |
-| "… is not a PDF or DOCX file." / "… is not a JPG, PNG or WebP image." | Wrong file type (checked from the contents) | Export it in an allowed format |
+| "… is larger than 3 MB …" | The photo is too big | Compress it and choose it again |
+| "… is not a JPG, PNG or WebP image." | Wrong file type (checked from the contents) | Export it in an allowed format |
 | "image: a photo is required for upcoming events" | The event will show as upcoming but has no photo | Add a photo, or set *Show on site as* to Past |
-| "docs: the result document is required once bidding is done" | Slider at "Price bids opened" with no result document | Upload or link the result |
-| "This change would break the page: …" / "This artpark.in link can't be used …" | The safety check stopped a bad edit; nothing was saved | Fix the field it names (often an old artpark.in link: upload the file instead) |
-| Saved, but not on the site after 5 minutes | The deploy is still running or failed | Vercel → Deployments: is the newest one Ready? Was the change to Tenders (still behind the countdown)? |
+| "This change would break the page: …" / "This artpark.in link can't be used …" | The safety check stopped a bad edit; nothing was saved | Fix the field it names (often an old artpark.in link: upload the photo instead, or use a link from another site) |
+| Saved, but not on the site after 5 minutes | The deploy is still running or failed | Vercel → Deployments: is the newest one Ready? |
 | Events don't move to Past overnight | The nightly job isn't set up | Add `DEPLOY_HOOK_URL` and `CRON_SECRET` (4e, 4f); check Vercel → Cron Jobs |
 | Works locally, not live | Local uses `.env.local`; live uses Vercel's settings | Make sure each variable is added for **Production**, then redeploy |
 

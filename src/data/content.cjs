@@ -145,16 +145,16 @@ const grouped = new Set(partners.flatMap((g) => g.items.map((i) => i.name)));
 const ungrouped = col.partners.filter((p) => !grouped.has(p.name)).map((p) => p.name);
 if (ungrouped.length) throw new Error('Partners not grouped: ' + ungrouped.join(', '));
 
-// ---------------- Events, news, tenders: src/data/outreach/*.json, edited through /admin ----------------
+// ---------------- Events and news: src/data/outreach/*.json, edited through /admin ----------------
 // (moved out of this file on 2026-10-29, see tools/migrate-outreach.cjs). OUTREACH_DIR lets the admin
-// check a candidate edit against the renderers before saving it.
+// check a candidate edit against the renderers before saving it. Tenders left the admin on 2026-12-18: the tender
+// portal issues them and /tenders reads them from its API (src/pages/outreach.cjs).
 const { splitEvents, todayIST } = require('../outreach/model.cjs');
 const OUTREACH_DIR = process.env.OUTREACH_DIR || path.join(__dirname, 'outreach');
 const readOutreach = (name) => JSON.parse(fs.readFileSync(path.join(OUTREACH_DIR, name + '.json'), 'utf8'));
-const outreach = { events: readOutreach('events'), news: readOutreach('news'), tenders: readOutreach('tenders') };
+const outreach = { events: readOutreach('events'), news: readOutreach('news') };
 const { upcoming: upcomingEvents, past: pastEvents } = splitEvents(outreach.events, todayIST());
 const news = outreach.news.slice().sort((a, b) => (b.date || '').localeCompare(a.date || ''));
-const tenders = outreach.tenders;
 
 // ---------------- Careers (artparkcareers.in, checked 2026-10-24) ----------------
 // Re-checked against the live roles feed on 2026-10-24 (research/careers-api.json): the AxD internship has closed,
@@ -197,4 +197,4 @@ const jobs = [...col.jobs, ...fromFeed].filter((j) => !LIVE || LIVE.some((r) => 
 const ISSUER = ['Department of Scientific & Industrial Research (DSIR)', 'Ministry of Corporate Affairs · CSR00017521', 'Income Tax Department · Section 80G', 'Income Tax Department'];
 const certifications = col.certifications.map((c, i) => ({ title: c.title, issuer: ISSUER[i], desc: c.description, url: c.url }));
 
-module.exports = { slugify, DOMAIN_LIST, people, portfolio, partners, upcomingEvents, pastEvents, news, jobs, certifications, tenders, outreach };
+module.exports = { slugify, DOMAIN_LIST, people, portfolio, partners, upcomingEvents, pastEvents, news, jobs, certifications, outreach };

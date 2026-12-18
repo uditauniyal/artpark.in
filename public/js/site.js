@@ -291,27 +291,113 @@
     });
   };
 
-  // ---------- Tenders: status filter + expand a tender's documents ----------
+  // ---------- Tenders: rows from the tender portal's public API, status filter, open a tender ----------
+  // Tender portal (2026-12-18): tenders are issued in the apply portal. Each row keeps the markup src/pages/outreach.cjs
+  // used to build; an opened row adds the key facts and, while bids are open, the link to bid in the vendor portal.
   var tenderList = document.querySelector('[data-tenders]');
   if (tenderList) {
+    var STAGES = ['Notice published', 'Pre-bid meeting', 'Corrigenda', 'Technical bids opened', 'Price bids opened'];
+    var T_STATUS = { published: ['active', 'Active', 'green'], closed: ['closed', 'Closed', 'coral'], awarded: ['closed', 'Awarded', ''], cancelled: ['closed', 'Cancelled', 'amber'] }; // filter, label, dot
+    var T_KIND = { rfp: 'Request for proposals', eoi: 'Expression of interest' };
+    var T_NONE = { all: 'No tenders to show right now.', active: 'No open tenders right now.', closed: 'No closed tenders to show.', rfp: 'No requests for proposals right now.' };
+    var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    var T_TEXT = 'max-width:760px;font-size:15px;line-height:1.7;color:var(--ink-soft);margin-bottom:14px;white-space:pre-line';
+    var tEsc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+    // Dates as written ('YYYY-MM-DD'); timestamps in India time (UTC+5:30 all year).
+    var day = function (v) { var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(v || ''); return m ? +m[3] + ' ' + MON[+m[2] - 1] + ' ' + m[1] : ''; };
+    var ist = function (ts) { var t = Date.parse(String(ts || '').replace(' ', 'T').replace(/(\.\d{3})\d+/, '$1').replace(/([+-]\d{2})$/, '$1:00')); return isNaN(t) ? null : new Date(t + 5.5 * 3600e3); };
+    var tsDay = function (ts) { var d = ist(ts); return d ? d.getUTCDate() + ' ' + MON[d.getUTCMonth()] + ' ' + d.getUTCFullYear() : ''; };
+    var tsFull = function (ts) { var d = ist(ts); if (!d) return ''; var h = d.getUTCHours(), m = d.getUTCMinutes(); return tsDay(ts) + ', ' + (h % 12 || 12) + ':' + (m < 10 ? '0' : '') + m + ' ' + (h < 12 ? 'AM' : 'PM') + ' IST'; };
+    var money = function (v) { var n = v == null || v === '' ? NaN : Number(v); return !isFinite(n) ? '' : n === 0 ? 'Nil' : '₹' + n.toLocaleString('en-IN', { maximumFractionDigits: 2 }); };
+    var para = function (text, lead) { return text ? '<p style="' + T_TEXT + '">' + (lead ? '<b style="color:var(--ink)">' + lead + '</b> ' : '') + tEsc(text) + '</p>' : ''; };
+    var stageTrack = function (t, docs) {
+      var corr = docs.filter(function (d) { return /corrigend/i.test(d.label || ''); }).length;
+      var cap = [day(t.published_on), tsDay(t.prebid_at), corr ? corr + ' issued' : '', tsDay(t.tech_open_at), tsDay(t.fin_open_at)];
+      return '<ol class="t-track">' + STAGES.map(function (l, i) {
+        return i === 1 && t.no_prebid ? '' : '<li class="' + (i <= t.phase ? 'is-done' : '') + '"><i></i><span>' + l + '</span>' + (cap[i] ? '<small>' + tEsc(cap[i]) + '</small>' : '') + '</li>';
+      }).join('') + '</ol>';
+    };
+    var facts = function (t) {
+      var email = t.contact_email && EMAIL_RE.test(t.contact_email) ? '<a href="mailto:' + tEsc(t.contact_email) + '">' + tEsc(t.contact_email) + '</a>' : tEsc(t.contact_email);
+      var list = [
+        ['Tender no.', tEsc(t.tender_no)],
+        ['Bids due', tsFull(t.bid_due_at)],
+        ['Pre-bid meeting', t.no_prebid ? 'No pre-bid meeting' : [tsFull(t.prebid_at), tEsc(t.prebid_venue)].filter(Boolean).join(' · ')],
+        ['EMD', [money(t.emd_amount), tEsc(t.emd_note)].filter(Boolean).join(' · ')],
+        ['Tender fee', money(t.tender_fee)],
+        ['Estimated value', money(t.estimated_value)],
+        ['Submission', tEsc(t.submission_mode)],
+        ['Contact', [tEsc(t.contact_name), email, tEsc(t.contact_phone)].filter(Boolean).join(' · ')],
+      ].filter(function (f) { return f[1]; });
+      return list.length ? '<dl class="t-facts">' + list.map(function (f) { return '<div><dt>' + f[0] + '</dt><dd>' + f[1] + '</dd></div>'; }).join('') + '</dl>' : '';
+    };
+    var bidLink = function (t) {
+      if (t.accepting_bids) return '<div class="t-bid"><a class="btn btn-primary" href="' + tEsc(tenderList.getAttribute('data-bid') + encodeURIComponent(t.id)) + '">Submit a bid <span class="arrow">→</span></a><span>For registered vendors. New to ARTPARK? <a href="/tenders/register">Register as a vendor</a>.</span></div>';
+      return t.status === 'published' ? '<div class="t-bid"><span>The deadline for bids has passed.</span></div>' : '';
+    };
+    var tenderRow = function (t) {
+      var st = T_STATUS[t.status] || T_STATUS.closed;
+      var docs = (t.documents || []).filter(function (d) { return /^https?:\/\//i.test(d.url || ''); }); // web links only, never javascript:
+      var kind = T_KIND[t.kind] || '', cat = t.category || '', id = tEsc('tender-' + t.id);
+      var eyebrow = [kind, cat.toLowerCase() === kind.toLowerCase() ? '' : cat, day(t.published_on)].filter(Boolean).join(' · ').toUpperCase();
+      return '<div data-item data-status="' + st[0] + '" data-kind="' + tEsc(t.kind) + '" class="t-row" style="border-bottom:1px solid var(--line)">' +
+        '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr));gap:10px 24px;padding:22px 0;align-items:center">' +
+          '<div style="grid-column:span 2;min-width:0">' +
+            '<div style="font-size:12px;font-weight:600;letter-spacing:0.1em;color:var(--ink-dim)">' + tEsc(eyebrow) + '</div>' +
+            '<div style="font-family:var(--font-display);font-weight:700;font-size:18px;line-height:1.3;margin-top:4px">' + tEsc(t.title) + '</div>' +
+            '<div style="font-size:13.5px;color:var(--ink-soft);margin-top:4px">' + (docs.length ? docs.length + (docs.length === 1 ? ' document' : ' documents') : 'Document on request') + '</div>' +
+            (t.kind === 'rfp' ? '' : stageTrack(t, docs)) +
+          '</div>' +
+          '<div style="display:flex;justify-content:space-between;align-items:center;gap:12px">' +
+            '<span style="display:flex;align-items:center;gap:8px;font-size:13.5px"><span class="dot ' + st[2] + '"></span>' + st[1] + '</span>' +
+            '<button type="button" class="btn btn-ghost" data-open aria-expanded="false" aria-controls="' + id + '" style="padding:8px 14px">View <span class="arrow">→</span></button>' +
+          '</div>' +
+        '</div>' +
+        '<div id="' + id + '" hidden style="padding:0 0 26px">' + facts(t) + para(t.summary) + para(t.eligibility, 'Eligibility.') + para(t.note) + para(t.award_note, 'Award.') +
+          (docs.length ? '<div class="t-docs">' + docs.map(function (d) {
+            var k = d.kind || 'PDF';
+            return '<a class="t-doc" href="' + tEsc(d.url) + '" target="_blank" rel="noopener"><em class="t-kind is-' + tEsc(k.toLowerCase()) + '">' + tEsc(k) + '</em><b>' + tEsc(d.label) + '</b><span>Download <span class="arrow">→</span></span></a>';
+          }).join('') + '</div>' : '') + bidLink(t) +
+        '</div>' +
+      '</div>';
+    };
+
+    var tMsg = tenderList.querySelector('[data-tender-msg]');
+    var tRows = tenderList.querySelector('[data-tender-list]');
     var tf = tenderList.querySelectorAll('[data-filter]');
+    var tFilter = 'all', tLoaded = false;
+    var applyTenderFilter = function () {
+      if (!tLoaded) return;
+      var n = 0;
+      tRows.querySelectorAll('[data-item]').forEach(function (it) {
+        var on = tFilter === 'all' || (tFilter === 'rfp' ? it.getAttribute('data-kind') === 'rfp' : it.getAttribute('data-status') === tFilter);
+        it.hidden = !on; if (on) n++;
+      });
+      tMsg.textContent = T_NONE[tFilter];
+      tMsg.hidden = n > 0;
+    };
     tf.forEach(function (b) {
-      b.addEventListener('click', function () {
-        pressBlack(tf, b);
-        var f = b.getAttribute('data-filter');
-        tenderList.querySelectorAll('[data-item]').forEach(function (it) {
-          it.hidden = !(f === 'all' || it.getAttribute('data-status') === f);
-        });
-      });
+      b.addEventListener('click', function () { pressBlack(tf, b); tFilter = b.getAttribute('data-filter'); applyTenderFilter(); });
     });
-    tenderList.querySelectorAll('[data-open]').forEach(function (b) {
-      b.addEventListener('click', function () {
-        var open = b.getAttribute('aria-expanded') !== 'true';
-        b.setAttribute('aria-expanded', open ? 'true' : 'false');
-        document.getElementById(b.getAttribute('aria-controls')).hidden = !open;
-        b.innerHTML = open ? 'Close <span class="arrow">−</span>' : 'View <span class="arrow">→</span>';
-      });
+    tRows.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-open]');
+      if (!b) return;
+      var open = b.getAttribute('aria-expanded') !== 'true';
+      b.setAttribute('aria-expanded', open ? 'true' : 'false');
+      document.getElementById(b.getAttribute('aria-controls')).hidden = !open;
+      b.innerHTML = open ? 'Close <span class="arrow">−</span>' : 'View <span class="arrow">→</span>';
     });
+    fetch(tenderList.getAttribute('data-api') + '/public/tenders')
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function (d) {
+        tRows.innerHTML = d.tenders.map(tenderRow).join('');
+        tLoaded = true;
+        applyTenderFilter();
+      })
+      .catch(function () {
+        tMsg.innerHTML = 'Tenders couldn\'t load. Email <a href="mailto:connect@artpark.in">connect@artpark.in</a>';
+        tMsg.hidden = false;
+      });
   }
 
   // ---------- Careers: search, category and work-mode filters (Careers.dc.html) ----------
