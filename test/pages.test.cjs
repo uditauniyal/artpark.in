@@ -289,8 +289,8 @@ test('small phones: no grid column wider than the screen', () => {
 });
 
 // Tender portal (2026-12-18): /tenders lists the tenders from the apply API when the page opens (public/js/site.js),
-// under a vendor bar; vendors register on /tenders/register.
-test('tenders: rows from the tender portal API under a vendor bar; the registration page', () => {
+// under a vendor bar; vendors register on the apply portal's sign-up page.
+test('tenders: rows from the tender portal API under a vendor bar; registration on the sign-up page', () => {
   build({ ARTPARK_API: '' });
   const html = page('tenders');
   assert.match(html, /<div [^>]*data-tenders data-api="https:\/\/api\.artpark\.in" data-bid="https:\/\/apply\.artpark\.in\/vendor\/tenders\/">/);
@@ -298,13 +298,8 @@ test('tenders: rows from the tender portal API under a vendor bar; the registrat
   assert.ok(!html.includes('class="t-row"'), 'no tender rows written by the build');
   const bar = html.slice(html.indexOf('<div class="t-vendor">'), html.indexOf('data-tender-list'));
   assert.match(bar, /Supplying ARTPARK\?/);
-  assert.match(bar, /<a class="btn btn-primary" href="\/tenders\/register">Register as a vendor <span class="arrow">→<\/span><\/a>/);
+  assert.match(bar, /<a class="btn btn-primary" href="https:\/\/apply\.artpark\.in\/apply\/signup\?as=vendor">Register as a vendor <span class="arrow">→<\/span><\/a>/);
   assert.match(bar, /<a class="t-vendor-signin" href="https:\/\/apply\.artpark\.in\/apply\/signin">Vendor sign in<\/a>/);
   assert.match(bar, /aria-label="Filter tenders"/, 'the vendor bar sits above the filters and the list');
-  const reg = page('tenders/register');
-  assert.match(reg, /<h1[^>]*>Register as a <span class="tt">vendor\.<\/span><\/h1>/);
-  assert.match(reg, /<section class="vr" data-vendor-register data-api="https:\/\/api\.artpark\.in">/);
-  assert.match(reg, /<form data-step="email" novalidate>[\s\S]*?<input class="field" id="vr-email" name="email" type="email"/);
-  assert.match(reg, /<script src="\/js\/tenders-register\.js" defer><\/script>/);
-  assert.ok(fs.existsSync(path.join(ROOT, 'dist', 'js', 'tenders-register.js')));
+  assert.ok(!fs.existsSync(path.join(ROOT, 'dist', 'tenders', 'register')), 'the old registration page is gone');
 });

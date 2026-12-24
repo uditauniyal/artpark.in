@@ -332,7 +332,7 @@
       return list.length ? '<dl class="t-facts">' + list.map(function (f) { return '<div><dt>' + f[0] + '</dt><dd>' + f[1] + '</dd></div>'; }).join('') + '</dl>' : '';
     };
     var bidLink = function (t) {
-      if (t.accepting_bids) return '<div class="t-bid"><a class="btn btn-primary" href="' + tEsc(tenderList.getAttribute('data-bid') + encodeURIComponent(t.id)) + '">Submit a bid <span class="arrow">→</span></a><span>For registered vendors. New to ARTPARK? <a href="/tenders/register">Register as a vendor</a>.</span></div>';
+      if (t.accepting_bids) return '<div class="t-bid"><a class="btn btn-primary" href="' + tEsc(tenderList.getAttribute('data-bid') + encodeURIComponent(t.id)) + '">Submit a bid <span class="arrow">→</span></a><span>For registered vendors. New to ARTPARK? <a href="https://apply.artpark.in/apply/signup?as=vendor">Register as a vendor</a>.</span></div>';
       return t.status === 'published' ? '<div class="t-bid"><span>The deadline for bids has passed.</span></div>' : '';
     };
     var tenderRow = function (t) {

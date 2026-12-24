@@ -138,7 +138,7 @@ const news = {
 // ---------- Tenders (Outreach-Tenders.dc.html: list + detail) ----------
 // Tender portal (2026-12-18): tenders are issued in the apply portal's Tender Admin and read from its public API when
 // the page opens; public/js/site.js renders each one in the row markup this page used to be built with. Vendors
-// register on /tenders/register and bid in the apply portal.
+// register on the apply portal's sign-up page (Vendor) and bid in the apply portal.
 const tenders = {
   route: R.tenders,
   html: () => page({

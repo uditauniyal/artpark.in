@@ -420,6 +420,16 @@
       "permanent": false
     },
     {
+      "source": "/sign-up",
+      "destination": "https://apply.artpark.in/apply/signup",
+      "permanent": false
+    },
+    {
+      "source": "/tenders/register",
+      "destination": "https://apply.artpark.in/apply/signup?as=vendor",
+      "permanent": false
+    },
+    {
       "source": "/:path(apply.*)",
       "has": [
         {
