@@ -45,6 +45,20 @@ test('TIR stories with a hero are built and linked from their Innovations card; 
   }
 });
 
+// User (2026-12-26): stories link to articles only and never say where the facts were collected.
+test('story pages do not show registries, presentations, PDFs or review notes as sources', () => {
+  const dir = path.join(ROOT, 'dist', 'stories');
+  for (const slug of fs.readdirSync(dir)) {
+    const f = path.join(dir, slug, 'index.html');
+    if (!fs.existsSync(f)) continue;
+    const html = fs.readFileSync(f, 'utf8');
+    const from = html.indexOf('data-screen-label="Header"'), to = html.indexOf('data-screen-label="Footer"');
+    assert.ok(from > -1 && to > from, `${slug}: page markers not found`);
+    const article = html.slice(from, to);
+    assert.doesNotMatch(article, /tracxn|tofler|thecompanycheck|indiafilings|registerkaro|cbinsights|crunchbase|docs\.google|\.pdf"|cohort presentation|TIR 2026 presentation|final presentation|founder review|published sources|updated story, |startup portfolio\. <a|<a [^>]*><\/a>/i, slug);
+  }
+});
+
 test('a TIR story with no hero or on hold is skipped without breaking the build', () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'tir-'));
   const base = read(path.join(TIR_DIR, 'adwiser.json'));

@@ -17,7 +17,7 @@
   "website": "",
   "hero": null,
   "lead": [
-    "Hardstone Electric’s presentation to ARTPARK is headed “High Voltage for Materials”. Its product is a switch mode power source, running on alternating current, direct current or both, that floats at 8,000 volts for electron emission.",
+    "Hardstone Electric works on high voltage for materials. Its product is a switch mode power source, running on alternating current, direct current or both, that floats at 8,000 volts for electron emission.",
     "The company is in ARTPARK’s Technology Innovator in Residence (TIR) programme, 2026 cohort."
   ],
   "sections": [
@@ -28,7 +28,7 @@
         "Hardstone Electric describes its aim as building high-reliability high-voltage power systems for deep-tech industrial and defence applications.",
         {
           "panel": {
-            "title": "From the TIR 2026 presentation",
+            "title": "The product at a glance",
             "items": [
               [
                 "Product",
@@ -36,7 +36,7 @@
               ],
               [
                 "Under test",
-                "A thermal image of the unit, labelled 8.1 kV and 10 kW."
+                "Thermal imaging of the unit, at 8.1 kV and 10 kW."
               ],
               [
                 "Uses",
@@ -52,7 +52,7 @@
       "toc": "The founder",
       "blocks": [
         "Bharat Suji works in electric-vehicle and defence electronics. Before Hardstone Electric, Bharat worked at Ather Energy, Tata Advanced Systems and EKO.",
-        "The company is registered in Bengaluru as Hardstone Electric (OPC) Private Limited, incorporated in September 2024.",
+        "The company was incorporated in Bengaluru in September 2024.",
         {
           "people": [
             {

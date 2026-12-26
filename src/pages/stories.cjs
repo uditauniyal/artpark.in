@@ -38,6 +38,24 @@ const tir = (fs.existsSync(TIR_DIR) ? fs.readdirSync(TIR_DIR).filter((f) => f.en
 if (tirMissing.length) console.warn(`Note: ${tirMissing.length} TIR stories not built yet, no hero picture: ${tirMissing.join(', ')}.`);
 if (tirHeld.length) console.warn(`Note: ${tirHeld.length} TIR stories on hold, not built: ${tirHeld.join('; ')}.`);
 
+// "Further reading" shows articles a reader would open, never where the facts were collected (user, 2026-12-26). Each
+// story's `sources` stays complete in its JSON as our own record; only entries that pass isArticle are shown, and a
+// quote is linked only when its source passes. Left out: notes without a link, ARTPARK's and the company's own pages
+// (their blog posts and case studies stay), company registries and databases, social profiles, PDFs and documents.
+const NOT_ARTICLES = /(^|\.)(artpark\.in|tracxn\.com|tofler\.in|thecompanycheck\.com|indiafilings\.com|registerkaro\.in|quickcompany\.in|cbinsights\.com|crunchbase\.com|nanosats\.eu|docs\.google\.com|drive\.google\.com|github\.com|huggingface\.co|substack\.com|youtube\.com|mail-archive\.com|news\.ycombinator\.com|ai-expo\.net|uasbagriinnovationcenter\.in|fsid-iisc\.in|icc\.adelaide\.edu\.au|(aero|mecheng|eecs|cds|cni)\.iisc\.ac\.in|rosconindia\.in)$/;
+const hostOf = (u) => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return ''; } };
+const isArticle = (url, website) => {
+  if (!/^https?:/.test(url || '')) return false;
+  const host = hostOf(url), p = new URL(url).pathname;
+  if (NOT_ARTICLES.test(host) || /\.pdf$/i.test(p)) return false;
+  if (host.endsWith('linkedin.com')) return p.startsWith('/pulse/'); // articles, not profiles or posts
+  if (/^\/(company|companies)\//.test(p)) return false; // company profiles on news sites
+  if (website && host === hostOf(website)) return /\/(blog|case-studies)\/[^/]+/.test(p);
+  return true;
+};
+let WEBSITE = ''; // the story being rendered: its own site is not an article
+const reading = (s) => (s.sources || []).filter(([, url]) => isArticle(url, s.website));
+
 // Inline markup allowed in story text: **bold**, _italic_. Everything else is escaped.
 const md = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/(^|\W)_(.+?)_(?=\W|$)/g, '$1<i>$2</i>');
 
@@ -46,11 +64,10 @@ const fig = (f) => `      <figure style="margin:16px 0;display:flex;flex-directi
         <figcaption style="font-size:13px;line-height:1.5;color:var(--ink-dim)">${md(f.caption || '')}</figcaption>
       </figure>`;
 
-const quoteBlock = (q) => `      <blockquote style="margin:16px 0;padding:28px 0;border-top:1px solid var(--line-strong);border-bottom:1px solid var(--line-strong);font-family:var(--font-display);font-weight:700;font-size:clamp(24px,3vw,32px);line-height:1.25;color:var(--artblue-deep);text-wrap:balance">“${md(q.text)}”<footer style="margin-top:14px;font-family:var(--font-body);font-weight:600;font-size:15px;line-height:1.5;color:var(--ink-soft)">${esc(q.who)}${q.source ? ` · <a href="${q.source}" target="_blank" rel="noopener" style="font-weight:600">${esc(q.sourceLabel || 'source')}</a>` : ''}</footer></blockquote>`;
+const quoteBlock = (q) => `      <blockquote style="margin:16px 0;padding:28px 0;border-top:1px solid var(--line-strong);border-bottom:1px solid var(--line-strong);font-family:var(--font-display);font-weight:700;font-size:clamp(24px,3vw,32px);line-height:1.25;color:var(--artblue-deep);text-wrap:balance">“${md(q.text)}”<footer style="margin-top:14px;font-family:var(--font-body);font-weight:600;font-size:15px;line-height:1.5;color:var(--ink-soft)">${esc(q.who)}${isArticle(q.source, WEBSITE) ? ` · <a href="${q.source}" target="_blank" rel="noopener" style="font-weight:600">${esc(q.sourceLabel || 'source')}</a>` : ''}</footer></blockquote>`;
 
-// `label` names where the dates come from (default: published sources; founder-supplied dates say so).
-const keyDates = (rows, label = 'From published sources') => `      <div style="border:1px solid var(--line);margin:16px 0">
-        <div style="padding:16px 22px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:baseline;gap:12px"><span class="eyebrow">Key dates</span><span style="font-size:12px;color:var(--ink-dim)">${esc(label)}</span></div>
+const keyDates = (rows) => `      <div style="border:1px solid var(--line);margin:16px 0">
+        <div style="padding:16px 22px;border-bottom:1px solid var(--line)"><span class="eyebrow">Key dates</span></div>
 ${rows.map(([d, t], i) => `        <div style="display:grid;grid-template-columns:96px 1fr;gap:14px;padding:12px 22px;font-size:15px;line-height:1.55;${i < rows.length - 1 ? 'border-bottom:1px solid var(--line);' : ''}${i % 2 ? 'background:var(--paper-soft)' : ''}"><b style="font-family:var(--font-display)">${esc(d)}</b><span>${md(t)}</span></div>`).join('\n')}
       </div>`;
 
@@ -75,7 +92,7 @@ const block = (b) => {
   if (typeof b === 'string') return `      <p>${md(b)}</p>`;
   if (b.figure) return fig(b.figure);
   if (b.quote) return b.quote.draft && process.env.ARTPARK_FINAL ? '' : quoteBlock(b.quote);
-  if (b.dates) return keyDates(b.dates, b.label);
+  if (b.dates) return keyDates(b.dates);
   if (b.panel) return panel(b.panel);
   if (b.people) return people(b.people);
   return '';
@@ -110,7 +127,7 @@ const nextCard = (s) => {
 };
 const storyPage = (s, T = THEME[s.kicker] || DEF) => ({
   route: `${R.stories}/${s.slug}`,
-  html: () => (PANEL = T.panel || DEF.panel, page({
+  html: () => (PANEL = T.panel || DEF.panel, WEBSITE = s.website || '', page({
     title: `${s.title} — ARTPARK Stories`, description: s.standfirst, active: SERIES.has(s.slug) ? 'home' : 'portfolio',
     body: `
   <div aria-hidden="true" data-progress style="position:fixed;top:0;left:0;height:3px;width:0;background:var(--artblue);z-index:60"></div>
@@ -137,7 +154,7 @@ const storyPage = (s, T = THEME[s.kicker] || DEF) => ({
     <aside class="story-toc" style="flex:0 1 220px;position:sticky;top:132px;display:flex;flex-direction:column;gap:10px">
       <span class="eyebrow">In this story</span>
 ${s.sections.map((x, i) => `      <a href="#s${i + 1}" style="font-size:14px;line-height:1.4;color:var(--ink-soft);text-decoration:none">${esc(x.toc || x.h2.replace(/\.$/, ''))}</a>`).join('\n')}
-${s.sources && s.sources.length ? `      <a href="#sources" style="font-size:14px;line-height:1.4;color:var(--ink-soft);text-decoration:none">Sources</a>` : ''}
+${reading(s).length ? `      <a href="#further-reading" style="font-size:14px;line-height:1.4;color:var(--ink-soft);text-decoration:none">Further reading</a>` : ''}
     </aside>
 
     <article style="flex:1 1 560px;min-width:0;max-width:700px;display:flex;flex-direction:column;gap:24px;font-size:19px;line-height:1.75;color:var(--ink);text-wrap:pretty">
@@ -146,10 +163,10 @@ ${s.sections.map((x, i) => `
       <h2 id="s${i + 1}" style="font-size:clamp(28px,3.2vw,34px);line-height:1.15;margin-top:32px;scroll-margin-top:132px">${esc(x.h2)}</h2>
 ${x.blocks.map(block).join('\n')}`).join('\n')}
 
-${s.sources && s.sources.length ? `      <section id="sources" style="margin-top:40px;border-top:1px solid var(--line-strong);padding-top:28px;scroll-margin-top:96px;display:flex;flex-direction:column;gap:12px">
-        <span class="eyebrow">Sources &amp; further reading</span>
+${reading(s).length ? `      <section id="further-reading" style="margin-top:40px;border-top:1px solid var(--line-strong);padding-top:28px;scroll-margin-top:96px;display:flex;flex-direction:column;gap:12px">
+        <span class="eyebrow">Further reading</span>
         <ol style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;font-size:14.5px;line-height:1.6;color:var(--ink-soft)">
-${s.sources.map(([label, url]) => `          <li>${esc(label)}${url ? `. <a href="${url}" target="_blank" rel="noopener">${esc(url.replace(/^https?:\/\/(www\.)?/, '').split('/')[0])}</a>` : ''}</li>`).join('\n')}
+${reading(s).map(([label, url]) => `          <li>${esc(label)}. <a href="${url}" target="_blank" rel="noopener">${esc(hostOf(url))}</a></li>`).join('\n')}
         </ol>
       </section>` : ''}
     </article>

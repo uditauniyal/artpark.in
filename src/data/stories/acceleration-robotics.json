@@ -40,7 +40,7 @@
               ],
               [
                 "ROBOTCORE RPU",
-                "A robot processing unit for ROS, which the company lists with 16 CPUs, a GPU and an FPGA."
+                "A robot processing unit for ROS. The company says it has 16 CPUs, a GPU and an FPGA."
               ],
               [
                 "ROBOTCORE networking",
@@ -52,7 +52,7 @@
               ],
               [
                 "Engineering and integration",
-                "Robot IP core design and engineering services to bring acceleration into robot systems, with case studies listed for CELSA and Teknia."
+                "Robot IP core design and engineering services to bring acceleration into robot systems, with case studies for CELSA and Teknia."
               ]
             ]
           }
