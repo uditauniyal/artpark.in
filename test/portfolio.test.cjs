@@ -10,10 +10,10 @@ const C = require('../src/data/content.cjs');
 
 const DOMAINS = {
   'Advanced Manufacturing': ['twara-robotics', 'kinesthetiq', 'nextoar', 'flo-mobility', 'contrivation-labs', 'spacyphy', 'sakar-robotics', 'open-science-stack', 'scivision-ai', 'yaanendriya', 'acceleration-robotics', 'dexsent-robotics', 'uncharted-ai', 'strider-robotics'],
-  'Defence & Aerospace': ['comrado-aerospace', 'yaanendriya', 'algobotix', 'automind-dynamics', 'algofet', 'guerin-technologies', 'hyflex-mobility', 'vishvasys-aerospace', 'q-axis-motors', 'nxtqube', 'idle-robotics', 'a-thon'],
+  'Defence & Aerospace': ['comrado-aerospace', 'yaanendriya', 'algobotix', 'automind-dynamics', 'algofet', 'guerin-technologies', 'hyflex-mobility', 'vishvasys-aerospace', 'q-axis-motors', 'idle-robotics', 'a-thon'],
   'Space Tech': ['astrome', 'qosmic'],
   MedTech: ['strideaide', 'charukesi-health', 'floaid', 'venomics-ai', 'open-science-stack', 'udot'],
-  Others: ['zenteiq', 'rootsgoods', 'edgeverse', 'arborum-labs'],
+  Others: ['zenteiq', 'rootsgoods', 'edgeverse', 'arborum-labs', 'nxtqube'],
 };
 const ALL = [...new Set(Object.values(DOMAINS).flat())].sort();
 
@@ -39,7 +39,7 @@ test('new startups use the PDF copy; existing cards keep theirs; every logo exis
   assert.equal(by['idle-robotics'].oneLiner, 'GPS-independent navigation for robots and drones, using sensor fusion and on-device AI.');
   // Founder review, November 2026: Venomics AI and Arborum Labs sent their own wording.
   assert.equal(by['venomics-ai'].oneLiner, 'Venoms to Drugs. From Nature’s Deadliest Secrets to Humanity’s Next Medicine.');
-  assert.equal(by['arborum-labs'].oneLiner, 'Arborum builds world models that understand and anticipate the behaviour of complex infrastructure networks for critical decisions.');
+  assert.equal(by['arborum-labs'].oneLiner, 'World Model for Complex Networks. Arborum builds world models that understand and anticipate the behaviour of complex infrastructure networks for critical decisions.');
   assert.equal(by['arborum-labs'].website, 'https://arborum.ai/');
   assert.equal(by['acceleration-robotics'].oneLiner, 'Hardware brains that speed up a robot’s operation.');
   for (const c of C.portfolio) assert.ok(fs.existsSync(path.join(ROOT, 'public', c.logo)), c.logo);

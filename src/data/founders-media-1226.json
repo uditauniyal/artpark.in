@@ -1,0 +1,14 @@
+{
+  "_note": "Founder-story image from the Contrivation Labs update of 23 November 2026: the two photographs embedded in \"Updated Story shared by Ramesh.docx\" (689 px each), placed side by side. Built with Pillow, not tools/images.cjs, so it is listed under \"composites\".",
+  "images": [],
+  "composites": [
+    {
+      "out": "founders/contrivation-labs-chilli-shed.webp",
+      "from": [
+        "image1.jpeg",
+        "image2.jpeg"
+      ],
+      "source": "Founder, story review (Nov 2026)"
+    }
+  ]
+}

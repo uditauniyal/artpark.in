@@ -34,12 +34,14 @@
             {
               "name": "Pradyumna Vyshnav",
               "role": "CEO and Co-founder",
-              "pos": "50% 40%"
+              "pos": "50% 40%",
+              "photo": "/assets/founders/uncharted-ai-pradyumna-vyshnav.webp"
             },
             {
               "name": "Dr. Vivek Varadharajan",
               "role": "CTO and Co-founder",
-              "pos": "50% 40%"
+              "pos": "50% 40%",
+              "photo": "/assets/founders/uncharted-ai-vivek-varadharajan.webp"
             }
           ]
         }

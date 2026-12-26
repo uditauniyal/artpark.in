@@ -3,9 +3,13 @@
   "company": "Astrome",
   "tag": "FOUNDER STORY",
   "kicker": "Wireless and satellite communications",
-  "title": "A bigger pipe for the villages.",
-  "standfirst": "Neha Satak and Prasad H L Bhat met at IISc building a student satellite, and in 2015 they founded Astrome in Bengaluru. They set out to connect rural India, where the internet stops for a simple reason: the pipe carrying the data is too small, and fibre is slow and expensive to lay.",
-  "meta": ["ARTPARK Stories", "About 7 min read", "Astrome, Bengaluru"],
+  "title": "Building India’s connectivity backbone: from space and ground.",
+  "standfirst": "Neha Satak and Prasad H L Bhat met at IISc while building a student satellite, and in 2015 they founded Astrome in Bengaluru. They wanted to connect rural India, where the internet stops for a simple reason: the pipe carrying the data is too small, and fibre is slow and expensive to lay. Their first answer was a radio on the ground. Ten years later, the company is taking that answer back to space, where the founders started.",
+  "meta": [
+    "ARTPARK Stories",
+    "About 8 min read",
+    "Astrome, Bengaluru"
+  ],
   "website": "https://astrome.co/",
   "hero": {
     "image": "/assets/founders/astrome-team.webp",
@@ -16,7 +20,7 @@
   },
   "lead": [
     "Neha Satak grew up in a village in Rajasthan. Prasad H L Bhat grew up in coastal Karnataka. When they started Astrome, Neha says, the motivation was to “solve a problem that is big for the people in the place we grew up”.",
-    "Before they launched, the founders ran a survey. More than two-thirds of the people they asked in rural and suburban areas did not have an internet connection. A decade later, the equipment Astrome designed for that problem has connected a village school to online classes, and the company counts the Indian Army, the Navy and BSNL among its clients."
+    "Before they launched, the founders ran a survey. More than two-thirds of the people they asked in rural and suburban areas did not have an internet connection. A decade later, the equipment Astrome designed for that problem has connected a village school to online classes. The company counts the Indian defence forces and various public and private enterprises among its clients, and IN-SPACe has selected it to help build India’s own satellite bus."
   ],
   "sections": [
     {
@@ -24,24 +28,60 @@
       "toc": "The founders",
       "blocks": [
         "Neha and Prasad met at IISc, working on the student satellite project AeroSat. Neha took a master’s in aerospace engineering there and went on to a PhD in aerospace. Prasad studied System Science and Automation, then Computer Science and Automation, at IISc, and in 2012 founded Streamoid Technologies, a startup applying AI to fashion retail.",
-        "Their paths split for a while. Then Prasad went looking for a new problem.",
-        { "quote": { "text": "During my days at my first startup, Streamoid Technologies, I was looking at newer problems to solve. I reconnected with Neha to discuss what we can solve from space,", "who": "Prasad H L Bhat, Co-founder, Chairman and CTO, Astrome", "source": "https://23in23.deccanherald.com/neha-satak-and-prasad-h-l-bhat", "sourceLabel": "Deccan Herald, DH Changemakers" } },
-        "They landed on connectivity, and formally founded Astrome Technologies in Bengaluru on 20 May 2015. Neha, as CEO, handles the business and its adoption by government and defence customers. Prasad, as Chairman and CTO, leads research and development.",
-        { "people": [
-          { "name": "Neha Satak", "role": "Co-founder and CEO", "photo": "/assets/founders/astrome-neha-satak.webp", "pos": "50% 30%" },
-          { "name": "Prasad H L Bhat", "role": "Co-founder, Chairman and CTO", "photo": "/assets/founders/astrome-prasad-bhat.webp", "pos": "50% 30%" }
-        ] }
+        "After that, Prasad went looking for a new problem.",
+        {
+          "quote": {
+            "text": "During my days at my first startup, Streamoid Technologies, I was looking at newer problems to solve. I reconnected with Neha to discuss what we can solve from space,",
+            "who": "Prasad H L Bhat, Co-founder, Chairman and CTO, Astrome",
+            "source": "https://23in23.deccanherald.com/neha-satak-and-prasad-h-l-bhat",
+            "sourceLabel": "Deccan Herald, DH Changemakers"
+          }
+        },
+        "They landed on connectivity, and formally founded Astrome Technologies in Bengaluru on 20 May 2015. Neha, as CEO, positions Astrome in India’s space-tech ecosystem and its next-generation connectivity for telecom, defence and beyond. Prasad, as Chairman and CTO, heads product development and the creation of new intellectual property, and shapes the company’s technology roadmap.",
+        {
+          "people": [
+            {
+              "name": "Neha Satak",
+              "role": "Co-founder and CEO",
+              "photo": "/assets/founders/astrome-neha-satak.webp",
+              "pos": "50% 30%"
+            },
+            {
+              "name": "Prasad H L Bhat",
+              "role": "Co-founder, Chairman and CTO",
+              "photo": "/assets/founders/astrome-prasad-bhat.webp",
+              "pos": "50% 30%"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "h2": "The first plan, and the turn.",
+      "toc": "The turn",
+      "blocks": [
+        "The founders’ first plan was a constellation of satellites in low Earth orbit, beaming high-capacity internet down to places that fibre would never reach. To make that work, they had to build radios that could move very large amounts of data and steer their beams electronically, with no moving parts.",
+        "Building a constellation takes years and a great deal of capital. The radio, though, was useful straight away. The same technology that would link satellites to the ground could link villages to each other. So Astrome brought it down to earth first.",
+        "It was a way to prove the core technology, earn revenue and win customers while the space opportunity matured, both for the company and for India’s private space sector."
       ]
     },
     {
       "h2": "The wireless equivalent of fibre.",
-      "toc": "The problem",
+      "toc": "The radio",
       "blocks": [
         "Neha describes the problem in plain terms: “the pipe carrying the data is not big enough. To increase the size of the pipe, one can deploy fibre everywhere, but fibre deployment is extremely expensive and takes a long time”.",
-        "The founders’ first plan was a constellation of satellites in low Earth orbit. The radio technology they developed turned out to be more immediately useful on the ground. It became GigaMesh, a multi-beam radio working in the E-band, at 71 to 76 and 81 to 86 GHz. It carries data from one point to many points, and realigns its beams electronically on its own. A single hub at a gram panchayat can connect several villages.",
-        { "quote": { "text": "This is like the wireless equivalent of fibre optic. You are able to achieve that kind of capacity by installing these devices. It does not require the grunt work of digging the trench,", "who": "Prasad H L Bhat, Co-founder, Chairman and CTO, Astrome", "source": "https://23in23.deccanherald.com/neha-satak-and-prasad-h-l-bhat", "sourceLabel": "Deccan Herald, DH Changemakers" } },
+        "Astrome’s GigaMesh is a multi-beam radio working in the E-band, at 71 to 76 and 81 to 86 GHz. It carries data from one point to many points and realigns its beams electronically, without anyone having to adjust it. A single hub at a gram panchayat can connect several villages.",
+        {
+          "quote": {
+            "text": "This is like the wireless equivalent of fibre optic. You are able to achieve that kind of capacity by installing these devices. It does not require the grunt work of digging the trench,",
+            "who": "Prasad H L Bhat, Co-founder, Chairman and CTO, Astrome",
+            "source": "https://23in23.deccanherald.com/neha-satak-and-prasad-h-l-bhat",
+            "sourceLabel": "Deccan Herald, DH Changemakers"
+          }
+        },
         "One GigaMesh network connected Sompura gram panchayat to Nidavanda village in rural Bengaluru district, which let the government school there run online classes. The company has also run pilots in a few Karnataka villages.",
-        "Building the hardware was its own challenge. “In the hardware industry, it takes a long cycle to design something and realise it. We need to fabricate it, test it, qualify it and then finally deploy it. While this was our initial challenge, we have been able to bring that cycle time down considerably,” Prasad says."
+        "Building the hardware was its own challenge. “In the hardware industry, it takes a long cycle to design something and realise it. We need to fabricate it, test it, qualify it and then finally deploy it. While this was our initial challenge, we have been able to bring that cycle time down considerably,” Prasad says.",
+        "That experience matters for what came next. Space hardware runs on the same cycle of design, fabricate, test and qualify, only with far less room for error. Years of working on GigaMesh gave Astrome the engineering discipline that space demands."
       ]
     },
     {
@@ -49,42 +89,167 @@
       "toc": "ARTPARK",
       "blocks": [
         "In September 2021, Astrome raised $3.4 million. The round was led by IAN Fund, Urania Ventures of Germany and Cognizant founder Lakshmi Narayanan, with Impact Collective of South Korea, ARTPARK and angel investors from the US. Astrome was also the first 5G startup selected by EvoNexus, an accelerator in San Diego sponsored by Qualcomm and Verizon.",
-        { "quote": { "text": "When we are trying to expand the scope of digital benefits, we must remember that there are 85 crore people in villages. Their biggest challenge is that they do not have access to connectivity,", "who": "Umakant Soni, then CEO, ARTPARK", "source": "https://23in23.deccanherald.com/neha-satak-and-prasad-h-l-bhat", "sourceLabel": "Deccan Herald, DH Changemakers" } },
+        {
+          "quote": {
+            "text": "When we are trying to expand the scope of digital benefits, we must remember that there are 85 crore people in villages. Their biggest challenge is that they do not have access to connectivity,",
+            "who": "Umakant Soni, then CEO, ARTPARK",
+            "source": "https://23in23.deccanherald.com/neha-satak-and-prasad-h-l-bhat",
+            "sourceLabel": "Deccan Herald, DH Changemakers"
+          }
+        },
         "Astrome was among the ARTPARK startups at India Mobile Congress 2024, alongside ARTPARK’s Centre of Excellence for Wired and Wireless Technologies."
       ]
     },
     {
-      "h2": "Ten years on, back to space.",
+      "h2": "Back to space.",
       "toc": "Back to space",
       "blocks": [
-        "In January 2025, Astrome raised $10 million, with follow-on investment from IAN Group, to scale GigaMesh, build new products and enter satellite communications. Later that year it won the India chapter of the Startup World Cup at India Mobile Congress 2025. In February 2026, IN-SPACe selected it as one of three companies to develop an indigenous Satellite Bus as a Service platform. The founders started out wanting to solve problems from space, and the company is now returning there.",
-        { "panel": { "title": "What Astrome builds", "items": [
-          ["GigaMesh", "Multi-beam E-band radio for fibre-like wireless backhaul, for 5G and broadband."],
-          ["GigaSat", "A flat-panel satellite terminal."],
-          ["OrbiThru", "A software-defined modem."],
-          ["Astream and AstraLink", "S, X and K-band satellite transceivers, and links between satellites."],
-          ["Satellite Bus as a Service", "A satellite platform, selected by IN-SPACe for development."]
-        ] } },
-        { "dates": [
-          ["20 May 2015", "Astrome Technologies founded in Bengaluru."],
-          ["September 2021", "Raised $3.4 million, with ARTPARK among the investors."],
-          ["By 2023", "GigaMesh connected Sompura gram panchayat to Nidavanda village."],
-          ["October 2024", "Showcased with ARTPARK at India Mobile Congress 2024."],
-          ["January 2025", "Raised $10 million to scale GigaMesh and enter satellite communications."],
-          ["October 2025", "Won the Startup World Cup India chapter at India Mobile Congress 2025."],
-          ["February 2026", "Selected by IN-SPACe to develop a Satellite Bus as a Service platform."]
-        ] }
+        "In January 2025, Astrome raised $10 million, with follow-on investment from IAN Group, to scale GigaMesh, build new products and enter satellite communications. Later that year it won the India chapter of the Startup World Cup at India Mobile Congress 2025. The company also says it received the Indigenous Solution Award at Aero India from the Raksha Mantri, India’s defence minister.",
+        "In February 2026, IN-SPACe selected Astrome as one of three companies to develop an indigenous Satellite Bus as a Service platform. In November 2026, Astrome signed an agreement with the Technology Development Board, under the Department of Science and Technology, for a ₹128.11 crore project under the Research, Development and Innovation (RDI) Fund. It will develop a sovereign, space-based, AI-enabled electronic intelligence (AI-ELINT) constellation for national security."
+      ]
+    },
+    {
+      "h2": "Why space is the future of connectivity.",
+      "toc": "Why space",
+      "blocks": [
+        "Ground networks, even wireless ones, eventually run out of reach. Mountains, islands, ships at sea, border posts and disaster zones are hard to serve from a tower. Satellites in low Earth orbit can cover all of them, with far lower delay than older satellites in high orbit. Around the world, connectivity is moving toward networks where satellites and ground systems work together, and India has opened its space sector to private companies to take part in that shift.",
+        "Astrome’s bet is that a company which already knows how to build high-capacity, electronically steered radios on the ground is well placed to build them for orbit. The founders started out wanting to solve problems from space. A decade of building on the ground has given them the technology and the track record to go back."
+      ]
+    },
+    {
+      "h2": "What Astrome builds.",
+      "toc": "The products",
+      "blocks": [
+        "Astrome’s portfolio now covers most of the communication chain, from a satellite in orbit to a user on the ground. The descriptions below are the company’s own.",
+        {
+          "panel": {
+            "title": "On the ground",
+            "items": [
+              [
+                "GigaMesh",
+                "E-band wireless backhaul. Astrome calls it the world’s first auto-aligning, multi-beam E-band radio: multi-gigabit capacity without laying fibre, at what it puts at a sixth of the deployment cost. The company says it is exported to and deployed in the Solomon Islands."
+              ],
+              [
+                "GigaSat",
+                "A low-profile, flat-panel satellite terminal. Its beam is steered by software, so vehicles and vessels stay connected on the move without mechanical tracking parts."
+              ],
+              [
+                "OrbiThru",
+                "A software-defined satellite modem with 1.3 Gbps throughput and user-configurable encryption, which works as a hub or a terminal. Astrome lists it as qualified to MIL-STD-461G."
+              ]
+            ]
+          }
+        },
+        {
+          "panel": {
+            "title": "In space",
+            "items": [
+              [
+                "Astream",
+                "S, X and K-band transceivers for small to large satellites. The company says it has delivered several production orders."
+              ],
+              [
+                "AstraLink",
+                "Links between satellites in the S, Ka and V bands, passing data between low and geostationary orbits without going through the ground."
+              ],
+              [
+                "SpaceNet",
+                "A software-defined, reconfigurable E-band payload for very high-capacity communication from space."
+              ],
+              [
+                "CubeInt",
+                "A multi-satellite signal intelligence network that uses signal processing and machine learning to detect, locate and analyse electromagnetic signals."
+              ],
+              [
+                "SBaaS",
+                "A modular 150 kg satellite bus for hosted payloads, selected by IN-SPACe. Astrome leads the consortium, with TakeMe2Space and Manastu Space."
+              ]
+            ]
+          }
+        },
+        {
+          "dates": [
+            [
+              "20 May 2015",
+              "Astrome Technologies founded in Bengaluru."
+            ],
+            [
+              "September 2021",
+              "Raised $3.4 million, with ARTPARK among the investors."
+            ],
+            [
+              "By 2023",
+              "GigaMesh connected Sompura gram panchayat to Nidavanda village."
+            ],
+            [
+              "October 2024",
+              "Showcased with ARTPARK at India Mobile Congress 2024."
+            ],
+            [
+              "January 2025",
+              "Raised $10 million to scale GigaMesh and enter satellite communications."
+            ],
+            [
+              "October 2025",
+              "Won the Startup World Cup India chapter at India Mobile Congress 2025."
+            ],
+            [
+              "February 2026",
+              "Selected by IN-SPACe to develop a Satellite Bus as a Service platform."
+            ],
+            [
+              "November 2026",
+              "Agreement with the Technology Development Board for the AI-ELINT satellite constellation."
+            ]
+          ]
+        }
       ]
     }
   ],
   "sources": [
-    ["Deccan Herald, DH Changemakers 23 in ’23: Neha Satak and Prasad H L Bhat (2023)", "https://23in23.deccanherald.com/neha-satak-and-prasad-h-l-bhat"],
-    ["EvoNexus, on Astrome’s $3.4 million round (September 2021)", "https://evonexus.org/evonexus-5g-deeptech-startup-astrome-raises-3-4-m-funding/"],
-    ["Entrepreneur India, on Astrome’s $10 million round (28 January 2025)", "https://india.entrepreneur.com/news-and-trends/astrome-gears-up-for-global-growth-with-usd-10-mn-funding/486211"],
-    ["OfficeChai, Astrome company profile", "https://officechai.com/startups/astrome-the-bengaluru-deeptech-startup-building-cutting-edge-wireless-solutions/"],
-    ["Astrome, team", "https://astrome.co/our-team/"],
-    ["Astrome, awards and recognitions", "https://astrome.co/awards-and-recognitions/"],
-    ["ARTPARK events, India Mobile Congress 2024", "https://www.artpark.in/events/india-mobile-congress-2024"],
-    ["Astrome", "https://astrome.co/"]
+    [
+      "Deccan Herald, DH Changemakers 23 in ’23: Neha Satak and Prasad H L Bhat (2023)",
+      "https://23in23.deccanherald.com/neha-satak-and-prasad-h-l-bhat"
+    ],
+    [
+      "EvoNexus, on Astrome’s $3.4 million round (September 2021)",
+      "https://evonexus.org/evonexus-5g-deeptech-startup-astrome-raises-3-4-m-funding/"
+    ],
+    [
+      "Entrepreneur India, on Astrome’s $10 million round (28 January 2025)",
+      "https://india.entrepreneur.com/news-and-trends/astrome-gears-up-for-global-growth-with-usd-10-mn-funding/486211"
+    ],
+    [
+      "OfficeChai, Astrome company profile",
+      "https://officechai.com/startups/astrome-the-bengaluru-deeptech-startup-building-cutting-edge-wireless-solutions/"
+    ],
+    [
+      "Astrome, team",
+      "https://astrome.co/our-team/"
+    ],
+    [
+      "Astrome, awards and recognitions",
+      "https://astrome.co/awards-and-recognitions/"
+    ],
+    [
+      "ARTPARK events, India Mobile Congress 2024",
+      "https://www.artpark.in/events/india-mobile-congress-2024"
+    ],
+    [
+      "The Policy Edge, on the ₹128.11 crore satellite project (November 2026)",
+      "https://www.policyedge.in/p/india-backs-128-crore-satellite-project-to-detect-electronic-signals-for-national-security"
+    ],
+    [
+      "Business Standard, IN-SPACe selects Astrome, Azista and Dhruva for satellite bus service (11 February 2026)",
+      "https://www.business-standard.com/industry/news/in-space-selects-astrome-azista-dhruva-for-satellite-bus-service-126021101187_1.html"
+    ],
+    [
+      "Founder’s updated story, December 2026",
+      ""
+    ],
+    [
+      "Astrome",
+      "https://astrome.co/"
+    ]
   ]
 }

@@ -69,10 +69,10 @@ people.leadership = people.leadership.map((p) => (/Sheela Prabhakar/.test(p.name
 // companies and Others is whatever fits none of the rest. Programme (TIR / VIP) is empty until the user supplies it.
 const DOMAINS = {
   'Advanced Manufacturing': ['twara-robotics', 'kinesthetiq', 'nextoar', 'flo-mobility', 'contrivation-labs', 'spacyphy', 'sakar-robotics', 'open-science-stack', 'scivision-ai', 'yaanendriya', 'acceleration-robotics', 'dexsent-robotics', 'uncharted-ai', 'strider-robotics'],
-  'Defence & Aerospace': ['comrado-aerospace', 'yaanendriya', 'algobotix', 'automind-dynamics', 'algofet', 'guerin-technologies', 'hyflex-mobility', 'vishvasys-aerospace', 'q-axis-motors', 'nxtqube', 'idle-robotics', 'a-thon'],
+  'Defence & Aerospace': ['comrado-aerospace', 'yaanendriya', 'algobotix', 'automind-dynamics', 'algofet', 'guerin-technologies', 'hyflex-mobility', 'vishvasys-aerospace', 'q-axis-motors', 'idle-robotics', 'a-thon'],
   'Space Tech': ['astrome', 'qosmic'],
   MedTech: ['strideaide', 'charukesi-health', 'floaid', 'venomics-ai', 'open-science-stack', 'udot'],
-  Others: ['zenteiq', 'rootsgoods', 'edgeverse', 'arborum-labs'],
+  Others: ['zenteiq', 'rootsgoods', 'edgeverse', 'arborum-labs', 'nxtqube'],
 };
 const DOMAIN_LIST = Object.keys(DOMAINS);
 const domainsOf = (slug) => DOMAIN_LIST.filter((d) => DOMAINS[d].includes(slug));
@@ -83,7 +83,7 @@ const ADDED = [
   // Founder review (Prof. Kartik Sunagar, 5 Nov 2026): this text and their new logo.
   { slug: 'venomics-ai', name: 'Venomics AI', oneLiner: 'Venoms to Drugs. From Nature’s Deadliest Secrets to Humanity’s Next Medicine.', website: 'https://venomics.ai' },
   // Founder review (JK Shrenivass, Arborum, 11 Nov 2026): description, logo and website as they sent them.
-  { slug: 'arborum-labs', name: 'Arborum Labs', oneLiner: 'Arborum builds world models that understand and anticipate the behaviour of complex infrastructure networks for critical decisions.', website: 'https://arborum.ai/' },
+  { slug: 'arborum-labs', name: 'Arborum Labs', oneLiner: 'World Model for Complex Networks. Arborum builds world models that understand and anticipate the behaviour of complex infrastructure networks for critical decisions.', website: 'https://arborum.ai/' },
 ];
 // One-liners exactly as on artpark.in, with scrape artefacts cleaned.
 const ONE_LINER_FIX = {
@@ -98,10 +98,10 @@ const ONE_LINER_FIX = {
   'contrivation-labs': 'Post-harvest automation solutions for agritech.',
   'dexsent-robotics': 'Building robots that sense, decide and act with purpose.',
   'flo-mobility': 'Autonomous mobile robots (AMRs) for construction.',
-  floaid: 'Artificial heart pumps that integrate AI and ML.',
+  floaid: 'Catheter heart pump and heart-lung machine, designed, built and tested in India.', // founder's story, Nov 2026
   'guerin-technologies': 'Compact, lightweight composite antennas for defence and aerospace.',
   kinesthetiq: 'Integrates AI with physics-based modelling to transform manufacturing and scientific discovery.',
-  nxtqube: 'Indigenous drone infrastructure.',
+  nxtqube: 'Drone Agents: autonomous, pilotless drone tasks from universal docking stations.', // founder review, Nov 2026 (no defence uses)
   rootsgoods: 'Bioinformatics and AI-based SaaS platform.',
   'sakar-robotics': 'Robots for end-to-end wall finishing in construction.',
   'strider-robotics': 'Agile quadruped robots.',
@@ -111,7 +111,7 @@ const ONE_LINER_FIX = {
   zenteiq: 'Dhīr foundation models and scientific machine learning for engineering R&D.', // founder's story, Nov 2026
   astrome: 'Millimetre-wave wireless communication technology.',
 };
-const NAME_FIX = { qosmic: 'QOSMIC' };
+const NAME_FIX = { qosmic: 'QOSMIC', zenteiq: 'ZenteiQ' };
 // Websites the old site did not list, found 2026-11-21: Contrivation Labs' own page (linked from its LinkedIn company
 // page; contrivationlabs.com is parked).
 const WEBSITE_FIX = { 'contrivation-labs': 'https://contrivation-labs.github.io/contrivationlabs.github.io/' };

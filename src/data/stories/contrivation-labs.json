@@ -3,58 +3,167 @@
   "company": "Contrivation Labs",
   "tag": "FOUNDER STORY",
   "kicker": "Post-harvest automation",
-  "title": "Taking the stem off a chilli.",
-  "standfirst": "Ramesh Rao, Shruti Rao and Vijay Iyer co-founded Contrivation Labs in Bengaluru in 2019 to automate harvest and post-harvest work. Their machine takes on a small, slow job that still depends on human hands: pulling the stem from each dried chilli.",
-  "meta": ["ARTPARK Stories", "About 3 min read", "Contrivation Labs, Bengaluru"],
+  "title": "Removing the stem and calyx from a red chilli.",
+  "standfirst": "Ramesh Rao, Shruti Rao and Vijay Iyer co-founded Contrivation Labs in Bengaluru in 2019 to bring automation to the post-harvest side of agriculture. Their first product, registered as Calyxtract, is designed to separate the stem and calyx from dried red chilli pods.",
+  "meta": [
+    "ARTPARK Stories",
+    "About 3 min read",
+    "Contrivation Labs, Bengaluru"
+  ],
   "website": "https://contrivation-labs.github.io/contrivationlabs.github.io/",
   "hero": {
-    "image": "/assets/site/fabrication.webp",
-    "alt": "Engineers working on a fabricated panel in a workshop",
+    "image": "/assets/founders/contrivation-labs-chilli-shed.webp",
+    "alt": "Two views of a large open shed where women in saris sit and stand among heaps of dried red chillies and jute sacks",
     "pos": "50% 50%",
-    "ratio": "16/9",
-    "caption": "Fabrication work in an ARTPARK workshop. ARTPARK photograph, not of Contrivation Labs."
+    "ratio": "2/1",
+    "caption": "Dried red chillies in a processing shed, where the stems are removed by hand. Photographs from Contrivation Labs."
   },
   "lead": [
-    "After red chillies are harvested and dried, the stem and calyx have to come off each pod. It is still largely done by hand. Labour is short and costly, which limits how much a processor can handle, and the workers are exposed to chilli fumes, seeds and pods.",
-    "The step matters. Destemmed chilli fetches a higher price and stores longer, because it is less prone to fungal attack. Contrivation Labs was set up to do it by machine."
+    "De-stemming red chillies today is highly manual and labour-intensive, and most of the people who do it are women. The work is also hazardous: it brings respiratory problems and irritates the throat and skin.",
+    "Contrivation Labs set out to give that job to a machine."
   ],
   "sections": [
     {
-      "h2": "Pull, don’t cut.",
+      "h2": "Pluck, not cut.",
       "toc": "The machine",
       "blocks": [
-        "The company’s system, registered as Calyxtract, separates the calyx and stem from each chilli pod without damaging it. Instead of shearing the stem off, it uses image processing and control algorithms to orient each chilli and copy the pulling motion a person would use.",
-        { "panel": { "title": "Design targets, as stated in 2021", "items": [
-          ["Throughput", "36 chillies a second, up to 129,600 an hour, or about 100 kg an hour."],
-          ["Chilli length", "Up to 150 mm."]
-        ] } },
-        "Those figures come from Ramesh Rao’s entry in the 2021 Create the Future design contest. They are design targets, not measured results.",
-        { "quote": { "text": "Our Ideas germinate to find solutions for the Indian Farmer and Agriculture Eco-system but are equally suited for Global Markets. The vision is to build solutions that “eliminate” issues/bottlenecks in an eco-system rather than “shifting” them in the eco-system", "who": "Ramesh Rao, Co-founder, Contrivation Labs", "source": "https://contest.techbriefs.com/2021/entries/manufacturing-robotics-automation/11283", "sourceLabel": "Create the Future Design Contest 2021" } }
+        "Calyxtract is a touchless, automated system that removes the stem and calyx. It uses image processing, control algorithms and its own design methodology to separate the chillies, orient each one, and pluck off the stem and calyx individually.",
+        "The process mimics how a person would do it by hand, but in a safe, non-hazardous working environment."
+      ]
+    },
+    {
+      "h2": "The value Calyxtract brings.",
+      "toc": "The value",
+      "blocks": [
+        {
+          "panel": {
+            "title": "What the company estimates",
+            "items": [
+              [
+                "Throughput",
+                "About 50 to 70 kg of chillies de-stemmed an hour."
+              ],
+              [
+                "Cost",
+                "Operating costs lower by at least 30%."
+              ],
+              [
+                "Power and safety",
+                "Low power use, and a safe working environment."
+              ]
+            ]
+          }
+        },
+        "De-stemmed chillies fetch a higher price in the market and have a longer shelf life. The company says the process also significantly improves the quality and pungency of the chillies that the food processing industry and exporters need.",
+        {
+          "quote": {
+            "text": "Our Ideas germinate to find solutions for the Indian Farmer and Agriculture Eco-system but are equally suited for Global Markets. The vision is to build solutions that “eliminate” issues/bottlenecks in an eco-system rather than “shifting” them in the eco-system",
+            "who": "Ramesh Rao, Co-founder, Contrivation Labs",
+            "source": "https://contest.techbriefs.com/2021/entries/manufacturing-robotics-automation/11283",
+            "sourceLabel": "Create the Future Design Contest 2021"
+          }
+        }
       ]
     },
     {
       "h2": "Through the incubators.",
       "toc": "The journey",
       "blocks": [
-        "The company was incorporated in February 2019 to build automation for harvest and post-harvest produce. It has since moved through several agricultural and technology incubators and grant programmes. Contrivation Labs is part of ARTPARK’s startup portfolio.",
-        { "dates": [
-          ["February 2019", "Incorporated in Bengaluru."],
-          ["December 2019", "Advisors on board; proof of concept completed for the chilli pod separation product."],
-          ["June 2020", "Selected for the UPJA 2020 incubation programme at Pusa Krishi Incubator, ICAR-IARI, New Delhi."],
-          ["March 2021", "Received a BIRAC BIG grant, incubated at a-IDEA, ICAR-NAARM, Hyderabad."],
-          ["March 2022", "Selected for the IDEA2PoC grant under Elevate 2021, Karnataka Startup Policy."]
-        ] },
-        { "people": [
-          { "name": "Ramesh Rao", "role": "Co-founder and Director" },
-          { "name": "Shruti Rao", "role": "Co-founder" },
-          { "name": "Vijay Iyer", "role": "Co-founder" }
-        ] }
+        "Contrivation Labs is part of ARTPARK’s startup portfolio. Research and educational institutions have backed its technology and design with grants, awards and investment.",
+        {
+          "panel": {
+            "title": "Grants, awards and investment",
+            "items": [
+              [
+                "ARTPARK @ IISc",
+                "Investment."
+              ],
+              [
+                "BIRAC BIG",
+                "Grant. Department of Biotechnology, Government of India."
+              ],
+              [
+                "Pusa Krishi",
+                "Grant. RAFTAAR, Ministry of Agriculture and Farmers Welfare, Government of India."
+              ],
+              [
+                "Elevate",
+                "Award and grant. Startup Karnataka, Government of Karnataka."
+              ],
+              [
+                "NIDHI",
+                "Award and grant. Department of Science and Technology, Government of India."
+              ],
+              [
+                "C-CAMP",
+                "Investment, and an award and grant through NBEC 2025. Centre for Cellular and Molecular Platforms."
+              ],
+              [
+                "IIM Lucknow Enterprise Incubation Centre",
+                "Investment."
+              ]
+            ]
+          }
+        },
+        {
+          "dates": [
+            [
+              "February 2019",
+              "Incorporated in Bengaluru."
+            ],
+            [
+              "December 2019",
+              "Advisors on board; proof of concept completed for the chilli pod separation product."
+            ],
+            [
+              "June 2020",
+              "Selected for the UPJA 2020 incubation programme at Pusa Krishi Incubator, ICAR-IARI, New Delhi."
+            ],
+            [
+              "March 2021",
+              "Received a BIRAC BIG grant, incubated at a-IDEA, ICAR-NAARM, Hyderabad."
+            ],
+            [
+              "March 2022",
+              "Selected for the IDEA2PoC grant under Elevate 2021, Karnataka Startup Policy."
+            ]
+          ]
+        },
+        {
+          "people": [
+            {
+              "name": "Ramesh Rao",
+              "role": "Co-founder and Director"
+            },
+            {
+              "name": "Shruti Rao",
+              "role": "Co-founder and Director"
+            },
+            {
+              "name": "Vijay Iyer",
+              "role": "Co-founder and Director"
+            }
+          ]
+        }
       ]
     }
   ],
   "sources": [
-    ["YourStory, Contrivation Labs company profile", "https://yourstory.com/companies/contrivation-labs-pvt-ltd"],
-    ["Create the Future Design Contest 2021, chilli destemming entry by Ramesh Rao", "https://contest.techbriefs.com/2021/entries/manufacturing-robotics-automation/11283"],
-    ["ARTPARK, startup portfolio", "https://www.artpark.in/startups-overview"]
+    [
+      "YourStory, Contrivation Labs company profile",
+      "https://yourstory.com/companies/contrivation-labs-pvt-ltd"
+    ],
+    [
+      "Create the Future Design Contest 2021, chilli destemming entry by Ramesh Rao",
+      "https://contest.techbriefs.com/2021/entries/manufacturing-robotics-automation/11283"
+    ],
+    [
+      "Founder’s updated story, November 2026",
+      ""
+    ],
+    [
+      "ARTPARK, startup portfolio",
+      "https://www.artpark.in/startups-overview"
+    ]
   ]
 }
