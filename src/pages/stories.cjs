@@ -105,8 +105,8 @@ const THEME = {
 };
 const DEF = { panel: { bg: 'var(--artblack)', ink: 'rgba(255,255,255,0.78)', rule: 'rgba(255,255,255,0.18)' }, bg: 'var(--artblack)', kick: 'rgba(255,255,255,0.7)', h1: 'clamp(44px,7vw,88px);line-height:1.02', w: 980, lede: 'rgba(255,255,255,0.86)', meta: 'rgba(255,255,255,0.6)' };
 const SERIES = new Set(['algofet', 'qosmic', 'vaani']);
-// The founder asked to review the story first (2026-11-16, notes/pending-decisions.md).
-const AWAITING_APPROVAL = new Set(['acceleration-robotics']);
+// Slugs whose founder must approve first: nothing links to them. Empty since Acceleration Robotics went live (user, 2026-12-26).
+const AWAITING_APPROVAL = new Set([]);
 // His story endings: "Next in the series" card (Story 01 → 02 ARTBlue, 02 → 03 violet, 03 → "After the series" black).
 // Founder stories use the same card, ARTBlue, pointing to the next founder story.
 const nextCard = (s) => {

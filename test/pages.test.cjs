@@ -248,7 +248,8 @@ test('manager changes of 2026-11-19: countdown on both public sites, merged page
   // First matching rule for a host, as Vercel applies them.
   const countdown = (host, p) => { const r = v.filter((x) => x.has && x.has[0].value === host).find((x) => new RegExp('^/(?:' + x.source.match(/^\/:path\((.*)\)$/)[1] + ')$').test(p)); return r ? r.destination : null; }; // alternatives grouped, as path-to-regexp does
   for (const host of ['artpark.in', 'www.artpark.in', 'artparkin.vercel.app']) {
-    assert.equal(countdown(host, '/stories/acceleration-robotics'), '/work-in-progress', host);
+    // User (2026-12-26): the Acceleration Robotics story is live.
+    assert.equal(countdown(host, '/stories/acceleration-robotics'), null, host);
     // User (2026-12-10): Tenders are live (all closed), no countdown. Sign in goes to the live portal.
     assert.equal(countdown(host, '/tenders'), null, host);
     // User (2026-12-12): Careers lives at www.artpark.in/careers (proxied to the careers app), not careers.artpark.in.
