@@ -121,7 +121,9 @@
             },
             {
               "name": "Prof. Bharadwaj Amrutur",
-              "role": "Robotics and AI advisor"
+              "role": "Robotics and AI advisor",
+              "photo": "/assets/recovered/portrait-prof-bharadwaj-amrutur-1.webp",
+              "pos": "50% 20%"
             },
             {
               "name": "Ankur Agarwal",

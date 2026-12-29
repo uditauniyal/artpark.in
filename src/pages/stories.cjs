@@ -80,13 +80,12 @@ ${p.items.map(([h, t]) => `          <div style="padding:14px 0;border-top:1px s
         </div>
       </div>`;
 
-// Every card in a grid looks the same: when some people have a photo and others do not, the ones without get an
-// initials tile of the same size (user, 2026-11-16: mixed grids looked broken). Grids with no photos stay text-only.
-const initials = (n) => n.replace(/^(Prof|Dr|Mr|Ms|Mrs)\.?\s+/i, '').split(/\s+/).filter((w) => /^[A-Za-z]/.test(w)).map((w) => w[0]).filter((c, i, a) => i === 0 || i === a.length - 1).join('').toUpperCase();
-const monogram = (p) => `<div aria-hidden="true" style="position:relative;width:100%;aspect-ratio:4/5;background:var(--artlight);display:flex;align-items:center;justify-content:center"><span style="font-family:var(--font-display);font-weight:700;font-size:clamp(28px,3vw,40px);color:var(--artblue);letter-spacing:0.04em">${esc(initials(p.name))}</span></div>`;
-const people = (list) => { const anyPhoto = list.some((p) => p.photo); return `      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:20px 16px;margin:8px 0 16px">
-${list.map((p) => `        <div style="display:flex;flex-direction:column;gap:10px">${p.photo ? `<div style="position:relative;width:100%;aspect-ratio:4/5;background:var(--paper-soft);overflow:hidden"><img src="${p.photo}" alt="${esc(p.name)}" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:${p.pos || '50% 25%'};display:block"></div>` : anyPhoto ? monogram(p) : ''}<div><div style="font-family:var(--font-display);font-weight:700;font-size:16px;line-height:1.3">${esc(p.name)}</div><div style="font-size:13.5px;line-height:1.45;color:var(--ink-dim);margin-top:2px">${esc(p.role)}</div></div></div>`).join('\n')}
-      </div>`; };
+// Portraits first; people without a photo follow in their own row, name and role only (user, 2026-12-29: no initials
+// tiles). Two rows, so a grid never mixes photos and gaps (user, 2026-11-16: mixed grids looked broken).
+const person = (p) => `        <div style="display:flex;flex-direction:column;gap:10px">${p.photo ? `<div style="position:relative;width:100%;aspect-ratio:4/5;background:var(--paper-soft);overflow:hidden"><img src="${p.photo}" alt="${esc(p.name)}" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:${p.pos || '50% 25%'};display:block"></div>` : ''}<div><div style="font-family:var(--font-display);font-weight:700;font-size:16px;line-height:1.3">${esc(p.name)}</div><div style="font-size:13.5px;line-height:1.45;color:var(--ink-dim);margin-top:2px">${esc(p.role)}</div></div></div>`;
+const people = (list) => [list.filter((p) => p.photo), list.filter((p) => !p.photo)].filter((row) => row.length).map((row) => `      <div data-people style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:20px 16px;margin:8px 0 16px">
+${row.map(person).join('\n')}
+      </div>`).join('\n');
 
 const block = (b) => {
   if (typeof b === 'string') return `      <p>${md(b)}</p>`;

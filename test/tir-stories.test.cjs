@@ -59,6 +59,24 @@ test('story pages do not show registries, presentations, PDFs or review notes as
   }
 });
 
+// User (2026-12-29): people without a photo show as name and role in their own row, never as an initials tile.
+test('story team rows never mix photos with missing ones', () => {
+  const dir = path.join(ROOT, 'dist', 'stories');
+  let rows = 0;
+  for (const slug of fs.readdirSync(dir)) {
+    const f = path.join(dir, slug, 'index.html');
+    if (!fs.existsSync(f)) continue;
+    for (const row of fs.readFileSync(f, 'utf8').split('<div data-people').slice(1).map((x) => x.split('\n      </div>')[0])) {
+      rows++;
+      const cards = row.split('flex-direction:column;gap:10px').length - 1, photos = row.split('<img ').length - 1;
+      assert.ok(cards > 0 && (photos === 0 || photos === cards), `${slug}: ${photos} photos for ${cards} people`);
+      assert.doesNotMatch(row, /aria-hidden/, slug);
+    }
+  }
+  assert.ok(rows > 30, 'team rows found');
+  assert.match(fs.readFileSync(path.join(dir, 'open-science-stack', 'index.html'), 'utf8'), /<img [^>]*alt="Prof\. Bharadwaj Amrutur"/);
+});
+
 test('a TIR story with no hero or on hold is skipped without breaking the build', () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'tir-'));
   const base = read(path.join(TIR_DIR, 'adwiser.json'));
