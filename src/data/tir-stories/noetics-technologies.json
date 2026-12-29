@@ -27,6 +27,14 @@
       "blocks": [
         "The company calls the result a sovereign, self-learning brain for the organisation. On top of it, it offers three applications.",
         {
+          "figure": {
+            "image": "/assets/tir/noetics-technologies-model.webp",
+            "alt": "A network of linked points labelled departments, employees, inventory, purchase orders and suppliers",
+            "ratio": "1330/790",
+            "caption": "Part of an organisation model in the Noetics platform. Image from Noetics Technologies."
+          }
+        },
+        {
           "panel": {
             "title": "Applications",
             "items": [
@@ -78,11 +86,13 @@
           "people": [
             {
               "name": "Dr. Abhay Aradhya",
-              "role": "Founder and CEO"
+              "role": "Founder and CEO",
+              "photo": "/assets/tir/people/noetics-technologies-abhay-aradhya.webp"
             },
             {
               "name": "Soumyadeep Bhadra",
-              "role": "Co-founder and CBO"
+              "role": "Co-founder and CBO",
+              "photo": "/assets/tir/people/noetics-technologies-soumyadeep-bhadra.webp"
             }
           ]
         }

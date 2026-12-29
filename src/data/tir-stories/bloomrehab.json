@@ -44,6 +44,15 @@
             ]
           }
         },
+        {
+          "figure": {
+            "image": "/assets/tir/bloomrehab-therabot.webp",
+            "alt": "The Therabot, a robotic arm on a wheeled stand",
+            "ratio": "3/4",
+            "maxW": 460,
+            "caption": "The Therabot, the company’s portable rehabilitation robot. Photograph from Anthera Dynamics."
+          }
+        },
         "The next version is designed to weigh 16 to 17 kg and stand 70 cm tall: small enough, the team says, to carry on a scooter."
       ]
     },
@@ -57,15 +66,18 @@
           "people": [
             {
               "name": "Prashanth Jonna",
-              "role": "Founder and CEO"
+              "role": "Founder and CEO",
+              "photo": "/assets/tir/people/bloomrehab-prashanth-jonna.webp"
             },
             {
               "name": "Ankit Ojha",
-              "role": "Lead Mechanical Engineer"
+              "role": "Lead Mechanical Engineer",
+              "photo": "/assets/tir/people/bloomrehab-ankit-ojha.webp"
             },
             {
               "name": "Sreenivas Palem",
-              "role": "Embedded Engineer"
+              "role": "Embedded Engineer",
+              "photo": "/assets/tir/people/bloomrehab-sreenivas-palem.webp"
             },
             {
               "name": "Vishvek Methwani",

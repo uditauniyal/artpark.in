@@ -35,6 +35,15 @@
       "blocks": [
         "SUTRA is built in five layers, each of which can be deployed on its own. A factory can start by collecting machine data and switch on closed-loop control when it is ready.",
         {
+          "figure": {
+            "image": "/assets/tir/sutra-layers.webp",
+            "alt": "A diagram of five layers, from machines on the shop floor up to closed-loop action",
+            "ratio": "800/916",
+            "maxW": 560,
+            "caption": "The five layers of SUTRA. Diagram from the SUTRA team."
+          }
+        },
+        {
           "panel": {
             "title": "The five layers",
             "items": [
@@ -74,11 +83,13 @@
           "people": [
             {
               "name": "Harshit Kadam",
-              "role": "Lead"
+              "role": "Lead",
+              "photo": "/assets/tir/people/sutra-harshit-kadam.webp"
             },
             {
               "name": "Dr. Sachin Karadgi",
-              "role": "Co-lead"
+              "role": "Co-lead",
+              "photo": "/assets/tir/people/sutra-sachin-karadgi.webp"
             }
           ]
         }

@@ -1,0 +1,210 @@
+{
+  "_note": "TIR 2026 founder portraits and product pictures from \"TIR Cohort 2026 One Pager.pptx\" (sent by Akshay, 29 December 2026). \"from\" is the picture number inside the deck (ppt/media/imageN). Cropped with Pillow, not tools/images.cjs, so they are listed under \"composites\". Too small to use: Ometaura (39), Natheon (41), ADWISER (49).",
+  "images": [],
+  "composites": [
+    {
+      "out": "tir/people/xspecies-ai-srikanth-vidapanakal.webp",
+      "from": "image3"
+    },
+    {
+      "out": "tir/people/xspecies-ai-midhun-sreekumar.webp",
+      "from": "image4"
+    },
+    {
+      "out": "tir/people/noetics-technologies-abhay-aradhya.webp",
+      "from": "image6"
+    },
+    {
+      "out": "tir/people/noetics-technologies-soumyadeep-bhadra.webp",
+      "from": "image7"
+    },
+    {
+      "out": "tir/people/kodeus-murali-reddy.webp",
+      "from": "image9"
+    },
+    {
+      "out": "tir/people/kodeus-sooryah-pokkali.webp",
+      "from": "image10"
+    },
+    {
+      "out": "tir/people/kodeus-vamsi-reddy.webp",
+      "from": "image11"
+    },
+    {
+      "out": "tir/people/gahan-ai-pallab-maji.webp",
+      "from": "image13"
+    },
+    {
+      "out": "tir/people/gahan-ai-sohini-hazra.webp",
+      "from": "image14"
+    },
+    {
+      "out": "tir/people/blueforge-robotics-shivam-panwar.webp",
+      "from": "image16"
+    },
+    {
+      "out": "tir/people/blueforge-robotics-avinash-mishra.webp",
+      "from": "image17"
+    },
+    {
+      "out": "tir/people/blueforge-robotics-sangam-sahu.webp",
+      "from": "image18"
+    },
+    {
+      "out": "tir/people/bloomrehab-prashanth-jonna.webp",
+      "from": "image20"
+    },
+    {
+      "out": "tir/people/bloomrehab-ankit-ojha.webp",
+      "from": "image21"
+    },
+    {
+      "out": "tir/people/bloomrehab-sreenivas-palem.webp",
+      "from": "image22"
+    },
+    {
+      "out": "tir/people/rosa-tech-rohit-anand.webp",
+      "from": "image24"
+    },
+    {
+      "out": "tir/people/rosa-tech-saket-anand.webp",
+      "from": "image25"
+    },
+    {
+      "out": "tir/people/rosa-tech-charu-srivastava.webp",
+      "from": "image26"
+    },
+    {
+      "out": "tir/people/heed-ratheesh-yogananda.webp",
+      "from": "image27"
+    },
+    {
+      "out": "tir/people/heed-guru-prasad.webp",
+      "from": "image28"
+    },
+    {
+      "out": "tir/people/hardstone-electric-bharat-suji.webp",
+      "from": "image32"
+    },
+    {
+      "out": "tir/people/axd-mihir-deshmukh.webp",
+      "from": "image34"
+    },
+    {
+      "out": "tir/people/axd-maithili-deshmukh.webp",
+      "from": "image35"
+    },
+    {
+      "out": "tir/people/sutra-harshit-kadam.webp",
+      "from": "image37"
+    },
+    {
+      "out": "tir/people/sutra-sachin-karadgi.webp",
+      "from": "image38"
+    },
+    {
+      "out": "tir/people/ometaura-ai-abhishek-gupta.webp",
+      "from": "image40"
+    },
+    {
+      "out": "tir/people/natheon-katyayanee-sharma.webp",
+      "from": "image42"
+    },
+    {
+      "out": "tir/people/natheon-amit-goyal.webp",
+      "from": "image43"
+    },
+    {
+      "out": "tir/people/foucault-anurag-raghuvanshi.webp",
+      "from": "image45"
+    },
+    {
+      "out": "tir/people/dunlevon-ramprakash-sekhar.webp",
+      "from": "image47"
+    },
+    {
+      "out": "tir/people/dunlevon-ranjithkumar-saravanan.webp",
+      "from": "image48"
+    },
+    {
+      "out": "tir/people/adwiser-shivam-vatsa.webp",
+      "from": "image50"
+    },
+    {
+      "out": "tir/people/adwiser-anurag-kumar.webp",
+      "from": "image51"
+    },
+    {
+      "out": "tir/people/adwiser-joy-kuri.webp",
+      "from": "image52"
+    },
+    {
+      "out": "tir/people/versor-robotics-vidhya-sagar.webp",
+      "from": "image54"
+    },
+    {
+      "out": "tir/people/versor-robotics-viboosithasri.webp",
+      "from": "image55"
+    },
+    {
+      "out": "tir/people/viscotrack-saravanakumar.webp",
+      "from": "image59"
+    },
+    {
+      "out": "tir/xspecies-ai-photo.webp",
+      "from": "image2"
+    },
+    {
+      "out": "tir/gahan-ai-photo.webp",
+      "from": "image12"
+    },
+    {
+      "out": "tir/rosa-tech-photo.webp",
+      "from": "image23"
+    },
+    {
+      "out": "tir/viscotrack-photo.webp",
+      "from": "image58"
+    },
+    {
+      "out": "tir/heed-photo.webp",
+      "from": "image29+30"
+    },
+    {
+      "out": "tir/axd-futurefix.webp",
+      "from": "image33"
+    },
+    {
+      "out": "tir/bloomrehab-therabot.webp",
+      "from": "image19"
+    },
+    {
+      "out": "tir/versor-robotics-cmr200.webp",
+      "from": "image53"
+    },
+    {
+      "out": "tir/blueforge-robotics-rovers.webp",
+      "from": "image15"
+    },
+    {
+      "out": "tir/noetics-technologies-model.webp",
+      "from": "image5"
+    },
+    {
+      "out": "tir/kodeus-runtime.webp",
+      "from": "image8"
+    },
+    {
+      "out": "tir/sutra-layers.webp",
+      "from": "image36"
+    },
+    {
+      "out": "tir/foucault-pnt.webp",
+      "from": "image44"
+    },
+    {
+      "out": "tir/dunlevon-aswp.webp",
+      "from": "image46"
+    }
+  ]
+}

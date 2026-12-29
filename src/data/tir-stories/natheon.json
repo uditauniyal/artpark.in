@@ -68,11 +68,13 @@
           "people": [
             {
               "name": "Dr. Katyayanee Sharma",
-              "role": "Innovation Lead"
+              "role": "Innovation Lead",
+              "photo": "/assets/tir/people/natheon-katyayanee-sharma.webp"
             },
             {
               "name": "Dr. Amit Goyal",
-              "role": "Faculty Advisor, AIIMS Jodhpur"
+              "role": "Faculty Advisor, AIIMS Jodhpur",
+              "photo": "/assets/tir/people/natheon-amit-goyal.webp"
             },
             {
               "name": "Dr. Ajay Agarwal",

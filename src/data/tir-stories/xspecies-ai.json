@@ -81,11 +81,13 @@
           "people": [
             {
               "name": "Srikanth Vidapanakal",
-              "role": "Co-founder and CEO"
+              "role": "Co-founder and CEO",
+              "photo": "/assets/tir/people/xspecies-ai-srikanth-vidapanakal.webp"
             },
             {
               "name": "Dr. Midhun Sreekumar",
-              "role": "Co-founder and CTO"
+              "role": "Co-founder and CTO",
+              "photo": "/assets/tir/people/xspecies-ai-midhun-sreekumar.webp"
             }
           ]
         }

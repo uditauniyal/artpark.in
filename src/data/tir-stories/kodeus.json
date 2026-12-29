@@ -28,6 +28,15 @@
         "A team describes the agent it needs in plain language. Kodeus builds it from any model and any tool, including tools connected through MCP, and runs it inside the customer’s own virtual private cloud (VPC).",
         "The company’s runtime is the part that stays in charge while the agent works. Agents run inside the customer’s VPC with per-user credentials, policy checks before they act and human approval where it is needed. Every run is traced.",
         {
+          "figure": {
+            "image": "/assets/tir/kodeus-runtime.webp",
+            "alt": "A diagram of agents running on the Kodeus runtime inside the customer’s own cloud",
+            "ratio": "553/600",
+            "maxW": 500,
+            "caption": "Agents running on the Kodeus runtime, inside the customer’s own cloud. Diagram from Kodeus."
+          }
+        },
+        {
           "panel": {
             "title": "How Kodeus runs an agent",
             "items": [
@@ -68,15 +77,18 @@
           "people": [
             {
               "name": "Murali Reddy",
-              "role": "CEO"
+              "role": "CEO",
+              "photo": "/assets/tir/people/kodeus-murali-reddy.webp"
             },
             {
               "name": "Sooryah Pokkali",
-              "role": "CBO"
+              "role": "CBO",
+              "photo": "/assets/tir/people/kodeus-sooryah-pokkali.webp"
             },
             {
               "name": "Vamsi Reddy",
-              "role": "Engineering Head"
+              "role": "Engineering Head",
+              "photo": "/assets/tir/people/kodeus-vamsi-reddy.webp"
             }
           ]
         }

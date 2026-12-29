@@ -67,7 +67,16 @@
       "h2": "The whole stack, owned.",
       "toc": "The platform",
       "blocks": [
-        "The product sits on Dunlevon ASWP, its Automotive Software Platform. ASWP covers the layers beneath the driving application: middleware for communication, time synchronisation, diagnostics, security and AI inference; the operating system, on QNX or Linux; and hardware support such as secure boot. The middleware is portable across automotive chips."
+        "The product sits on Dunlevon ASWP, its Automotive Software Platform. ASWP covers the layers beneath the driving application: middleware for communication, time synchronisation, diagnostics, security and AI inference; the operating system, on QNX or Linux; and hardware support such as secure boot. The middleware is portable across automotive chips.",
+        {
+          "figure": {
+            "image": "/assets/tir/dunlevon-aswp.webp",
+            "alt": "A diagram of the software stack: driving application, middleware, operating system and hardware",
+            "ratio": "470/698",
+            "maxW": 420,
+            "caption": "The Dunlevon ASWP software stack. Diagram from Dunlevon."
+          }
+        }
       ]
     },
     {
@@ -80,11 +89,13 @@
           "people": [
             {
               "name": "RamPrakash Sekhar",
-              "role": "Co-founder & CEO"
+              "role": "Co-founder & CEO",
+              "photo": "/assets/tir/people/dunlevon-ramprakash-sekhar.webp"
             },
             {
               "name": "RanjithKumar Saravanan",
-              "role": "Co-founder & CTO"
+              "role": "Co-founder & CTO",
+              "photo": "/assets/tir/people/dunlevon-ranjithkumar-saravanan.webp"
             },
             {
               "name": "Srinivasan",

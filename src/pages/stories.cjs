@@ -59,7 +59,7 @@ const reading = (s) => (s.sources || []).filter(([, url]) => isArticle(url, s.we
 // Inline markup allowed in story text: **bold**, _italic_. Everything else is escaped.
 const md = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/(^|\W)_(.+?)_(?=\W|$)/g, '$1<i>$2</i>');
 
-const fig = (f) => `      <figure style="margin:16px 0;display:flex;flex-direction:column;gap:10px">
+const fig = (f) => `      <figure style="margin:16px 0;display:flex;flex-direction:column;gap:10px${f.maxW ? `;max-width:${f.maxW}px` : ''}">
         <div style="position:relative;width:100%;aspect-ratio:${f.ratio || '3/2'};background:var(--paper-soft);overflow:hidden"><img src="${f.image}" alt="${esc(f.alt || '')}" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:${f.fit || 'cover'};object-position:${f.pos || '50% 50%'};display:block"></div>
         <figcaption style="font-size:13px;line-height:1.5;color:var(--ink-dim)">${md(f.caption || '')}</figcaption>
       </figure>`;

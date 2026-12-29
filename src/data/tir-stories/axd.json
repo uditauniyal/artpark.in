@@ -58,11 +58,13 @@
           "people": [
             {
               "name": "Mihir Deshmukh",
-              "role": "Co-founder, CEO and CTO"
+              "role": "Co-founder, CEO and CTO",
+              "photo": "/assets/tir/people/axd-mihir-deshmukh.webp"
             },
             {
               "name": "Maithili Deshmukh",
-              "role": "Co-founder and CSO"
+              "role": "Co-founder and CSO",
+              "photo": "/assets/tir/people/axd-maithili-deshmukh.webp"
             }
           ]
         }

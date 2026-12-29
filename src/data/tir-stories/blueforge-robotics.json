@@ -27,6 +27,15 @@
       "blocks": [
         "The rovers are built on a magnetic-crawler platform that works on vertical and inverted hull surfaces. BlueForge has designed three specialised rovers, one for each job.",
         {
+          "figure": {
+            "image": "/assets/tir/blueforge-robotics-rovers.webp",
+            "alt": "Three labelled rovers on a ship hull: blasting, painting and inspection",
+            "ratio": "380/398",
+            "maxW": 400,
+            "caption": "The blasting, painting and inspection rovers on a hull. Illustration from BlueForge Robotics."
+          }
+        },
+        {
           "panel": {
             "title": "The BlueForge fleet",
             "items": [
@@ -63,15 +72,18 @@
           "people": [
             {
               "name": "Shivam Panwar",
-              "role": "CEO"
+              "role": "CEO",
+              "photo": "/assets/tir/people/blueforge-robotics-shivam-panwar.webp"
             },
             {
               "name": "Avinash Mishra",
-              "role": "COO"
+              "role": "COO",
+              "photo": "/assets/tir/people/blueforge-robotics-avinash-mishra.webp"
             },
             {
               "name": "Sangam Sahu",
-              "role": "CTO"
+              "role": "CTO",
+              "photo": "/assets/tir/people/blueforge-robotics-sangam-sahu.webp"
             },
             {
               "name": "Rahul Giri",

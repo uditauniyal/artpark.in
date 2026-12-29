@@ -74,11 +74,13 @@
           "people": [
             {
               "name": "Dr. Pallab Maji",
-              "role": "Co-founder & CEO"
+              "role": "Co-founder & CEO",
+              "photo": "/assets/tir/people/gahan-ai-pallab-maji.webp"
             },
             {
               "name": "Sohini Hazra",
-              "role": "Co-founder & COO"
+              "role": "Co-founder & COO",
+              "photo": "/assets/tir/people/gahan-ai-sohini-hazra.webp"
             }
           ]
         }

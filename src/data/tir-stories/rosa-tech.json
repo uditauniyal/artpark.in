@@ -4,7 +4,7 @@
   "tag": "FOUNDER STORY",
   "kicker": "Field robotics",
   "title": "Robots for rough ground and extreme conditions.",
-  "standfirst": "Rohit Anand and Saket Anand co-founded ROSA Tech to build robots that work on unstructured terrain, in extreme temperatures and in chaotic environments. It is part of ARTPARK’s Technology Innovator in Residence cohort of 2026.",
+  "standfirst": "Rohit Anand, Saket Anand and Charu Srivastava co-founded ROSA Tech to build robots that work on unstructured terrain, in extreme temperatures and in chaotic environments. It is part of ARTPARK’s Technology Innovator in Residence cohort of 2026.",
   "meta": [
     "ARTPARK Stories",
     "About 1 min read",
@@ -28,16 +28,23 @@
       "h2": "The team.",
       "toc": "The team",
       "blocks": [
-        "Rohit Anand is CEO and Saket Anand is COO; both are co-founders. The team has more than 15 people.",
+        "Rohit Anand is CEO, Saket Anand is COO and Charu Srivastava is CBDO; all three are co-founders. The team has more than 15 people.",
         {
           "people": [
             {
               "name": "Rohit Anand",
-              "role": "CEO and Co-founder"
+              "role": "CEO and Co-founder",
+              "photo": "/assets/tir/people/rosa-tech-rohit-anand.webp"
             },
             {
               "name": "Saket Anand",
-              "role": "COO and Co-founder"
+              "role": "COO and Co-founder",
+              "photo": "/assets/tir/people/rosa-tech-saket-anand.webp"
+            },
+            {
+              "name": "Charu Srivastava",
+              "role": "CBDO and Co-founder",
+              "photo": "/assets/tir/people/rosa-tech-charu-srivastava.webp"
             }
           ]
         },

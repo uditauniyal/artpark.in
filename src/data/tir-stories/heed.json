@@ -34,11 +34,13 @@
           "people": [
             {
               "name": "Ratheesh M. Yogananda",
-              "role": "Founder and CEO"
+              "role": "Founder and CEO",
+              "photo": "/assets/tir/people/heed-ratheesh-yogananda.webp"
             },
             {
               "name": "Guru Prasad",
-              "role": "CDO"
+              "role": "CDO",
+              "photo": "/assets/tir/people/heed-guru-prasad.webp"
             },
             {
               "name": "Dhananjay S",

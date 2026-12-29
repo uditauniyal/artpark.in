@@ -87,15 +87,18 @@
           "people": [
             {
               "name": "Shivam Vinayak Vatsa",
-              "role": "Co-founder and Technology Lead"
+              "role": "Co-founder and Technology Lead",
+              "photo": "/assets/tir/people/adwiser-shivam-vatsa.webp"
             },
             {
               "name": "Prof. Anurag Kumar",
-              "role": "Co-founder and Advisor"
+              "role": "Co-founder and Advisor",
+              "photo": "/assets/tir/people/adwiser-anurag-kumar.webp"
             },
             {
               "name": "Prof. Joy Kuri",
-              "role": "Co-founder and Advisor"
+              "role": "Co-founder and Advisor",
+              "photo": "/assets/tir/people/adwiser-joy-kuri.webp"
             }
           ]
         },

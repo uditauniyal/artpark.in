@@ -26,7 +26,15 @@
       "toc": "The approach",
       "blocks": [
         "Foucault plans to broadcast navigation signals from low Earth orbit (LEO) in the 5010–5030 MHz C-band, which is allocated to radio navigation satellite services. C-band sits outside the entire L-band jammer ecosystem.",
-        "At these frequencies the delay that the ionosphere adds to a signal falls roughly tenfold. That matters most over India, which lies under the equatorial ionisation anomaly."
+        "At these frequencies the delay that the ionosphere adds to a signal falls roughly tenfold. That matters most over India, which lies under the equatorial ionisation anomaly.",
+        {
+          "figure": {
+            "image": "/assets/tir/foucault-pnt.webp",
+            "alt": "A diagram of satellites in different orbits sending signals to a ground antenna",
+            "ratio": "839/520",
+            "caption": "Navigation signals from existing and low Earth orbit satellites. Illustration from Foucault."
+          }
+        }
       ]
     },
     {
@@ -70,7 +78,8 @@
           "people": [
             {
               "name": "Dr. Anurag Raghuvanshi",
-              "role": "Founder & Chief Executive"
+              "role": "Founder & Chief Executive",
+              "photo": "/assets/tir/people/foucault-anurag-raghuvanshi.webp"
             }
           ]
         }

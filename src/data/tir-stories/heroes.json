@@ -1,5 +1,5 @@
 {
-  "_note": "Placeholder heroes for the TIR 2026 stories (Nirav, 2026-11-22: \"use good dummy for now\", in the site watercolour look) until Akshay sends founder and product photos. deck-painted = the venture's own image from the final presentation V3 (deckPage), cropped and run through tools/paint.cjs; texture = abstract wash, where the deck has only diagrams or screens. Sources and settings: src/data/paint-media.json (out tir/*). Same shape as story hero fields (image, alt, pos, ratio, caption); caption left empty (no \"illustration\" labels, per the 2026-11-16 decision).",
+  "_note": "Placeholder heroes for the TIR 2026 stories (Nirav, 2026-11-22: \"use good dummy for now\", in the site watercolour look) until Akshay sends founder and product photos. venture-image = the venture's own picture from Akshay's one-pager deck (2026-12-29), no longer a placeholder. deck-painted = the venture's own image from the final presentation V3 (deckPage), cropped and run through tools/paint.cjs; texture = abstract wash, where the deck has only diagrams or screens. Sources and settings: src/data/paint-media.json (out tir/*). Same shape as story hero fields (image, alt, pos, ratio, caption); caption left empty (no \"illustration\" labels, per the 2026-11-16 decision).",
   "adwiser": {
     "image": "/assets/tir/adwiser-hero.webp",
     "src": "/assets/tir/adwiser-hero.webp",
@@ -13,16 +13,16 @@
     "source": "/assets/art/fac-5g-lab.jpg"
   },
   "axd": {
-    "image": "/assets/tir/axd-hero.webp",
-    "src": "/assets/tir/axd-hero.webp",
-    "alt": "A painted factory floor with an industrial robot arm and workers in hard hats",
+    "image": "/assets/tir/axd-futurefix.webp",
+    "src": "/assets/tir/axd-futurefix.webp",
+    "alt": "A dashboard showing plant output, machine health and alerts",
     "pos": "50% 50%",
-    "ratio": "16/9",
-    "caption": "",
-    "kind": "site-painting",
+    "ratio": "1400/712",
+    "caption": "The plant overview in FutureFix. Screenshot from AxD.",
+    "kind": "venture-image",
     "deckPage": null,
-    "placeholder": true,
-    "source": "/assets/art/focus-manufacturing.jpg"
+    "placeholder": false,
+    "source": "TIR Cohort 2026 One Pager.pptx (Akshay, 2026-12-29)"
   },
   "bloomrehab": {
     "image": "/assets/tir/bloomrehab-hero.webp",
@@ -71,15 +71,16 @@
     "source": "/assets/art/focus-aerospace.jpg"
   },
   "gahan-ai": {
-    "image": "/assets/tir/gahan-ai-hero.webp",
-    "src": "/assets/tir/gahan-ai-hero.webp",
-    "alt": "A radar unit mounted near the wheel of a truck",
+    "image": "/assets/tir/gahan-ai-photo.webp",
+    "src": "/assets/tir/gahan-ai-photo.webp",
+    "alt": "A radar unit mounted under a truck, behind the front wheel",
     "pos": "50% 50%",
     "ratio": "16/9",
-    "caption": "",
-    "kind": "deck-painted",
-    "deckPage": 10,
-    "placeholder": true
+    "caption": "A DRWIG 3D radar mounted on a truck. Photograph from Gahan AI.",
+    "kind": "venture-image",
+    "deckPage": null,
+    "placeholder": false,
+    "source": "TIR Cohort 2026 One Pager.pptx (Akshay, 2026-12-29)"
   },
   "hardstone-electric": {
     "image": "/assets/tir/hardstone-electric-hero.webp",
@@ -93,16 +94,16 @@
     "placeholder": true
   },
   "heed": {
-    "image": "/assets/tir/heed-hero.webp",
-    "src": "/assets/tir/heed-hero.webp",
-    "alt": "A painted scene of the TIR programme at ARTPARK, people gathered in an open courtyard",
+    "image": "/assets/tir/heed-photo.webp",
+    "src": "/assets/tir/heed-photo.webp",
+    "alt": "Two views of a dark blue electric jetboard, from above and from the side",
     "pos": "50% 50%",
     "ratio": "16/9",
-    "caption": "",
-    "kind": "site-painting",
+    "caption": "The ESF09 electric jetboard, seen from two sides. Renders from HEED.",
+    "kind": "venture-image",
     "deckPage": null,
-    "placeholder": true,
-    "source": "/assets/art/prog-tir.jpg"
+    "placeholder": false,
+    "source": "TIR Cohort 2026 One Pager.pptx (Akshay, 2026-12-29)"
   },
   "kodeus": {
     "image": "/assets/tir/kodeus-hero.webp",
@@ -152,16 +153,16 @@
     "source": "/assets/art/focus-robotics.jpg"
   },
   "rosa-tech": {
-    "image": "/assets/tir/rosa-tech-hero.webp",
-    "src": "/assets/tir/rosa-tech-hero.webp",
-    "alt": "A ROSA Tech tracked robot crossing rocky, uneven ground",
+    "image": "/assets/tir/rosa-tech-photo.webp",
+    "src": "/assets/tir/rosa-tech-photo.webp",
+    "alt": "Two tracked robots on a brick path, one carrying a tall mast",
     "pos": "50% 50%",
     "ratio": "16/9",
-    "caption": "",
-    "kind": "web-painted",
+    "caption": "ROSA Tech’s tracked robots outdoors. Photograph from ROSA Tech.",
+    "kind": "venture-image",
     "deckPage": null,
-    "placeholder": true,
-    "source": "https://www.rosatech.in"
+    "placeholder": false,
+    "source": "TIR Cohort 2026 One Pager.pptx (Akshay, 2026-12-29)"
   },
   "sutra": {
     "image": "/assets/tir/sutra-hero.webp",
@@ -187,26 +188,28 @@
     "placeholder": true
   },
   "viscotrack": {
-    "image": "/assets/tir/viscotrack-hero.webp",
-    "src": "/assets/tir/viscotrack-hero.webp",
-    "alt": "A metal sensor housing holding a pool of liquid",
+    "image": "/assets/tir/viscotrack-photo.webp",
+    "src": "/assets/tir/viscotrack-photo.webp",
+    "alt": "A gloved hand holding a metal sensor above a fitting on a process pipe",
     "pos": "50% 50%",
     "ratio": "16/9",
-    "caption": "",
-    "kind": "deck-painted",
-    "deckPage": 15,
-    "placeholder": true
+    "caption": "Concept render of the ViscoTrack inline sensor on a process line. Image from ViscoTrack.",
+    "kind": "venture-image",
+    "deckPage": null,
+    "placeholder": false,
+    "source": "TIR Cohort 2026 One Pager.pptx (Akshay, 2026-12-29)"
   },
   "xspecies-ai": {
-    "image": "/assets/tir/xspecies-ai-hero.webp",
-    "src": "/assets/tir/xspecies-ai-hero.webp",
-    "alt": "A white humanoid robot with a screen face and dexterous robotic hands, against a dark background",
+    "image": "/assets/tir/xspecies-ai-photo.webp",
+    "src": "/assets/tir/xspecies-ai-photo.webp",
+    "alt": "A white wheeled robot with a screen face, raising a black robotic hand",
     "pos": "50% 50%",
     "ratio": "16/9",
-    "caption": "",
-    "kind": "deck-painted",
-    "deckPage": 3,
-    "placeholder": true
+    "caption": "Handy V1 with its DexteraX tactile hands. Image from xSpecies AI.",
+    "kind": "venture-image",
+    "deckPage": null,
+    "placeholder": false,
+    "source": "TIR Cohort 2026 One Pager.pptx (Akshay, 2026-12-29)"
   },
   "pakketa": {
     "image": "/assets/art/focus-ai.jpg",

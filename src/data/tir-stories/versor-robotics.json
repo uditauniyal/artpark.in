@@ -39,6 +39,15 @@
             ]
           }
         },
+        {
+          "figure": {
+            "image": "/assets/tir/versor-robotics-cmr200.webp",
+            "alt": "A four-wheeled robot carrying a blue crate between rows of vegetable plants",
+            "ratio": "852/1306",
+            "maxW": 460,
+            "caption": "The CMR-200 in a crop row. Photograph from Versor Robotics."
+          }
+        },
         "The robot in the field is the CMR-200: a collaborative base with a spray module, four-wheel drive, a 175 kg payload, seven hours of running time and an IP67 rating."
       ]
     },
@@ -58,15 +67,19 @@
           "people": [
             {
               "name": "Vidhya Sagar",
-              "role": "Co-lead"
+              "role": "Co-lead",
+              "photo": "/assets/tir/people/versor-robotics-vidhya-sagar.webp"
             },
             {
               "name": "Viboosithasri N S",
-              "role": "Co-lead"
+              "role": "Co-lead",
+              "photo": "/assets/tir/people/versor-robotics-viboosithasri.webp"
             },
             {
               "name": "Prof. Bharadwaj Amrutur",
-              "role": "Advisor"
+              "role": "Advisor",
+              "photo": "/assets/recovered/portrait-prof-bharadwaj-amrutur-1.webp",
+              "pos": "50% 20%"
             }
           ]
         },
