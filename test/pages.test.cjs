@@ -140,8 +140,10 @@ test('manager changes of 2026-11-12', () => {
   assert.match(programs, /<h1[^>]*>Our <span class="tt">programs\.<\/span><\/h1>/);
   assert.deepEqual([...programs.matchAll(/<a id="([\w-]+)" class="prog-row"/g)].map((m) => m[1]), ['artlabs', 'tir', 'vip', 'rdi', 'social-impact']); // manager 2026-11-22: five programs, one row each
   assert.match(programs, /RDI Scheme · Focused Research Organisation/);
-  assert.match(page('about/programs/tir'), /<a class="btn btn-primary" href="\/apply">Apply for TIR/);
-  assert.match(page('about/programs/vip'), /<a class="btn btn-primary" href="\/apply">Apply for VIP/);
+  // 2026-12-29: Apply opens the programme's application wizard on the apply portal; RDI applies through VIP.
+  assert.match(page('about/programs/tir'), /<a class="btn btn-primary" href="https:\/\/apply\.artpark\.in\/apply">Apply for TIR/);
+  assert.match(page('about/programs/vip'), /<a class="btn btn-primary" href="https:\/\/apply\.artpark\.in\/apply-sip">Apply for VIP/);
+  assert.match(page('about/programs/rdi'), /<a class="btn btn-primary" href="https:\/\/apply\.artpark\.in\/apply-sip\?start=1&amp;rdi=1">Apply through VIP/);
   assert.ok(!page('tenders').includes('>TYPE</span>'));
 });
 
@@ -162,7 +164,8 @@ test('RDI express-interest form hands off to the email app', () => {
 test('changes of 2026-11-14', () => {
   const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => e.isDirectory() ? walk(path.join(d, e.name)) : e.name.endsWith('.html') ? [path.join(d, e.name)] : []);
   for (const f of walk(path.join(ROOT, 'dist'))) assert.ok(!/work-in-progress\/(careers|sign-in)/.test(fs.readFileSync(f, 'utf8')), f);
-  assert.match(page('apply'), /We are working <span class="tt">on it\.<\/span>/);
+  assert.match(page('apply'), /<a class="btn btn-primary" href="https:\/\/apply\.artpark\.in\/apply">Apply for TIR/);
+  assert.match(page('apply'), /<a class="btn btn-primary" href="https:\/\/apply\.artpark\.in\/apply-sip">Apply for VIP/);
   assert.match(page(''), /href="https:\/\/apply\.artpark\.in\/apply\/signin" style="color:#fff;text-decoration:none;font-weight:600">Sign in</);
   assert.match(page(''), /href="https:\/\/apply\.artpark\.in\/apply\/signup" style="[^"]*">Sign up</);
   assert.match(page(''), /<a href="https:\/\/apply\.artpark\.in\/apply\/signin">Sign in<\/a><a class="is-pill" href="https:\/\/apply\.artpark\.in\/apply\/signup">Sign up<\/a>/);
