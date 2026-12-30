@@ -354,5 +354,39 @@
     "source": "TIR Cohort 2026 one-pager deck, slide 21; added after Akshay's approval, 30 Dec 2026",
     "logoSource": "",
     "notes": "No website or logo in the deck, none found online (checked 2026-12-30). No funding, customer or partner names and no test locations, per the TIR-card policy."
+  },
+  {
+    "slug": "solvevia",
+    "name": "SolveVia",
+    "oneLiner": "Sensors that meter every machine in a factory, and on-site AI that proves the savings.",
+    "domains": [
+      "Advanced Manufacturing"
+    ],
+    "website": "",
+    "logo": "/assets/logos/tir/solvevia.webp",
+    "founders": [
+      "Udayan Pawar",
+      "Vishwas G. Kini",
+      "Gayathri Ganesan"
+    ],
+    "source": "SolveVia TIR application and one-slide teaser (Dec 2026), 01_latest/SolveVia_TIR_Answers.md",
+    "logoSource": "SolveVia_Pitch/06_logo/final/export/web/solvevia-portfolio-tile.webp (approved 30 Dec 2026)",
+    "notes": "Staged 30 Dec 2026; logo final (Joint S, black + saffron). Per the TIR-card policy the pilot partner and its plant location are not named. Add this card only once SolveVia is selected."
+  },
+  {
+    "slug": "fsteerx",
+    "name": "FSTEERx",
+    "oneLiner": "Polymer parts printed with continuous carbon fibre steered along their 3D load paths.",
+    "domains": [
+      "Advanced Manufacturing"
+    ],
+    "website": "",
+    "logo": "",
+    "founders": [
+      "Vivek Khatua"
+    ],
+    "source": "TIR application TIR-27338 (offline template returned 2 Dec 2026, forwarded by Manjunath 17 Dec 2026); IISc publications and PCT WO2024134666A1",
+    "logoSource": "",
+    "notes": "Added by request outside the V3 cohort deck. Status at staging (30 Dec 2026): jury_review, so the story is on hold and this card must not be added until selection. Do not write 'patented': only IISc patent applications exist (PCT WO2024134666A1 shows Ceased; Indian priority 202241074956 pending). Fsteerx Private Limited (CIN U22209OD2026PTC056452) was incorporated in Odisha on 30 Nov 2026; not shown per the TIR-card policy. No logo, website or photos supplied."
   }
 ]

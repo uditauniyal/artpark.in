@@ -1,0 +1,115 @@
+{
+  "slug": "fsteerx",
+  "company": "FSTEERx",
+  "draft": true,
+  "tag": "FOUNDER STORY",
+  "kicker": "Fibre-steered composites",
+  "title": "Putting the fibre where the load goes.",
+  "standfirst": "Vivek Khatua is building FSTEERx to print polymer parts with continuous carbon fibre steered along their three-dimensional load paths, a process that came out of his PhD research at IISc. FSTEERx is part of ARTPARK's Technology Innovator in Residence (TIR) cohort of 2026.",
+  "meta": [
+    "ARTPARK Stories",
+    "About 3 min read",
+    "FSTEERx, ARTPARK, Bengaluru"
+  ],
+  "website": "",
+  "hero": {
+    "image": "/assets/art/focus-manufacturing.jpg",
+    "src": "/assets/art/focus-manufacturing.jpg",
+    "alt": "A painted scene of engineers in hard hats gathered around a yellow industrial robot arm",
+    "pos": "50% 50%",
+    "ratio": "16/9",
+    "caption": "",
+    "kind": "site-painting",
+    "placeholder": true
+  },
+  "lead": [
+    "Carbon-fibre composites can be lighter than metal for the same job, but most ways of making them lay the fibre flat, in layers or on curved surfaces. A part designed by optimisation software often wants its fibre to run through it in three dimensions, along the paths the load actually takes, and today's processes cannot put it there.",
+    "FSTEERx is built to make those parts. It is in ARTPARK's Technology Innovator in Residence (TIR) programme, 2026 cohort."
+  ],
+  "sections": [
+    {
+      "h2": "Fibre that follows the load.",
+      "toc": "How it works",
+      "blocks": [
+        "The process, which the team calls FSTEER-VPP, joins two machines. A vat photopolymerisation printer cures liquid resin with light, one thin layer at a time, while a robot arm steers a single continuous fibre through the resin as the part grows. Each layer cures around the fibre, so the fibre ends up embedded along a path chosen by the design software, with the fibre and the resin bonded as they form.",
+        {
+          "panel": {
+            "title": "FSTEER-VPP, as presented",
+            "items": [
+              [
+                "Design",
+                "Topology optimisation finds the part's shape and the paths the load takes through it."
+              ],
+              [
+                "Steer",
+                "A robot arm guides one continuous fibre along those paths, through the resin."
+              ],
+              [
+                "Cure",
+                "Light cures each resin layer around the fibre, fixing it in place."
+              ],
+              [
+                "Benchmark",
+                "The residency plan: test parts against steel and aluminium for stiffness, strength, fatigue and durability."
+              ]
+            ]
+          }
+        },
+        "In a paper published in _Additive Manufacturing_ in 2024, a topology-optimised part reinforced this way, with 0.39% carbon fibre by volume, was about 71% stiffer and carried about 90% more load than the same part without fibre, by the authors' measurements."
+      ]
+    },
+    {
+      "h2": "From a lab process to a qualified part.",
+      "toc": "Where it stands",
+      "blocks": [
+        "The process has been demonstrated in the lab at IISc, and IISc has filed patent applications on it. In the residency the team plans to build test benches for the printing process and for tailored fibre placement, a second route it can take if the first falls short, and to start a certification path for its parts.",
+        "The first markets it names are aerospace, defence, automotive and electric mobility, and robotics: products where every gram of structure costs range, payload or energy."
+      ]
+    },
+    {
+      "h2": "The team.",
+      "toc": "The team",
+      "blocks": [
+        "Vivek Khatua leads FSTEERx. Vivek is a PhD scholar in the Department of Design and Manufacturing at IISc. His research there with Prof. G. K. Ananthasuresh and Prof. B. Gurumoorthy developed the process, and he is the first-named inventor on IISc's patent application for it.",
+        {
+          "people": [
+            {
+              "name": "Vivek Khatua",
+              "role": "Lead"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    [
+      "A vat photopolymerization process for structures reinforced with spatially steered flexible fibers, Additive Manufacturing 86 (2024)",
+      "https://doi.org/10.1016/j.addma.2024.104183"
+    ],
+    [
+      "Selectively embedding multiple spatially steered fibers in polymer composite parts made using vat photopolymerization (arXiv, 2023)",
+      "https://arxiv.org/abs/2303.15813"
+    ],
+    [
+      "A hinge effect that anomalously decreases the stiffness of slender fiber-reinforced composite structures (arXiv, 2025)",
+      "https://arxiv.org/abs/2508.06903"
+    ],
+    [
+      "PCT application WO2024134666A1 (IISc)",
+      "https://patents.google.com/patent/WO2024134666A1/en"
+    ],
+    [
+      "FSTEER-VPP process video",
+      "https://www.youtube.com/watch?v=YFBKW1tthrs"
+    ],
+    [
+      "TIR application TIR-27338, offline template (2 Dec 2026), forwarded 17 Dec 2026",
+      ""
+    ],
+    [
+      "IISc Design and Manufacturing research scholars",
+      "https://dm.iisc.ac.in/dm/students/"
+    ]
+  ]
+}

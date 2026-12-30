@@ -1,0 +1,61 @@
+{
+  "slug": "solvevia",
+  "company": "SolveVia",
+  "draft": true,
+  "tag": "FOUNDER STORY",
+  "kicker": "Factory energy",
+  "title": "Every machine on its own meter.",
+  "standfirst": "Udayan Pawar, Vishwas G. Kini and Gayathri Ganesan are building SolveVia, which measures the energy of every machine in a factory and helps engineers act on it. SolveVia is part of ARTPARK's Technology Innovator in Residence (TIR) cohort of 2026.",
+  "meta": [
+    "ARTPARK Stories",
+    "About 1 min read",
+    "SolveVia, ARTPARK, Bengaluru"
+  ],
+  "website": "",
+  "hero": {
+    "image": "/assets/tir/solvevia-hero.webp",
+    "src": "/assets/tir/solvevia-hero.webp",
+    "alt": "Illustrative voltage and current waveforms from one machine",
+    "pos": "50% 50%",
+    "ratio": "16/9",
+    "caption": "",
+    "kind": "deck-image",
+    "deckPage": 7,
+    "placeholder": true
+  },
+  "lead": [
+    "Most Indian factories have one electricity meter for the whole plant, so nobody can say which machine used the energy. SolveVia is built to supply that missing measurement. It is in ARTPARK's Technology Innovator in Residence (TIR) programme, 2026 cohort."
+  ],
+  "sections": [
+    {
+      "h2": "One meter per machine.",
+      "toc": "How it works",
+      "blocks": [
+        "SolveVia puts a small sensor on each machine and uses on-site AI to point out where energy is being wasted. An engineer reviews and approves every suggested change."
+      ]
+    },
+    {
+      "h2": "The team.",
+      "toc": "The team",
+      "blocks": [
+        {
+          "people": [
+            {
+              "name": "Udayan Pawar",
+              "role": "Lead"
+            },
+            {
+              "name": "Vishwas G. Kini",
+              "role": "Co-lead"
+            },
+            {
+              "name": "Gayathri Ganesan",
+              "role": "Product and Adoption"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": []
+}
