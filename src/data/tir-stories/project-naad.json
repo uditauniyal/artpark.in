@@ -1,0 +1,89 @@
+{
+  "slug": "project-naad",
+  "company": "Project NAAD",
+  "tag": "FOUNDER STORY",
+  "kicker": "Underwater acoustics",
+  "title": "Listening for submarines, made in India.",
+  "standfirst": "Lt Cdr Toni Thomas (Retd) and Cdr KT Mithun co-founded Project NAAD to build an indigenous sonobuoy, an expendable buoy that listens for submarines. It is part of ARTPARK’s Technology Innovator in Residence cohort of 2026.",
+  "meta": [
+    "ARTPARK Stories",
+    "About 2 min read",
+    "Project NAAD, ARTPARK, Bengaluru"
+  ],
+  "website": "",
+  "hero": null,
+  "lead": [
+    "A sonobuoy floats on the sea and listens to what is happening below it. Sonobuoys are a foundation of anti-submarine warfare, and India relies on imported ones, which are costly, hard to customise and exposed to export controls.",
+    "Project NAAD is designing one in India."
+  ],
+  "sections": [
+    {
+      "h2": "A buoy that only listens.",
+      "toc": "The sonobuoy",
+      "blocks": [
+        "NAAD’s sonobuoy is passive: it listens, and sends out no sound of its own. A float stays at the surface, with a string of underwater microphones, called hydrophones, hanging below it.",
+        {
+          "panel": {
+            "title": "How it is designed",
+            "items": [
+              [
+                "Sensing",
+                "A string of hydrophones picks up sound underwater."
+              ],
+              [
+                "Processing",
+                "The signals are processed on board."
+              ],
+              [
+                "Communication",
+                "A secure link carries the results from the surface."
+              ],
+              [
+                "Cost",
+                "The team’s target is 70 to 80 per cent below imported sonobuoys."
+              ]
+            ]
+          }
+        },
+        "The concept and the system architecture are ready. Next come a digital twin, a prototype and then trials in controlled water. The sonobuoy is meant for naval and coastal security forces, and for defence manufacturers."
+      ]
+    },
+    {
+      "h2": "The team.",
+      "toc": "The team",
+      "blocks": [
+        "Lt Cdr Toni Thomas (Retd) was an underwater weapons officer in the Navy for ten years, and has 12 years of experience in defence quality assurance and product development. Cdr KT Mithun brings expertise in acoustics, electronics and systems integration.",
+        "Bhavani Prasad works on mechanical design, prototyping and testing, and Sujith V on mechanical design.",
+        {
+          "people": [
+            {
+              "name": "Lt Cdr Toni Thomas (Retd)",
+              "role": "Co-founder",
+              "photo": "/assets/tir/people/project-naad-toni-thomas.webp"
+            },
+            {
+              "name": "Cdr KT Mithun",
+              "role": "Co-founder",
+              "photo": "/assets/tir/people/project-naad-kt-mithun.webp"
+            },
+            {
+              "name": "Bhavani Prasad",
+              "role": "Mechanical Design, Prototyping and Test Engineer"
+            },
+            {
+              "name": "Sujith V",
+              "role": "Mechanical Design Engineer"
+            }
+          ]
+        },
+        "Project NAAD is part of ARTPARK’s Technology Innovator in Residence (TIR) programme, 2026 cohort, which gives innovators six months, funding and IISc infrastructure to take lab-proven technology towards a product and a company."
+      ]
+    }
+  ],
+  "sources": [
+    [
+      "TIR Cohort 2026 one-pager deck (Akshay, 29 December 2026)",
+      ""
+    ]
+  ]
+}

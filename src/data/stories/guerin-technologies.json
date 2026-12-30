@@ -3,60 +3,60 @@
   "company": "Guerin Technologies",
   "tag": "FOUNDER STORY",
   "kicker": "Space technology",
-  "title": "Antennas that fold small and open themselves.",
-  "standfirst": "Suhas Bannur and Dr Abhilash M N co-founded Guerin Technologies in Bengaluru to build satellite antennas from flexible composites instead of metal deployment mechanisms. Space on a launcher is expensive, and heavy, bulky antennas take up more of it than they should.",
+  "title": "Rollable structures unlocking next‑gen space missions.",
+  "standfirst": "Suhas Bannur and Dr. Abhilash M N co-founded Guerin in Bengaluru to break past the size and power limits of rigid satellite hardware. It builds self-deploying composite antennas and solar arrays, backed by ₹3.7 crore in ISRO purchase orders and two granted Indian patents.",
   "meta": [
     "ARTPARK Stories",
     "About 3 min read",
     "Guerin Technologies, Bengaluru"
   ],
-  "website": "https://www.guerintech.in/",
+  "website": "https://guerintech.com/",
   "hero": {
-    "image": "/assets/site/fabrication.webp",
-    "alt": "Engineers working on a fabricated panel in a workshop",
+    "image": "/assets/founders/guerin-technologies-solar-array.webp",
+    "alt": "Three engineers watch a rollable solar array stretched between two composite booms on a test frame",
     "pos": "50% 50%",
-    "ratio": "16/9",
-    "caption": "Engineers at work in the ARTPARK workshop. ARTPARK photograph, not of Guerin Technologies."
+    "ratio": "1715/624",
+    "caption": "Engineers test a self-deploying, high-strain composite rollable solar array at Guerin, Bengaluru. Photograph from Guerin."
   },
   "lead": [
-    "Communication satellites are now launched in large numbers, and many carry antennas built on heavy, bulky metallic deployment mechanisms. Those mechanisms take up volume inside the launcher, reduce how many payloads can share a ride and raise the cost of every launch.",
-    "Guerin Technologies, a Bengaluru space-structures startup co-founded by IISc alumni, works on the alternative. It is part of ARTPARK’s startup portfolio."
+    "Modern Earth-observation and communications satellites need larger radar apertures and more electrical power, yet conventional rigid, hinged panels restrict what a satellite can carry. Rigid panels must fold like an accordion inside a rocket fairing, so heavy metallic hinges, motors and structural frames cap antenna size, limit solar power budgets and introduce mechanical failure points.",
+    "Guerin, a Bengaluru space-structures startup co-founded by Indian Institute of Science (IISc) alumni and backed by ARTPARK, removes that ceiling. It uses rollable high-strain composites to unlock high-performance antennas and multi-kilowatt solar arrays that rigid designs cannot pack."
   ],
   "sections": [
     {
-      "h2": "Composites instead of metal.",
-      "toc": "The idea",
+      "h2": "Larger apertures and higher power, without motors.",
+      "toc": "The technology",
       "blocks": [
         {
           "quote": {
-            "text": "On a launcher, every kilogram and every centimetre costs money. An antenna that folds small and opens itself leaves more room for the mission it is there to serve.",
-            "who": "Suhas Bannur, Co-founder and CEO, Guerin Technologies",
+            "text": "Rigid hinged panels force satellite builders to compromise on radar resolution and power just to fit inside a rocket fairing. Rollable composites decouple launch volume from deployed scale, unlocking missions that were previously out of reach for small satellites.",
+            "who": "Guerin",
             "source": "",
-            "sourceLabel": "",
-            "draft": true
+            "sourceLabel": ""
           }
         },
-        "Guerin’s antennas use high-strain flexible composites as their support structure. They can be packed tightly for launch and deploy on their own once in orbit, without the metallic mechanisms that conventional antennas rely on. The company says its antennas are three times lighter and twice as compact as current designs, which it estimates saves at least five per cent per launch.",
-        "In September 2024 the company filed an Indian patent application for a deployable space antenna with a rollable or Z-foldable reflector array, with both founders among the inventors. The design is stowed compactly and deploys by unrolling or unfolding, while keeping a constant gap between the antenna’s patch layer and its ground layer. Patent records list it as granted on 29 July 2025.",
+        "Guerin engineers continuous, motorless deployables from ultra-thin flexible composites. They include rollable synthetic-aperture radar (SAR) antennas, rollable solar arrays, non-pyrotechnic shape-memory alloy (SMA) release actuators and eddy-current dampers. Rolled tightly into a compact cylinder for launch, the structures unfurl smoothly in orbit using only the elastic strain energy stored in the flexible composite booms.",
+        "By eliminating bulky hinges and actuators, Guerin enables small and medium satellites to fly larger, higher-gain SAR apertures for sharper all-weather imaging, and expansive solar wings for power-intensive payloads. The company puts the gains over legacy hardware at 10 times the stowed compactness, a third of the weight (saving about $7,000 per kilogram in launch mass) and twice the mechanical reliability.",
+        "Guerin holds two granted 20-year Indian patents. One covers its rollable or Z-foldable reflector array antenna (No. 569219, granted in July 2025), the other its deployable composite mast assembly (No. 598950). The designs maintain micron-level reflector flatness across large deployed spans without complex actuation.",
         {
           "panel": {
             "title": "What Guerin builds",
             "items": [
               [
-                "Deployable antennas",
-                "Self-deploying helical and Yagi antennas made from flexible composites."
+                "Rollable SAR antennas and solar arrays",
+                "Continuous, motorless deployables for sharper radar imaging and multi-kilowatt power on compact satellites."
               ],
               [
-                "Reflector arrays",
-                "A rollable or Z-foldable reflector array antenna, patented in India."
+                "Low-shock release and damping mechanisms",
+                "Non-pyrotechnic SMA actuators and passive eddy-current dampers for clean satellite separation and deployment control."
               ],
               [
                 "Who it is for",
-                "Manufacturers and integrators of communication satellites in low Earth orbit."
+                "Indian and global small-satellite manufacturers, constellation operators and launch vehicle primes in low and medium Earth orbit."
               ],
               [
                 "The larger aim",
-                "Reliable space sub-systems for large constellations in low and medium Earth orbit."
+                "To end dependence on foreign imports and become the sovereign deployable-structures prime for global commercial space."
               ]
             ]
           }
@@ -64,11 +64,12 @@
       ]
     },
     {
-      "h2": "From Bengaluru to Adelaide.",
+      "h2": "From Bengaluru labs to ISRO orders.",
       "toc": "The journey",
       "blocks": [
-        "Guerin has been supported by grants from the Government of India and the Government of Karnataka, and has demonstrated two new technology concepts for passive space-deployable mechanisms, according to IISc’s Department of Aerospace Engineering.",
-        "By early 2022 the team was part of Venture Catalyst Space, a space-sector accelerator in South Australia, and Guerin is listed among the startups of the Innovation and Collaboration Centre in Adelaide. Its plan, as set out in that profile, is to start with the Indian and Australian markets and then move to the Middle East and South-East Asia.",
+        "Guerin is rooted in IISc’s aerospace ecosystem and backed by ARTPARK, IIMA Ventures and ₹1.3 crore in grants from the Government of India and the Government of Karnataka. It has used less than $300,000 since inception to move from lab validation to hardware at technology readiness level (TRL) 5.",
+        "Today the company operates at TRL 4–5, with ₹3.7 crore in active ISRO purchase orders across X-band, P-band and helical antenna systems. Its Chief Advisor is Dr. Soumyabrata, former Head of the Microwave Sensors Antenna Division at SAC-ISRO, who spearheaded the reflector antenna for the NASA-ISRO NISAR mission.",
+        "Guerin also went through Venture Catalyst Space, an accelerator in Adelaide, Australia. It is now working towards orbital flight heritage, to serve satellite builders across India, Australia and global commercial markets.",
         {
           "people": [
             {
@@ -78,10 +79,16 @@
               "pos": "50% 35%"
             },
             {
-              "name": "Dr Abhilash M N",
+              "name": "Dr. Abhilash M N",
               "role": "Co-founder & CTO",
               "photo": "/assets/founders/guerin-technologies-abhilash-mn.webp",
               "pos": "50% 35%"
+            },
+            {
+              "name": "Dr. Soumyabrata",
+              "role": "Chief Advisor",
+              "photo": "/assets/founders/guerin-technologies-soumyabrata.webp",
+              "pos": "50% 25%"
             }
           ]
         }
@@ -89,6 +96,14 @@
     }
   ],
   "sources": [
+    [
+      "Founder review: updated story from Suhas Bannur, 29 December 2026",
+      ""
+    ],
+    [
+      "Guerin",
+      "https://guerintech.com/"
+    ],
     [
       "Innovation and Collaboration Centre, Adelaide University, Guerin Technologies profile",
       "https://icc.adelaide.edu.au/about/icc-startups-and-residents/guerin-technologies/"
@@ -104,10 +119,6 @@
     [
       "Nanosats database, Guerin Technologies",
       "https://www.nanosats.eu/org/guerin-technologies"
-    ],
-    [
-      "Guerin Technologies",
-      "https://www.guerintech.in/"
     ],
     [
       "ARTPARK, startup portfolio",

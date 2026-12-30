@@ -3,8 +3,8 @@
   "company": "SpaCyPhy",
   "tag": "FOUNDER STORY",
   "kicker": "Construction technology",
-  "title": "A building made like a product.",
-  "standfirst": "SpaCyPhy Tech is an incubatee of the Foundation for Science Innovation and Development at IISc. It wants buildings, rooms and furniture to be made the way products are made: modular, reconfigurable and built for reuse, and to become a new kind of real-estate asset.",
+  "title": "Transforming real estate: productising buildings.",
+  "standfirst": "SpaCyPhy is creating a novel asset category for the real estate and construction sector. Leveraging modularity, kinetic architecture and automation, SpaCyPhy is changing the rules of the game.",
   "meta": [
     "ARTPARK Stories",
     "About 3 min read",
@@ -12,15 +12,15 @@
   ],
   "website": "https://www.spacyphy.com/",
   "hero": {
-    "image": "/assets/site/fabrication.webp",
-    "alt": "Fabrication work in the ARTPARK workshop",
+    "image": "/assets/founders/spacyphy-stall.webp",
+    "alt": "A SpaCyPhy team member explains a scale model of stacked modular rooms to a group of visitors",
     "pos": "50% 50%",
-    "ratio": "16/9",
-    "caption": "Fabrication in the ARTPARK workshop. ARTPARK photograph, not of SpaCyPhy."
+    "ratio": "1182/610",
+    "caption": "SpaCyPhy’s Head of Design explains the product innovation and business model to visitors at the SpaCyPhy stall. Photograph from SpaCyPhy."
   },
   "lead": [
-    "Most buildings are static. They are built on site, and once finished, their rooms and furniture rarely change. SpaCyPhy starts from the opposite idea: that a building can behave more like a manufactured product, in build quality, performance, circularity, reusability and the experience of the people who use it.",
-    "If that works, a room stops being a fixed address and becomes an asset that can be reconfigured, moved and traded. That is the new real-estate asset class the company says it is building."
+    "Transformative change in the built environment is held back by an asymmetric value chain across construction and real estate. Unlocking the true potential of the sector requires a new operational model, facilitated by a combination of design innovation, technological advancements and new business models. SpaCyPhy is creating buildings of the future.",
+    "SpaCyPhy solutions are manufactured, relocatable, plug-and-play products that improve build quality, performance, circularity, reusability and user experience. SpaCyPhy enables a novel asset ownership and transaction model, reducing the asymmetry in the value chain across construction and real estate."
   ],
   "sections": [
     {
@@ -29,29 +29,24 @@
       "blocks": [
         {
           "quote": {
-            "text": "Buildings are still made one at a time, as if each were the first. We want rooms and structures that are designed, made and reused the way products are.",
-            "who": "Dr. Vishal Singh, Director, Product Development, SpaCyPhy",
+            "text": "We want the buildings of the future to be as agile, upgradable, and adaptable as other smart manufactured products.",
+            "who": "SpaCyPhy",
             "source": "",
-            "sourceLabel": "",
-            "draft": true
+            "sourceLabel": ""
           }
         },
-        "SpaCyPhy combines 3D volumetric, modular construction with plug-and-play cyber-physical infrastructure, bringing construction technology and property technology together. Its stated principles are design for manufacturing and assembly, mass timber, and modularity across a building’s life.",
+        "SpaCyPhy combines modular plug-and-play product architecture with a cyber-physical infrastructure, bringing construction technology and property technology together. Its stated principles are design for manufacturing and assembly, lifecycle modularity, and reconfigurable kinetic architecture.",
         {
           "panel": {
             "title": "What SpaCyPhy offers",
             "items": [
               [
-                "Kinetic Furniture",
-                "Desks that turn into dining tables, and work pods that become conference rooms."
+                "Kinetic Multifunctional Furniture",
+                ""
               ],
               [
-                "SpaCyPhy Retrofit",
-                "Kinetic furniture for existing interiors."
-              ],
-              [
-                "SpaCyPhy Plug N Play",
-                "Complete reconfigurable units, offered as transactable, investment-ready assets."
+                "Plug-and-Play Building System",
+                ""
               ]
             ]
           }
@@ -62,7 +57,7 @@
       "h2": "From the IISc campus.",
       "toc": "The team",
       "blocks": [
-        "SpaCyPhy is an incubatee of the Foundation for Science Innovation and Development (FSID) at IISc. It has four directors, who lead product development, operations, business development and supply chain.",
+        "SpaCyPhy is a research-led spin-off from the IMPACT4IMPACT Lab at IISc, backed by multiple granted patents. It is incubated both at the Foundation for Science Innovation and Development (FSID) and at ARTPARK.",
         {
           "people": [
             {
@@ -88,6 +83,10 @@
     }
   ],
   "sources": [
+    [
+      "Founder review: updated story from Prof. Vishal Singh, 30 December 2026",
+      ""
+    ],
     [
       "SpaCyPhy (offerings, principles, directors)",
       "https://www.spacyphy.com/"

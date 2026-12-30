@@ -320,5 +320,39 @@
     "source": "pakketa.com / pakketa.in and ACCS India profile (ADCOM 2025); added by request, 8 Dec 2026",
     "logoSource": "Official Pakketa logo, supplied by the user (8 Dec 2026)",
     "notes": "Added outside the TIR cohort V3 deck, by request (8 Dec 2026). Pakketa is a public-good cold-chain initiative led by Dr. Abhijit Lele, Entrepreneur/Innovator-in-Residence at ARTPARK @ IISc (accsindia.org, ADCOM 2025), building 'Foundational AI for smart decisions in critical logistics' (ARTLabs 'Cold Chain Systems'). Per the TIR-card policy no funding figures, pilot-partner names or test locations are listed: the Mithila FPO pilot and its AEEE/Jitban support appear on pakketa.com but are omitted here. Sites: pakketa.com and pakketa.in."
+  },
+  {
+    "slug": "autospacelab",
+    "name": "AutoSpacelab",
+    "oneLiner": "Autonomous orbital labs that crystallise protein in microgravity for purer, more stable drugs.",
+    "domains": [
+      "Space Tech",
+      "MedTech"
+    ],
+    "website": "",
+    "logo": "",
+    "founders": [
+      "Siddhant Jain"
+    ],
+    "source": "TIR Cohort 2026 one-pager deck, slide 19; added after Akshay's approval, 30 Dec 2026",
+    "logoSource": "",
+    "notes": "No website or logo in the deck, none found online (checked 2026-12-30). No funding, customer or partner names and no test locations, per the TIR-card policy."
+  },
+  {
+    "slug": "project-naad",
+    "name": "Project NAAD",
+    "oneLiner": "Indigenous, expendable sonobuoys for passive underwater surveillance.",
+    "domains": [
+      "Defence & Aerospace"
+    ],
+    "website": "",
+    "logo": "",
+    "founders": [
+      "Lt Cdr Toni Thomas (Retd)",
+      "Cdr KT Mithun"
+    ],
+    "source": "TIR Cohort 2026 one-pager deck, slide 21; added after Akshay's approval, 30 Dec 2026",
+    "logoSource": "",
+    "notes": "No website or logo in the deck, none found online (checked 2026-12-30). No funding, customer or partner names and no test locations, per the TIR-card policy."
   }
 ]

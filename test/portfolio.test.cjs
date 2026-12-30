@@ -86,11 +86,12 @@ test('portfolio page: programme switch, domain sidebar with counts, 35 cards, no
   assert.equal((html.match(/data-domain="/g) || []).length, 6);
   assert.deepEqual([...html.matchAll(/data-programme="([^"]+)"/g)].map((m) => m[1]), ['All', 'Innovations', 'Startups']); // Nirav (2026-11-22): Social removed for now
   assert.ok(!html.includes('data-sector-filter'));
-  // 35 startups plus the 19 Technology Innovators in Residence (the 2026 cohort of 18 plus Pakketa, added 2026-12-08).
-  assert.equal((html.match(/data-company /g) || []).length, 54);
+  // 35 startups plus the 21 Technology Innovators in Residence (the 2026 cohort of 18, Pakketa, added 2026-12-08, and
+  // AutoSpacelab and Project NAAD, added 2026-12-30).
+  assert.equal((html.match(/data-company /g) || []).length, 56);
   assert.equal((html.match(/data-programme-of="Startups"/g) || []).length, 35);
-  assert.equal((html.match(/data-programme-of="Innovations"/g) || []).length, 19);
-  assert.match(html, /<span data-pcount class="pf-count">54 in the portfolio</);
+  assert.equal((html.match(/data-programme-of="Innovations"/g) || []).length, 21);
+  assert.match(html, /<span data-pcount class="pf-count">56 in the portfolio</);
   assert.ok(!html.includes('href="/stories/a-thon"'), 'A-Thon not listed');
   // Nirav (2026-11-20): A-Thon is no longer with ARTPARK; no story page, the old address goes to the portfolio, and no
   // other story's "Next founder story" card points to it.
@@ -99,7 +100,7 @@ test('portfolio page: programme switch, domain sidebar with counts, 35 cards, no
   assert.ok(v.findIndex((r) => r.source === '/stories/a-thon' && r.destination === '/portfolio' && !r.has) < v.findIndex((r) => r.has));
   const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => e.isDirectory() ? walk(path.join(d, e.name)) : e.name.endsWith('.html') ? [path.join(d, e.name)] : []);
   for (const f of walk(path.join(ROOT, 'dist'))) assert.ok(!fs.readFileSync(f, 'utf8').includes('href="/stories/a-thon"'), f);
-  assert.match(html, /data-domain="Space Tech"[^>]*>[\s\S]*?Space Tech[\s\S]*?>3</); // two startups and Foucault
+  assert.match(html, /data-domain="Space Tech"[^>]*>[\s\S]*?Space Tech[\s\S]*?>4</); // two startups, Foucault and AutoSpacelab
   assert.ok(!html.includes('data-programme="Social"') && !html.includes('Social impact listings'), 'no Social filter (Nirav, 2026-11-22)');
   assert.ok(!html.includes('Company list from') && !html.includes('Stories are drawn from'), 'no source line under the grid (user, 2026-11-23)');
 });

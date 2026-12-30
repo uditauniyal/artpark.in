@@ -76,7 +76,7 @@ let PANEL = { bg: 'var(--artblack)', ink: 'rgba(255,255,255,0.78)', rule: 'rgba(
 const panel = (p) => `      <div style="background:${PANEL.bg};color:#fff;padding:28px clamp(20px,3vw,32px);margin:8px 0;border-radius:2px">
         <span style="font-family:var(--font-display);font-weight:700;font-size:12px;letter-spacing:0.14em;color:var(--artlight)">${esc(p.title.toUpperCase())}</span>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0 28px;margin-top:16px">
-${p.items.map(([h, t]) => `          <div style="padding:14px 0;border-top:1px solid ${PANEL.rule}"><b style="font-family:var(--font-display);font-size:16px">${esc(h)}</b><p style="font-size:14.5px;line-height:1.55;color:${PANEL.ink};margin-top:4px">${md(t)}</p></div>`).join('\n')}
+${p.items.map(([h, t]) => `          <div style="padding:14px 0;border-top:1px solid ${PANEL.rule}"><b style="font-family:var(--font-display);font-size:16px">${esc(h)}</b>${t ? `<p style="font-size:14.5px;line-height:1.55;color:${PANEL.ink};margin-top:4px">${md(t)}</p>` : ''}</div>`).join('\n')}
         </div>
       </div>`;
 

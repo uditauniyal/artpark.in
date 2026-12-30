@@ -1,0 +1,34 @@
+{
+  "_note": "Pictures from the founders' updated stories (Guerin PDF of 29 December 2026, SpaCyPhy document of 30 December 2026) and, for AutoSpacelab and Project NAAD, from Akshay's one-pager deck. Cropped with Pillow, not tools/images.cjs, so they are listed under \"composites\".",
+  "images": [],
+  "composites": [
+    {
+      "out": "founders/guerin-technologies-solar-array.webp",
+      "from": "Guerin PDF, page 1"
+    },
+    {
+      "out": "founders/guerin-technologies-soumyabrata.webp",
+      "from": "Guerin PDF, page 3"
+    },
+    {
+      "out": "founders/spacyphy-stall.webp",
+      "from": "SpaCyPhy document, image3"
+    },
+    {
+      "out": "tir/people/autospacelab-siddhant-jain.webp",
+      "from": "deck image57"
+    },
+    {
+      "out": "tir/people/project-naad-toni-thomas.webp",
+      "from": "deck image61"
+    },
+    {
+      "out": "tir/people/project-naad-kt-mithun.webp",
+      "from": "deck image62"
+    },
+    {
+      "out": "tir/project-naad-sonobuoy.webp",
+      "from": "deck image60"
+    }
+  ]
+}

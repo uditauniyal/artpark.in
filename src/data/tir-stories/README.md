@@ -11,6 +11,7 @@ presentation (V3). Batch notes with the deck pages used: `README-batch1.md` (0â€
   - **Akshay** has the founder photos and will collect product photos. Until they arrive, the heroes are placeholders:
     painted versions of each venture's own deck image, in the site's watercolour style (`heroes.json`).
   - **Beijan and AutoSpacelab** are left out (they're in the selected-TIR sheet, not the final presentation).
+    AutoSpacelab and Project NAAD were added on 30 Dec 2026: both are in Akshay's one-pager deck, and Akshay approved them.
 - **Same policy as the TIR cards (Udita):** no funding amounts, no customer or pilot-partner names, no test locations.
   This removed:
   - the named pilots of Noetics, Gahan AI and Versor (including the Army workshop pilot), and Kodeus's partner Zyrix;

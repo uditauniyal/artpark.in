@@ -1,0 +1,84 @@
+{
+  "slug": "autospacelab",
+  "company": "AutoSpacelab",
+  "tag": "FOUNDER STORY",
+  "kicker": "In-space protein crystals",
+  "title": "Growing better drug crystals in orbit.",
+  "standfirst": "Siddhant Jain founded AutoSpacelab to build autonomous orbital labs that crystallise protein in microgravity, for purer, more stable drug molecules and cheaper space research. It is part of ARTPARK’s Technology Innovator in Residence cohort of 2026.",
+  "meta": [
+    "ARTPARK Stories",
+    "About 2 min read",
+    "AutoSpacelab, ARTPARK, Bengaluru"
+  ],
+  "website": "",
+  "hero": null,
+  "lead": [
+    "Many modern medicines are biologics, made of large and complex protein molecules. On Earth, gravity makes growing crystals settle and the liquid around them move, so biologics form uneven crystals. That limits how pure and stable a drug can be, and how it can be delivered.",
+    "In microgravity those effects fall away. But slots on the International Space Station are booked years ahead, and cost more than most Indian pharma companies can afford."
+  ],
+  "sections": [
+    {
+      "h2": "A lab that runs itself.",
+      "toc": "The payload",
+      "blocks": [
+        "AutoSpacelab’s answer is an autonomous payload that crystallises protein without an astronaut to run it. Inside, a droplet microfluidic system splits the sample into tiny drops, and the crystals grow within them.",
+        {
+          "panel": {
+            "title": "The company’s figures",
+            "items": [
+              [
+                "Under 4 nanolitres",
+                "The size of each drop used for crystallisation."
+              ],
+              [
+                "25 times less drug",
+                "Needed for each trial."
+              ],
+              [
+                "Micron scale",
+                "The size of the experimental set-up."
+              ],
+              [
+                "Who it is for",
+                "Makers of biologics, and the contract companies that develop and manufacture drugs for them."
+              ]
+            ]
+          }
+        },
+        "The technology is at the lab demonstration stage."
+      ]
+    },
+    {
+      "h2": "The team.",
+      "toc": "The team",
+      "blocks": [
+        "Siddhant Jain, founder and CEO, has a PhD from IISc and six years of experience in microfluidics and mechanical systems. Siddhant is a Prime Minister’s Research Fellow, with more than 15 publications and two patents. Prof. Aloke Kumar and Prof. Saptarshi Basu of IISc advise the company.",
+        {
+          "people": [
+            {
+              "name": "Siddhant Jain",
+              "role": "Founder and CEO",
+              "photo": "/assets/tir/people/autospacelab-siddhant-jain.webp"
+            },
+            {
+              "name": "Prof. Aloke Kumar",
+              "role": "Advisor, IISc",
+              "photo": "/assets/people/aloke-kumar.webp"
+            },
+            {
+              "name": "Prof. Saptarshi Basu",
+              "role": "Advisor, IISc"
+            }
+          ]
+        },
+        "AutoSpacelab is part of ARTPARK’s Technology Innovator in Residence (TIR) programme, 2026 cohort, which gives innovators six months, funding and IISc infrastructure to take lab-proven technology towards a product and a company."
+      ]
+    }
+  ],
+  "sources": [
+    [
+      "TIR Cohort 2026 one-pager deck (Akshay, 29 December 2026)",
+      ""
+    ]
+  ]
+}

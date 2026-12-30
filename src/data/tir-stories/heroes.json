@@ -222,5 +222,29 @@
     "deckPage": null,
     "placeholder": true,
     "source": "/assets/art/focus-ai.jpg"
+  },
+  "autospacelab": {
+    "image": "/assets/art/story3-hero-realistic-oil3.jpg",
+    "src": "/assets/art/story3-hero-realistic-oil3.jpg",
+    "alt": "A watercolour of a satellite above India, seen from space",
+    "pos": "50% 50%",
+    "ratio": "16/9",
+    "caption": "",
+    "kind": "site-painting",
+    "deckPage": 19,
+    "placeholder": true,
+    "source": "Site painting. The deck picture is from McCue et al., ACS Appl. Mater. Interfaces 2023, not the venture's own, so it is not used."
+  },
+  "project-naad": {
+    "image": "/assets/tir/project-naad-sonobuoy.webp",
+    "src": "/assets/tir/project-naad-sonobuoy.webp",
+    "alt": "An illustration of a sonobuoy: a float at the surface with a string of four underwater microphones below it",
+    "pos": "50% 50%",
+    "ratio": "16/9",
+    "caption": "The NAAD passive sonobuoy concept: a surface float and a string of hydrophones. Illustration from Project NAAD.",
+    "kind": "venture-image",
+    "deckPage": 21,
+    "placeholder": false,
+    "source": "TIR Cohort 2026 One Pager.pptx (Akshay, 2026-12-29), sea extended at the sides"
   }
 }
